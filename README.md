@@ -105,6 +105,13 @@ and replayed with `goblin shapeshift replay <tape> -- node semver-ts/dist/adapte
 adapter reads one JSON request per line, `{"fn", "args", "kwargs"}`, and answers one line:
 `{"result": ...}`, `{"error": "<Python exception type>"}`, or `{"unsupported": true}`.
 
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the setup, the replay and the counts a change must
+keep, [AGENTS.md](AGENTS.md) the instructions and AI policy for coding agents,
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) the code of conduct, and
+[SECURITY.md](SECURITY.md) how to report a vulnerability.
+
 ## Licence
 
 python-semver is distributed under the BSD 3-Clause licence; its notice is kept in

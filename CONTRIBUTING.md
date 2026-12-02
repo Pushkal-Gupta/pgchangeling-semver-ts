@@ -1,0 +1,109 @@
+# Contributing
+
+This repository is a TypeScript port of the module-level functions of the Python package
+python-semver 3, proved by replaying calls recorded from the original. It is a worked
+example of the Shapeshifter replay in [PGoblin](https://pgremlin.com).
+Fixes, new recorded cases and clearer documentation are all welcome.
+
+## Set up
+
+You need Node 22 or later and npm. The TypeScript compiler is the only development
+dependency.
+
+```sh
+git clone https://github.com/<you>/shapeshift-semver-ts
+cd shapeshift-semver-ts
+(cd semver-ts && npm install)
+```
+
+## Run the tests and linters
+
+```sh
+(cd semver-ts && npm test)
+```
+
+`npm test` compiles with `tsc` (strict type checking) and runs the unit tests in
+`src/test/`. There is no separate linter. The tapes are replayed with PGoblin, as below.
+
+## Replay the recorded calls
+
+Each line of a tape in `shadow/` is one call to the original Python library with its
+arguments and its result, or the name of the exception it raised. To replay them on the
+port, install PGoblin (`curl -fsSL https://pgremlin.com/install.sh | sh`) and run, from
+the repository root:
+
+```sh
+(cd semver-ts && npm run build)
+goblin shapeshift replay shadow/suite.jsonl -- node semver-ts/dist/adapter.js
+goblin shapeshift replay shadow/random.jsonl -- node semver-ts/dist/adapter.js
+goblin shapeshift replay shadow/holdout.jsonl -- node semver-ts/dist/adapter.js
+goblin shapeshift replay shadow/edge.jsonl -- node semver-ts/dist/adapter.js
+```
+
+Add `--out report.json` for the full list of calls that differ.
+
+## What a change must keep
+
+| Tape | Calls that must match |
+|---|---|
+| `shadow/suite.jsonl` | 159 of 159 |
+| `shadow/random.jsonl` | 4,229 of 4,229 |
+| `shadow/holdout.jsonl` | 20,112 of 20,112 |
+| `shadow/edge.jsonl` | 376 of 376 |
+
+Every tape matches in full today, and a change must keep it that way. A pull request that
+lowers a count is not ready, even if its own tests pass. Never edit a tape to make it
+match: the tapes are the record of what the original did. A new case belongs on a new tape
+recorded from the original (see the README), not typed by hand.
+
+## How to work on an issue
+
+1. Comment on the issue to say you are taking it. If someone has already claimed it, or a
+   pull request for it is open, pick another one. For anything larger than a small fix,
+   open an issue first so the approach can be agreed.
+2. Make a branch from an up-to-date `main`, for example `git switch -c fix-42` for issue
+42.
+3. Write the test first: a unit test that fails on `main`, or a call the replay shows
+   differing. Watch it fail.
+4. Fix the port, then run the tests, the linters and every replay above.
+5. Open a pull request against `main` here. Put `Closes #N` in the description, paste the
+   replay summaries, and fill in the checklist.
+
+Keep each pull request to one issue: no unrelated renames, reformatting or extra fixes.
+
+## Commit email
+
+GitHub credits a commit to you only when its email belongs to your account. If you do not
+want to publish your own address, use the noreply address shown at
+<https://github.com/settings/emails>:
+
+```sh
+git config user.email "<id>+<username>@users.noreply.github.com"
+```
+
+## Trying pgremlin here
+
+pgremlin is the bot of [PGoblin](https://pgremlin.com). It reads an issue, writes a test
+that fails, fixes the code, and opens a draft pull request in your own fork, never here.
+
+```sh
+curl -fsSL https://pgremlin.com/install.sh | sh
+goblin init
+goblin app-create
+goblin fix Pushkal-Gupta/shapeshift-semver-ts#N
+```
+
+`goblin app-create` makes your own bot, which can write only to your forks. `goblin fix`
+also needs a policy pack that tells PGoblin how to build and test this repository.
+`goblin learn` cannot draft one here yet, because it looks for the build at the repository
+root and the package lives in `semver-ts/`; write the pack by hand, using
+[the playground's pack](https://github.com/Pushkal-Gupta/pgremlin-playground/blob/main/pgoblin/playground.toml)
+as a model, and save it in `~/.config/pgoblin/policy/`. pgremlin leaves claimed issues alone, so
+claim the issue in a comment first, as a person would. If you then want the change merged
+here, open the pull request yourself and disclose the AI use.
+
+## AI use and conduct
+
+AI-assisted contributions are welcome; [AGENTS.md](AGENTS.md) has the policy. Everyone
+taking part follows the [code of conduct](CODE_OF_CONDUCT.md). Report security problems
+as [SECURITY.md](SECURITY.md) describes.
