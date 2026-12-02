@@ -16,7 +16,7 @@ comparison and `LOG.md` each iteration of the replay loop.
 ## Commands
 
 ```sh
-(cd semver-ts && npm test)
+(cd semver-ts && npm ci && npm test)
 ```
 
 `npm test` compiles with `tsc` (strict type checking) and runs the unit tests in
