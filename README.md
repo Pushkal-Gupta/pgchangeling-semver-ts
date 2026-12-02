@@ -15,11 +15,11 @@ to Go) and [shapeshift-inflection](https://github.com/Pushkal-Gupta/shapeshift-i
 
 ## Use it
 
-The package is [`@pushkal-gupta/semver-py`](https://www.npmjs.com/package/@pushkal-gupta/semver-py)
-on npm:
+The package is `@pushkal-gupta/semver-py`. It is not on npm yet; install it from the
+v0.1.0 release:
 
 ```sh
-npm install @pushkal-gupta/semver-py
+npm install https://github.com/Pushkal-Gupta/shapeshift-semver-ts/releases/download/v0.1.0/pushkal-gupta-semver-py-0.1.0.tgz
 ```
 
 ```ts
