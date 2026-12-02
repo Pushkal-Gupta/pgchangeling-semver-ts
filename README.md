@@ -13,9 +13,37 @@ the new code, fix the biggest group of differences, repeat. The sibling examples
 to Go) and [shapeshift-inflection](https://github.com/Pushkal-Gupta/shapeshift-inflection)
 (Python to Rust).
 
+## Use it
+
+The package is `@pgremlin/semver-py`. It is not on the npm registry yet; until it is,
+install the built package from the
+[v0.1.0 release](https://github.com/Pushkal-Gupta/shapeshift-semver-ts/releases/tag/v0.1.0):
+
+```sh
+npm install https://github.com/Pushkal-Gupta/shapeshift-semver-ts/releases/download/v0.1.0/pgremlin-semver-py-0.1.0.tgz
+```
+
+```ts
+import { compare, match, parse, bumpMinor, finalizeVersion, isValid } from "@pgremlin/semver-py";
+
+compare("1.0.0", "2.0.0");        // -1
+match("2.3.7", ">=2.3.6");        // true
+parse("1.2.3");                   // { major: 1n, minor: 2n, patch: 3n, prerelease: null, build: null }
+bumpMinor("1.2.3");               // "1.3.0"
+finalizeVersion("1.2.3-rc.5");    // "1.2.3"
+isValid("1.2.3");                 // true
+```
+
+These are the documentation examples the unit tests check. Version numbers are `bigint`.
+Invalid input throws a `PyError` whose `pyType` is the exception Python raises, and
+`call(name, args, kwargs)` calls any ported function by its Python name. The library has
+no runtime dependencies and its files import no Node built-in modules. The port's page on
+the Shapeshift site, with its match rate and how to replay the tapes, is
+<https://shapeshift.pgremlin.com/ports/semver-ts>.
+
 ## Quick start
 
-You need Node 22 or later and npm.
+To work on the port, you need Node 22 or later and npm.
 
 ```sh
 git clone https://github.com/Pushkal-Gupta/shapeshift-semver-ts
@@ -133,6 +161,7 @@ semver-ts/src/index.ts     the functions, by their Python names, and plain TypeS
 semver-ts/src/py.ts        int(), str(), len() and string order as Python has them
 semver-ts/src/adapter.ts   the JSON-lines program the replay talks to
 semver-ts/src/test/        the unit tests
+semver-ts/README.md        the npm package's readme
 shadow/                    the recorded tapes
 fuzz/                      the generators that recorded the random and edge tapes
 bench/                     the speed comparison

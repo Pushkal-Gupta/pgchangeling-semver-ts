@@ -1,14 +1,36 @@
 {
-  "name": "semver-ts-port",
+  "name": "@pgremlin/semver-py",
   "version": "0.1.0",
-  "description": "A TypeScript port of python-semver's module-level functions, proved by replaying recorded calls",
+  "description": "python-semver's module functions in TypeScript, answering as Python does: a port proved by replaying 24,876 calls recorded from the Python original",
+  "keywords": ["semver", "semantic-versioning", "python-semver", "port", "typescript"],
+  "homepage": "https://shapeshift.pgremlin.com/ports/semver-ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Pushkal-Gupta/shapeshift-semver-ts",
+    "directory": "semver-ts"
+  },
+  "bugs": { "url": "https://github.com/Pushkal-Gupta/shapeshift-semver-ts/issues" },
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/version.js",
+    "dist/version.d.ts",
+    "dist/py.js",
+    "dist/py.d.ts"
+  ],
+  "sideEffects": false,
   "scripts": {
     "build": "tsc -p .",
-    "test": "tsc -p . && node --test dist/test/*.test.js"
+    "test": "tsc -p . && node --test dist/test/*.test.js",
+    "prepublishOnly": "npm test"
   },
   "engines": { "node": ">=22" },
   "devDependencies": {
