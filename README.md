@@ -15,16 +15,15 @@ to Go) and [shapeshift-inflection](https://github.com/Pushkal-Gupta/shapeshift-i
 
 ## Use it
 
-The package is `@pgremlin/semver-py`. It is not on the npm registry yet; until it is,
-install the built package from the
-[v0.1.0 release](https://github.com/Pushkal-Gupta/shapeshift-semver-ts/releases/tag/v0.1.0):
+The package is [`@pushkal-gupta/semver-py`](https://www.npmjs.com/package/@pushkal-gupta/semver-py)
+on npm:
 
 ```sh
-npm install https://github.com/Pushkal-Gupta/shapeshift-semver-ts/releases/download/v0.1.0/pgremlin-semver-py-0.1.0.tgz
+npm install @pushkal-gupta/semver-py
 ```
 
 ```ts
-import { compare, match, parse, bumpMinor, finalizeVersion, isValid } from "@pgremlin/semver-py";
+import { compare, match, parse, bumpMinor, finalizeVersion, isValid } from "@pushkal-gupta/semver-py";
 
 compare("1.0.0", "2.0.0");        // -1
 match("2.3.7", ">=2.3.6");        // true

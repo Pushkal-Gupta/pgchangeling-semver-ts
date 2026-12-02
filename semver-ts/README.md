@@ -1,4 +1,4 @@
-# @pgremlin/semver-py
+# @pushkal-gupta/semver-py
 
 The module-level functions of the Python package
 [python-semver](https://pypi.org/project/semver/) 3, in TypeScript, giving the answers
@@ -7,11 +7,11 @@ recorded from python-semver 3 on Python 3.12, and every one matched. It has no r
 dependencies, and the library files import no Node built-in modules.
 
 ```sh
-npm install @pgremlin/semver-py
+npm install @pushkal-gupta/semver-py
 ```
 
 ```ts
-import { compare, match, parse, bumpMinor, finalizeVersion, isValid } from "@pgremlin/semver-py";
+import { compare, match, parse, bumpMinor, finalizeVersion, isValid } from "@pushkal-gupta/semver-py";
 
 compare("1.0.0", "2.0.0");        // -1
 match("2.3.7", ">=2.3.6");        // true

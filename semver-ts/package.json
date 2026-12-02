@@ -1,5 +1,5 @@
 {
-  "name": "@pgremlin/semver-py",
+  "name": "@pushkal-gupta/semver-py",
   "version": "0.1.0",
   "description": "python-semver's module functions in TypeScript, answering as Python does: a port proved by replaying 24,876 calls recorded from the Python original",
   "keywords": ["semver", "semantic-versioning", "python-semver", "port", "typescript"],
