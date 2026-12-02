@@ -1,6 +1,22 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { call, compare, bumpBuild, bumpPrerelease, maxVer, minVer, parse, PyFloat } from "../index.js";
+import { readFileSync } from "node:fs";
+import {
+  bumpBuild,
+  bumpMajor,
+  bumpMinor,
+  bumpPatch,
+  bumpPrerelease,
+  call,
+  compare,
+  finalizeVersion,
+  isValid,
+  match,
+  maxVer,
+  minVer,
+  parse,
+  PyFloat,
+} from "../index.js";
 import { answer } from "../protocol.js";
 
 test("prerelease precedence follows semver 2.0.0", () => {
@@ -27,6 +43,30 @@ test("bump_build keeps leading zeros and appends .0 when there is no digit", () 
 test("max_ver and min_ver keep the first argument on a tie", () => {
   assert.equal(maxVer("1.0.0+a", "1.0.0+b"), "1.0.0+a");
   assert.equal(minVer("1.0.0+a", "1.0.0+b"), "1.0.0+a");
+});
+
+test("plain TypeScript API documentation examples match python-semver", () => {
+  assert.equal(compare("1.0.0", "2.0.0"), -1);
+  assert.deepEqual(parse("1.2.3"), {
+    major: 1n,
+    minor: 2n,
+    patch: 3n,
+    prerelease: null,
+    build: null,
+  });
+  assert.equal(match("2.3.7", ">=2.3.6"), true);
+  assert.equal(maxVer("1.2.3", "1.2.4"), "1.2.4");
+  assert.equal(minVer("1.2.3", "1.2.4"), "1.2.3");
+  assert.equal(bumpMajor("1.2.3"), "2.0.0");
+  assert.equal(bumpMinor("1.2.3"), "1.3.0");
+  assert.equal(bumpPatch("1.2.3"), "1.2.4");
+  assert.equal(bumpPrerelease("1.2.3"), "1.2.3-rc.1");
+  assert.equal(bumpBuild("1.2.3"), "1.2.3+build.1");
+  assert.equal(finalizeVersion("1.2.3-rc.5"), "1.2.3");
+  assert.equal(isValid("1.2.3"), true);
+
+  const declarations = readFileSync(new URL("../index.d.ts", import.meta.url), "utf8");
+  assert.equal(declarations.match(/@example/g)?.length, 12);
 });
 
 test("Python int() and str() rules apply to version parts", () => {
