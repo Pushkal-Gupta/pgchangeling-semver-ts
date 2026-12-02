@@ -89,17 +89,136 @@ export function call(name: string, args: PyValue[], kwargs: Record<string, PyVal
 export const FUNCTIONS = Object.keys(table);
 
 // Plain TypeScript entry points for library users.
+/**
+ * Compares two semantic versions, matching python-semver's `compare` function.
+ *
+ * @throws {PyError} With `pyType` `ValueError` for an invalid version, or `TypeError` for a non-string input.
+ * @example
+ * ```ts
+ * compare("1.0.0", "2.0.0"); // -1
+ * ```
+ */
 export const compare = (a: string, b: string): number => Version.parse(a).compare(b);
+
+/**
+ * Parses a semantic version into its components, matching python-semver's `parse` function.
+ *
+ * @throws {PyError} With `pyType` `ValueError` for an invalid version, or `TypeError` for a non-string input.
+ * @example
+ * ```ts
+ * parse("1.2.3"); // { major: 1n, minor: 2n, patch: 3n, prerelease: null, build: null }
+ * ```
+ */
 export const parse = (v: string) => Version.parse(v).toDict();
+
+/**
+ * Tests a semantic version against a comparison expression, matching python-semver's `match` function.
+ *
+ * @throws {PyError} With `pyType` `ValueError` for an invalid version or expression, or `TypeError` for a non-string input.
+ * @example
+ * ```ts
+ * match("2.3.7", ">=2.3.6"); // true
+ * ```
+ */
 export const match = (v: string, expr: string): boolean => Version.parse(v).match(expr);
+
+/**
+ * Returns the greater version, keeping the first on a tie, matching python-semver's `max_ver` function.
+ *
+ * @throws {PyError} With `pyType` `ValueError` for an invalid version, or `TypeError` for a non-string input.
+ * @example
+ * ```ts
+ * maxVer("1.2.3", "1.2.4"); // "1.2.4"
+ * ```
+ */
 export const maxVer = (a: string, b: string): string => (Version.parse(b).compare(Version.parse(a)) > 0 ? b : a);
+
+/**
+ * Returns the lesser version, keeping the first on a tie, matching python-semver's `min_ver` function.
+ *
+ * @throws {PyError} With `pyType` `ValueError` for an invalid version, or `TypeError` for a non-string input.
+ * @example
+ * ```ts
+ * minVer("1.2.3", "1.2.4"); // "1.2.3"
+ * ```
+ */
 export const minVer = (a: string, b: string): string => (Version.parse(b).compare(Version.parse(a)) < 0 ? b : a);
+
+/**
+ * Increments the major component and resets the rest, matching python-semver's `bump_major` function.
+ *
+ * @throws {PyError} With `pyType` `ValueError` for an invalid version, or `TypeError` for a non-string input.
+ * @example
+ * ```ts
+ * bumpMajor("1.2.3"); // "2.0.0"
+ * ```
+ */
 export const bumpMajor = (v: string): string => String(Version.parse(v).bumpMajor());
+
+/**
+ * Increments the minor component and resets later components, matching python-semver's `bump_minor` function.
+ *
+ * @throws {PyError} With `pyType` `ValueError` for an invalid version, or `TypeError` for a non-string input.
+ * @example
+ * ```ts
+ * bumpMinor("1.2.3"); // "1.3.0"
+ * ```
+ */
 export const bumpMinor = (v: string): string => String(Version.parse(v).bumpMinor());
+
+/**
+ * Increments the patch component and removes suffixes, matching python-semver's `bump_patch` function.
+ *
+ * @throws {PyError} With `pyType` `ValueError` for an invalid version, or `TypeError` for a non-string input.
+ * @example
+ * ```ts
+ * bumpPatch("1.2.3"); // "1.2.4"
+ * ```
+ */
 export const bumpPatch = (v: string): string => String(Version.parse(v).bumpPatch());
+
+/**
+ * Increments or adds a prerelease identifier, matching python-semver's `bump_prerelease` function.
+ *
+ * @throws {PyError} With `pyType` `ValueError` for an invalid version or token, or `TypeError` for a non-string input.
+ * @example
+ * ```ts
+ * bumpPrerelease("1.2.3"); // "1.2.3-rc.1"
+ * ```
+ */
 export const bumpPrerelease = (v: string, token: string | null = "rc"): string =>
   String(Version.parse(v).bumpPrerelease(token));
+
+/**
+ * Increments or adds a build identifier, matching python-semver's `bump_build` function.
+ *
+ * @throws {PyError} With `pyType` `ValueError` for an invalid version or token, or `TypeError` for a non-string input.
+ * @example
+ * ```ts
+ * bumpBuild("1.2.3"); // "1.2.3+build.1"
+ * ```
+ */
 export const bumpBuild = (v: string, token: string | null = "build"): string =>
   String(Version.parse(v).bumpBuild(token));
+
+/**
+ * Removes prerelease and build suffixes, matching python-semver's `finalize_version` function.
+ *
+ * @throws {PyError} With `pyType` `ValueError` for an invalid version, or `TypeError` for a non-string input.
+ * @example
+ * ```ts
+ * finalizeVersion("1.2.3-rc.5"); // "1.2.3"
+ * ```
+ */
 export const finalizeVersion = (v: string): string => String(Version.parse(v).finalizeVersion());
+
+/**
+ * Reports whether a string is a valid semantic version, matching python-semver's `Version.is_valid` function.
+ *
+ * @throws {PyError} With `pyType` `TypeError` for a non-string input; invalid strings return `false` instead of throwing `ValueError`.
+ * @example
+ * ```ts
+ * isValid("1.2.3"); // true
+ * ```
+ */
 export const isValid = (v: string): boolean => Version.isValid(v);
