@@ -1,0 +1,32 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { isDeepStrictEqual } from "node:util";
+import { answer, decode } from "../protocol.js";
+
+const tapeDirectory = new URL("../../../shadow/", import.meta.url);
+
+for (const filename of readdirSync(tapeDirectory).filter((name) => name.endsWith(".jsonl")).sort()) {
+  test(`replays ${filename}`, () => {
+    const lines = readFileSync(new URL(filename, tapeDirectory), "utf8").trimEnd().split("\n");
+    const mismatches: string[] = [];
+
+    for (const [index, line] of lines.entries()) {
+      const recorded = decode(line) as { result: unknown; error: string | null };
+      const expected = recorded.error === null ? { result: recorded.result } : { error: recorded.error };
+      const actual = decode(answer(line));
+
+      if (!isDeepStrictEqual(actual, expected) && mismatches.length < 5) {
+        mismatches.push(
+          `line ${index + 1}: expected ${JSON.stringify(expected)}; got ${answer(line)}`,
+        );
+      }
+    }
+
+    assert.equal(
+      mismatches.length,
+      0,
+      `${filename} did not match the recorded Python calls:\n${mismatches.join("\n")}`,
+    );
+  });
+}

@@ -22,8 +22,9 @@ cd shapeshift-semver-ts
 (cd semver-ts && npm test)
 ```
 
-`npm test` compiles with `tsc` (strict type checking) and runs the unit tests in
-`src/test/`. There is no separate linter. The tapes are replayed with PGoblin, as below.
+`npm test` compiles with `tsc` (strict type checking), runs the unit tests in
+`src/test/`, and replays every tape. There is no separate linter. PGoblin can also replay
+individual tapes, as below.
 
 ## Replay the recorded calls
 
