@@ -11,8 +11,8 @@ You need Node 22 or later and npm. The TypeScript compiler and Node's type defin
 are the only development dependencies.
 
 ```sh
-git clone https://github.com/<you>/shapeshift-semver-ts
-cd shapeshift-semver-ts
+git clone https://github.com/<you>/pgchangeling-semver-ts
+cd pgchangeling-semver-ts
 (cd semver-ts && npm ci)
 ```
 
@@ -59,7 +59,7 @@ recorded from the original (see the README), not typed by hand.
 ## How to work on an issue
 
 1. Pick an issue (the
-   [good first issues](https://github.com/Pushkal-Gupta/shapeshift-semver-ts/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+   [good first issues](https://github.com/Pushkal-Gupta/pgchangeling-semver-ts/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
    are the place to start) and comment on it to say you are taking it. If someone has
    already claimed it, or a pull request for it is open, pick another one. For anything
    larger than a small fix, open an issue first so the approach can be agreed.
@@ -92,8 +92,8 @@ that fails, fixes the code, and opens a draft pull request in your own fork, nev
 curl -fsSL https://pgremlin.com/install.sh | sh
 goblin init
 goblin app-create
-goblin learn Pushkal-Gupta/shapeshift-semver-ts
-goblin fix Pushkal-Gupta/shapeshift-semver-ts#N
+goblin learn Pushkal-Gupta/pgchangeling-semver-ts
+goblin fix Pushkal-Gupta/pgchangeling-semver-ts#N
 ```
 
 Run these with your fork cloned under `~/Desktop` and an `upstream` remote pointing here;

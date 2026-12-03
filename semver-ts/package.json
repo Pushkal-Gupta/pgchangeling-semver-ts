@@ -1,15 +1,15 @@
 {
-  "name": "@pushkal-gupta/semver-py",
+  "name": "pgchangeling-semver",
   "version": "0.1.0",
   "description": "python-semver's module functions in TypeScript, answering as Python does: a port proved by replaying 24,876 calls recorded from the Python original",
   "keywords": ["semver", "semantic-versioning", "python-semver", "port", "typescript"],
-  "homepage": "https://shapeshift.pgremlin.com/ports/semver-ts",
+  "homepage": "https://changeling.pgremlin.com/ports/semver-ts",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Pushkal-Gupta/shapeshift-semver-ts",
+    "url": "https://github.com/Pushkal-Gupta/pgchangeling-semver-ts",
     "directory": "semver-ts"
   },
-  "bugs": { "url": "https://github.com/Pushkal-Gupta/shapeshift-semver-ts/issues" },
+  "bugs": { "url": "https://github.com/Pushkal-Gupta/pgchangeling-semver-ts/issues" },
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "dist/index.js",

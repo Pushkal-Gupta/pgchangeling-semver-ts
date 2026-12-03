@@ -1,4 +1,4 @@
-# shapeshift-semver-ts
+# pgchangeling-semver-ts
 
 [![Licence: BSD-3-Clause](https://img.shields.io/badge/licence-BSD--3--Clause-blue.svg)](LICENSE)
 
@@ -9,21 +9,21 @@ the TypeScript compiler and Node's type definitions are its only development dep
 It is a worked example of the Shapeshifter replay in PGoblin
 ([pgremlin.com](https://pgremlin.com)): record what the old code really did, replay it on
 the new code, fix the biggest group of differences, repeat. The sibling examples are
-[shapeshift-humanize-go](https://github.com/Pushkal-Gupta/shapeshift-humanize-go) (Python
-to Go) and [shapeshift-inflection](https://github.com/Pushkal-Gupta/shapeshift-inflection)
+[pgchangeling-humanize-go](https://github.com/Pushkal-Gupta/pgchangeling-humanize-go) (Python
+to Go) and [pgchangeling-inflection](https://github.com/Pushkal-Gupta/pgchangeling-inflection)
 (Python to Rust).
 
 ## Use it
 
-The package is `@pushkal-gupta/semver-py`. It is not on npm yet; install it from the
-v0.1.0 release:
+The package is [`pgchangeling-semver`](https://www.npmjs.com/package/pgchangeling-semver) on
+npm:
 
 ```sh
-npm install https://github.com/Pushkal-Gupta/shapeshift-semver-ts/releases/download/v0.1.0/pushkal-gupta-semver-py-0.1.0.tgz
+npm install pgchangeling-semver
 ```
 
 ```ts
-import { compare, match, parse, bumpMinor, finalizeVersion, isValid } from "@pushkal-gupta/semver-py";
+import { compare, match, parse, bumpMinor, finalizeVersion, isValid } from "pgchangeling-semver";
 
 compare("1.0.0", "2.0.0");        // -1
 match("2.3.7", ">=2.3.6");        // true
@@ -38,15 +38,15 @@ Invalid input throws a `PyError` whose `pyType` is the exception Python raises, 
 `call(name, args, kwargs)` calls any ported function by its Python name. The library has
 no runtime dependencies and its files import no Node built-in modules. The port's page on
 the Shapeshift site, with its match rate and how to replay the tapes, is
-<https://shapeshift.pgremlin.com/ports/semver-ts>.
+<https://changeling.pgremlin.com/ports/semver-ts>.
 
 ## Quick start
 
 To work on the port, you need Node 22 or later and npm.
 
 ```sh
-git clone https://github.com/Pushkal-Gupta/shapeshift-semver-ts
-cd shapeshift-semver-ts
+git clone https://github.com/Pushkal-Gupta/pgchangeling-semver-ts
+cd pgchangeling-semver-ts
 (cd semver-ts && npm ci && npm test)
 ```
 
@@ -172,7 +172,7 @@ LOG.md                     each iteration of the replay loop
 Fixes, new recorded cases and clearer documentation are all welcome.
 [CONTRIBUTING.md](CONTRIBUTING.md) has the setup, the checks and the counts a change must
 keep. In short: pick an issue (the
-[good first issues](https://github.com/Pushkal-Gupta/shapeshift-semver-ts/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+[good first issues](https://github.com/Pushkal-Gupta/pgchangeling-semver-ts/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
 are the place to start), comment on it to say you are taking it, write a test that fails
 on `main`, fix the port, run `npm test` and every replay, and open a pull request that
 says `Closes #N`. Never edit a tape to make it match. Everyone taking part follows the
@@ -192,8 +192,8 @@ request as a draft in your fork, never here. Fork this repository, clone your fo
 curl -fsSL https://pgremlin.com/install.sh | sh
 goblin init
 goblin app-create
-goblin learn Pushkal-Gupta/shapeshift-semver-ts
-goblin fix Pushkal-Gupta/shapeshift-semver-ts#N
+goblin learn Pushkal-Gupta/pgchangeling-semver-ts
+goblin fix Pushkal-Gupta/pgchangeling-semver-ts#N
 ```
 
 `goblin init` writes `goblin.toml` and finds your clone (pass `--scan <folder>` if it is
