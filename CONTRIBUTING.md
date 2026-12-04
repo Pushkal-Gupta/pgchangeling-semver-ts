@@ -22,9 +22,9 @@ cd pgchangeling-semver-ts
 (cd semver-ts && npm test)
 ```
 
-`npm test` compiles with `tsc` (strict type checking) and runs the unit tests in
-`src/test/`. `npx eslint .` runs eslint at a strict setting (`eslint.config.mjs`).
-The tapes are replayed with PGoblin, as below.
+`npm test` compiles with `tsc` (strict type checking), runs the unit tests in
+`src/test/`, and replays every tape. `npx eslint .` runs eslint at a strict setting
+(`eslint.config.mjs`). PGchangeling can also replay individual tapes, as below.
 
 ## Replay the recorded calls
 

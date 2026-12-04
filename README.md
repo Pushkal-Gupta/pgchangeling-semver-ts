@@ -56,8 +56,9 @@ cd pgchangeling-semver-ts
 (cd semver-ts && npm ci && npm test)
 ```
 
-`npm test` compiles with `tsc` (strict type checking) and runs the unit tests in
-`semver-ts/src/test/`. The tapes are replayed with PGoblin, as shown below.
+`npm test` compiles with `tsc` (strict type checking), runs the unit tests in
+`semver-ts/src/test/`, and replays every tape. PGchangeling can also replay individual tapes,
+as shown below.
 
 ## What was ported
 
