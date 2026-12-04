@@ -2,17 +2,17 @@
 
 This repository is a TypeScript port of the module-level functions of the Python package
 python-semver 3, proved by replaying calls recorded from the original. It is a worked
-example of the Shapeshifter replay in [PGoblin](https://pgremlin.com).
+example of the PGchangeling replay in [PGoblin](https://pgremlin.com).
 Fixes, new recorded cases and clearer documentation are all welcome.
 
 ## Set up
 
-You need Node 22 or later and npm. The TypeScript compiler and Node's type definitions
-are the only development dependencies.
+You need Node 22 or later and npm. The TypeScript compiler, Node's type definitions and
+eslint (with typescript-eslint) are the only development dependencies.
 
 ```sh
-git clone https://github.com/<you>/shapeshift-semver-ts
-cd shapeshift-semver-ts
+git clone https://github.com/<you>/pgchangeling-semver-ts
+cd pgchangeling-semver-ts
 (cd semver-ts && npm ci)
 ```
 
@@ -23,25 +23,27 @@ cd shapeshift-semver-ts
 ```
 
 `npm test` compiles with `tsc` (strict type checking), runs the unit tests in
-`src/test/`, and replays every tape. There is no separate linter. PGoblin can also replay
-individual tapes, as below.
+`src/test/`, and replays every tape. `npx eslint .` runs eslint at a strict setting
+(`eslint.config.mjs`). PGchangeling can also replay individual tapes, as below.
 
 ## Replay the recorded calls
 
 Each line of a tape in `shadow/` is one call to the original Python library with its
 arguments and its result, or the name of the exception it raised. To replay them on the
-port, install PGoblin (`curl -fsSL https://pgremlin.com/install.sh | sh`) and run, from
-the repository root:
+port, install PGchangeling (`pip install pgchangeling`) and run, from the repository
+root:
 
 ```sh
 (cd semver-ts && npm run build)
-goblin shapeshift replay shadow/suite.jsonl -- node semver-ts/dist/adapter.js
-goblin shapeshift replay shadow/random.jsonl -- node semver-ts/dist/adapter.js
-goblin shapeshift replay shadow/holdout.jsonl -- node semver-ts/dist/adapter.js
-goblin shapeshift replay shadow/edge.jsonl -- node semver-ts/dist/adapter.js
+pgchangeling replay shadow/suite.jsonl -- node semver-ts/dist/adapter.js
+pgchangeling replay shadow/random.jsonl -- node semver-ts/dist/adapter.js
+pgchangeling replay shadow/holdout.jsonl -- node semver-ts/dist/adapter.js
+pgchangeling replay shadow/edge.jsonl -- node semver-ts/dist/adapter.js
 ```
 
-Add `--out report.json` for the full list of calls that differ.
+Add `--out report.json` for the full list of calls that differ. `./verify.sh` runs
+`npm test`, replays every tape and checks each tape's SHA-256 and counts against
+`shadow/verification.json`.
 
 ## What a change must keep
 
@@ -50,7 +52,7 @@ Add `--out report.json` for the full list of calls that differ.
 | `shadow/suite.jsonl` | 159 of 159 |
 | `shadow/random.jsonl` | 4,229 of 4,229 |
 | `shadow/holdout.jsonl` | 20,112 of 20,112 |
-| `shadow/edge.jsonl` | 376 of 376 |
+| `shadow/edge.jsonl` | 870 of 870 |
 
 Every tape matches in full today, and a change must keep it that way. A pull request that
 lowers a count is not ready, even if its own tests pass. Never edit a tape to make it
@@ -60,7 +62,7 @@ recorded from the original (see the README), not typed by hand.
 ## How to work on an issue
 
 1. Pick an issue (the
-   [good first issues](https://github.com/Pushkal-Gupta/shapeshift-semver-ts/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+   [good first issues](https://github.com/Pushkal-Gupta/pgchangeling-semver-ts/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
    are the place to start) and comment on it to say you are taking it. If someone has
    already claimed it, or a pull request for it is open, pick another one. For anything
    larger than a small fix, open an issue first so the approach can be agreed.
@@ -93,8 +95,8 @@ that fails, fixes the code, and opens a draft pull request in your own fork, nev
 curl -fsSL https://pgremlin.com/install.sh | sh
 goblin init
 goblin app-create
-goblin learn Pushkal-Gupta/shapeshift-semver-ts
-goblin fix Pushkal-Gupta/shapeshift-semver-ts#N
+goblin learn Pushkal-Gupta/pgchangeling-semver-ts
+goblin fix Pushkal-Gupta/pgchangeling-semver-ts#N
 ```
 
 Run these with your fork cloned under `~/Desktop` and an `upstream` remote pointing here;

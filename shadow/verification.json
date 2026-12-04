@@ -1,0 +1,443 @@
+{
+  "port": "semver-ts",
+  "upstream": {
+    "package": "python-semver (semver)",
+    "version": "3.2.0 as the source says; unreleased, tag 3.1.3 plus 6 commits",
+    "commit": "72734e6af3e0b30ce131e5e9147af342d7f9b462",
+    "python": "3.12.3",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/python-semver/python-semver/tree/72734e6af3e0b30ce131e5e9147af342d7f9b462"
+  },
+  "toolchain": "Node 24.21.0, TypeScript 5.9.3",
+  "harness": {
+    "repo": "https://github.com/Pushkal-Gupta/pgchangeling",
+    "commit": "95919aa51911883105b5b36cfaedf37dd817fddb plus the rename to pgchangeling 0.2.0 (not yet committed when measured)"
+  },
+  "comparison": [
+    "pgchangeling replay: ints compared exactly; an int and a float, or two floats, within math.isclose (relative 1e-9, absolute 1e-12); booleans by value and type; strings, lists and dicts exactly (dicts as maps)",
+    "None must be None (JSON null)",
+    "exceptions are compared by type name only (ValueError, TypeError), not by message",
+    "the adapter reads integers from their JSON text into bigint and numbers written with a point or exponent as floats, so 2.0 stays a float and 10**255 stays exact",
+    "calls whose arguments or result do not survive JSON were skipped by the recorder; none of these tapes skipped one"
+  ],
+  "tapes": [
+    {
+      "file": "shadow/edge.jsonl",
+      "role": "edge",
+      "sha256": "2e1f36d2f188a739f2710f4993ac322cac54bb287c5efb44c82cd65b76210e07",
+      "calls": 870,
+      "matched": 870,
+      "seed": null,
+      "origin": "python fuzz/edge_tape.py OUT: the first 376 calls are the earlier edge tape, byte for byte (non-ASCII and Unicode-digit identifiers on the dict and list side of compare(), integers at the 10**255 limit, floats as parts); the 494 calls after them were added after the mutation runs (arguments by keyword and unknown keywords, floats, lists and dicts as prerelease and build, int() of signed, underscored and space-padded strings, every Python space around a number, lengths at the 255-character limit, identifiers that differ only in length, ties broken by build)"
+    },
+    {
+      "file": "shadow/holdout.jsonl",
+      "role": "holdout",
+      "sha256": "1ba57957b344e3108a49b47443f629f86f66c83cf5d4f8b10630c1456f340dff",
+      "calls": 20112,
+      "matched": 20112,
+      "seed": 7,
+      "origin": "python fuzz/gen_tape.py OUT 20000 7, recorded after the port matched the suite and random tapes and never used to change it"
+    },
+    {
+      "file": "shadow/random.jsonl",
+      "role": "random",
+      "sha256": "6feb57dd48c4b08552e3df47be852b5a77ffb6916b04983f99d8da708a502d8b",
+      "calls": 4229,
+      "matched": 4229,
+      "seed": 20261202,
+      "origin": "python fuzz/gen_tape.py OUT 4200 20261202"
+    },
+    {
+      "file": "shadow/suite.jsonl",
+      "role": "suite",
+      "sha256": "c61544fa56b5adc37ab354f61f994e8b69116fdb84cb4c24056bf840bb94b0fb",
+      "calls": 159,
+      "matched": 159,
+      "seed": null,
+      "origin": "python-semver's own tests and the doctests in its docs (pytest 9.2.0, the project's options without pytest-cov), recorded with python -m pgchangeling and the 13 module-level functions as targets"
+    }
+  ],
+  "faults": [
+    {
+      "change": "numeric prerelease identifiers compared as strings, not by length first (semver-ts/src/version.ts, cmpKey)",
+      "caught_by": [
+        "suite",
+        "random",
+        "edge",
+        "holdout"
+      ],
+      "calls_failed": 27
+    },
+    {
+      "change": "bump_build no longer appends .0 to a build with no digits (semver-ts/src/version.ts, bumpBuild)",
+      "caught_by": [
+        "random",
+        "holdout"
+      ],
+      "calls_failed": 47
+    },
+    {
+      "change": "bump_build drops leading zeros when it increments, 0099 to 100 (semver-ts/src/version.ts, incrementString)",
+      "caught_by": [
+        "suite",
+        "random",
+        "holdout"
+      ],
+      "calls_failed": 5
+    },
+    {
+      "change": "int() strips U+001C to U+001F, as str.strip() does (semver-ts/src/py.ts, PY_SPACE)",
+      "caught_by": [
+        "edge"
+      ],
+      "calls_failed": 7
+    }
+  ],
+  "divergences": [],
+  "benchmark": {
+    "in_process": "100,000 compare() calls on 162 pairs of valid versions, best of 5, three runs: Python 3.12.3 semver.compare 627-638 ms, Version.parse(a).compare(b) 525-534 ms; Node 24.21.0, the port's compare 134-141 ms (bench/bench.py, bench/bench.mjs). Measured when the port was made, not again since",
+    "machine": "one arm64 machine under macOS"
+  },
+  "reproduce": "./verify.sh (npm test, every tape replayed with pgchangeling, hashes and counts checked) or ./verify.sh --full (also records all four tapes again from python-semver 72734e6 and requires them byte for byte, with coverage)",
+  "mutation": {
+    "tool": "pgchangeling mutate",
+    "driven_by": "tape replay only",
+    "mutants": 431,
+    "killed": 278,
+    "survived": 50,
+    "unviable": 102,
+    "timeout": 1,
+    "score": 0.8476,
+    "by_tape": {
+      "shadow/edge.jsonl": 251,
+      "shadow/holdout.jsonl": 210,
+      "shadow/random.jsonl": 202,
+      "shadow/suite.jsonl": 156
+    },
+    "operators": [
+      "arithmetic",
+      "boolean",
+      "integer",
+      "logical",
+      "not",
+      "relational"
+    ],
+    "survivors": [
+      {
+        "where": "semver-ts/src/index.ts:134",
+        "change": "'>' -> '>='",
+        "why": "maxVer is the TypeScript-named wrapper; the adapter calls max_ver from its own table, so no replay reaches this line. The unit tests check it (src/test/semver.test.ts, the tie 1.0.0+a against 1.0.0+b)"
+      },
+      {
+        "where": "semver-ts/src/index.ts:134",
+        "change": "'0' -> '1'",
+        "why": "maxVer is the TypeScript-named wrapper; the adapter calls max_ver from its own table, so no replay reaches this line. The unit tests check it (src/test/semver.test.ts, the tie 1.0.0+a against 1.0.0+b)"
+      },
+      {
+        "where": "semver-ts/src/index.ts:145",
+        "change": "'<' -> '<='",
+        "why": "minVer is the TypeScript-named wrapper; the adapter calls min_ver from its own table, so no replay reaches this line. The unit tests check it"
+      },
+      {
+        "where": "semver-ts/src/index.ts:145",
+        "change": "'0' -> '1'",
+        "why": "minVer is the TypeScript-named wrapper; the adapter calls min_ver from its own table, so no replay reaches this line. The unit tests check it"
+      },
+      {
+        "where": "semver-ts/src/protocol.ts:39",
+        "change": "'true' -> 'false'",
+        "why": "the adapter's answer to a request that is not a call of a ported function (a line that is not JSON, a name outside semver:, a function the port lacks); no recorded call reaches it"
+      },
+      {
+        "where": "semver-ts/src/protocol.ts:41",
+        "change": "'true' -> 'false'",
+        "why": "the adapter's answer to a request that is not a call of a ported function (a line that is not JSON, a name outside semver:, a function the port lacks); no recorded call reaches it"
+      },
+      {
+        "where": "semver-ts/src/protocol.ts:43",
+        "change": "'&&' -> '||'",
+        "why": "equivalent: every recorded call has kwargs as an object, so both forms take req.kwargs"
+      },
+      {
+        "where": "semver-ts/src/protocol.ts:46",
+        "change": "'true' -> 'false'",
+        "why": "the adapter's answer to a request that is not a call of a ported function (a line that is not JSON, a name outside semver:, a function the port lacks); no recorded call reaches it"
+      },
+      {
+        "where": "semver-ts/src/protocol.ts:48",
+        "change": "'true' -> 'false'",
+        "why": "the adapter's answer to a request that is not a call of a ported function (a line that is not JSON, a name outside semver:, a function the port lacks); no recorded call reaches it"
+      },
+      {
+        "where": "semver-ts/src/protocol.ts:51",
+        "change": "'true' -> 'false'",
+        "why": "the adapter's answer to a request that is not a call of a ported function (a line that is not JSON, a name outside semver:, a function the port lacks); no recorded call reaches it"
+      },
+      {
+        "where": "semver-ts/src/py.ts:47",
+        "change": "'0' -> '1'",
+        "why": "equivalent: two equal strings return 0 before the loop, so both iterators never end together"
+      },
+      {
+        "where": "semver-ts/src/py.ts:51",
+        "change": "'<' -> '<='",
+        "why": "equivalent: the branch runs only when cx !== cy, where < and <= agree"
+      },
+      {
+        "where": "semver-ts/src/py.ts:63",
+        "change": "'>=' -> '>'",
+        "why": "equivalent: '0' and '9' left to the slow path get the same value by walking back through their Nd run"
+      },
+      {
+        "where": "semver-ts/src/py.ts:63",
+        "change": "'<=' -> '<'",
+        "why": "equivalent: '0' and '9' left to the slow path get the same value by walking back through their Nd run"
+      },
+      {
+        "where": "semver-ts/src/py.ts:97",
+        "change": "'<' -> '<='",
+        "why": "equivalent: with i === j, chars[j] is past the end and not a space, so the loop stops as before"
+      },
+      {
+        "where": "semver-ts/src/py.ts:98",
+        "change": "'>' -> '>='",
+        "why": "equivalent: with j === i the extra step can only move j below i, and slice(i, j) is empty either way"
+      },
+      {
+        "where": "semver-ts/src/py.ts:113",
+        "change": "'>=' -> '>'",
+        "why": "equivalent: a sign alone or an empty string goes on to the !prevDigit check, which raises the same ValueError"
+      },
+      {
+        "where": "semver-ts/src/py.ts:145",
+        "change": "'===' -> '!=='",
+        "why": "equivalent: both branches raise TypeError; only the message differs, and messages are not compared"
+      },
+      {
+        "where": "semver-ts/src/py.ts:154",
+        "change": "'>' -> '>='",
+        "why": "needs a call the recorder cannot write: only infinite floats reach it, and JSON cannot carry them"
+      },
+      {
+        "where": "semver-ts/src/py.ts:154",
+        "change": "'0' -> '1'",
+        "why": "needs a call the recorder cannot write: only infinite floats reach it, and JSON cannot carry them"
+      },
+      {
+        "where": "semver-ts/src/py.ts:156",
+        "change": "'<' -> '<='",
+        "why": "equivalent: zero returned earlier, so x is never 0 here"
+      },
+      {
+        "where": "semver-ts/src/py.ts:175",
+        "change": "'<' -> '<='",
+        "why": "equivalent: U+0100 is printable, so no escaped character has cp === 0x100"
+      },
+      {
+        "where": "semver-ts/src/py.ts:176",
+        "change": "'<' -> '<='",
+        "why": "equivalent: U+10000 is printable, so no escaped character has cp === 0x10000"
+      },
+      {
+        "where": "semver-ts/src/py.ts:214",
+        "change": "'false' -> 'true'",
+        "why": "equivalent: truthy() is exported from py.ts but nothing calls it, and index.ts does not export it"
+      },
+      {
+        "where": "semver-ts/src/py.ts:216",
+        "change": "'!==' -> '==='",
+        "why": "equivalent: truthy() is exported from py.ts but nothing calls it, and index.ts does not export it"
+      },
+      {
+        "where": "semver-ts/src/py.ts:216",
+        "change": "'0' -> '1'",
+        "why": "equivalent: truthy() is exported from py.ts but nothing calls it, and index.ts does not export it"
+      },
+      {
+        "where": "semver-ts/src/py.ts:217",
+        "change": "'!==' -> '==='",
+        "why": "equivalent: truthy() is exported from py.ts but nothing calls it, and index.ts does not export it"
+      },
+      {
+        "where": "semver-ts/src/py.ts:217",
+        "change": "'0' -> '1'",
+        "why": "equivalent: truthy() is exported from py.ts but nothing calls it, and index.ts does not export it"
+      },
+      {
+        "where": "semver-ts/src/py.ts:218",
+        "change": "'>' -> '>='",
+        "why": "equivalent: truthy() is exported from py.ts but nothing calls it, and index.ts does not export it"
+      },
+      {
+        "where": "semver-ts/src/py.ts:218",
+        "change": "'0' -> '1'",
+        "why": "equivalent: truthy() is exported from py.ts but nothing calls it, and index.ts does not export it"
+      },
+      {
+        "where": "semver-ts/src/py.ts:219",
+        "change": "'>' -> '>='",
+        "why": "equivalent: truthy() is exported from py.ts but nothing calls it, and index.ts does not export it"
+      },
+      {
+        "where": "semver-ts/src/py.ts:219",
+        "change": "'0' -> '1'",
+        "why": "equivalent: truthy() is exported from py.ts but nothing calls it, and index.ts does not export it"
+      },
+      {
+        "where": "semver-ts/src/py.ts:220",
+        "change": "'>' -> '>='",
+        "why": "equivalent: truthy() is exported from py.ts but nothing calls it, and index.ts does not export it"
+      },
+      {
+        "where": "semver-ts/src/py.ts:220",
+        "change": "'0' -> '1'",
+        "why": "equivalent: truthy() is exported from py.ts but nothing calls it, and index.ts does not export it"
+      },
+      {
+        "where": "semver-ts/src/version.ts:21",
+        "change": "'10' -> '11'",
+        "why": "equivalent: a number of 10**255 or more has at least 256 digits and fails the 255-character length check first"
+      },
+      {
+        "where": "semver-ts/src/version.ts:62",
+        "change": "'<' -> '<='",
+        "why": "equivalent: U+0080 is not a decimal digit, so it never reaches this line"
+      },
+      {
+        "where": "semver-ts/src/version.ts:68",
+        "change": "'<' -> '<='",
+        "why": "equivalent: runs only when the two values differ, where < and <= agree"
+      },
+      {
+        "where": "semver-ts/src/version.ts:69",
+        "change": "'<' -> '<='",
+        "why": "equivalent: runs only when the two values differ, where < and <= agree"
+      },
+      {
+        "where": "semver-ts/src/version.ts:81",
+        "change": "'<' -> '<='",
+        "why": "equivalent: runs only when the lengths differ, where < and <= agree"
+      },
+      {
+        "where": "semver-ts/src/version.ts:116",
+        "change": "'===' -> '!=='",
+        "why": "equivalent: asInt only feeds the 10**255 limit check, which True, False and any non-int never reach"
+      },
+      {
+        "where": "semver-ts/src/version.ts:116",
+        "change": "'1' -> '2'",
+        "why": "equivalent: asInt only feeds the 10**255 limit check, which True, False and any non-int never reach"
+      },
+      {
+        "where": "semver-ts/src/version.ts:116",
+        "change": "'1' -> '0'",
+        "why": "equivalent: asInt only feeds the 10**255 limit check, which True, False and any non-int never reach"
+      },
+      {
+        "where": "semver-ts/src/version.ts:116",
+        "change": "'0' -> '1'",
+        "why": "equivalent: asInt only feeds the 10**255 limit check, which True, False and any non-int never reach"
+      },
+      {
+        "where": "semver-ts/src/version.ts:117",
+        "change": "'>=' -> '>'",
+        "why": "equivalent: a part of 10**255 or more fails the length check (line 122 or 130) with the same ValueError, and a negative one the negative check"
+      },
+      {
+        "where": "semver-ts/src/version.ts:117",
+        "change": "'||' -> '&&'",
+        "why": "equivalent: a part of 10**255 or more fails the length check (line 122 or 130) with the same ValueError, and a negative one the negative check"
+      },
+      {
+        "where": "semver-ts/src/version.ts:117",
+        "change": "'<=' -> '<'",
+        "why": "equivalent: a part of 10**255 or more fails the length check (line 122 or 130) with the same ValueError, and a negative one the negative check"
+      },
+      {
+        "where": "semver-ts/src/version.ts:122",
+        "change": "'>=' -> '>'",
+        "why": "equivalent: a part equal to 10**255 has 256 digits and fails the length check on line 130 with the same ValueError"
+      },
+      {
+        "where": "semver-ts/src/version.ts:274",
+        "change": "'&&' -> '||'",
+        "why": "equivalent: an expression that starts with neither an operator nor a digit fails to parse as a version, so both forms raise ValueError"
+      },
+      {
+        "where": "semver-ts/src/version.ts:297",
+        "change": "'||' -> '&&'",
+        "why": "equivalent: typeName only builds error messages, which are not compared"
+      },
+      {
+        "where": "semver-ts/src/version.ts:301",
+        "change": "'===' -> '!=='",
+        "why": "equivalent: typeName only builds error messages, which are not compared"
+      }
+    ]
+  },
+  "coverage": {
+    "tool": "coverage.py 7.18.0 --branch",
+    "scope": [
+      "semver"
+    ],
+    "lines": [
+      387,
+      518
+    ],
+    "branches": [
+      98,
+      150
+    ],
+    "by_tape": {
+      "edge": {
+        "lines": [
+          363,
+          518
+        ],
+        "branches": [
+          81,
+          150
+        ]
+      },
+      "holdout": {
+        "lines": [
+          382,
+          518
+        ],
+        "branches": [
+          93,
+          150
+        ]
+      },
+      "random": {
+        "lines": [
+          380,
+          518
+        ],
+        "branches": [
+          90,
+          150
+        ]
+      },
+      "suite": {
+        "lines": [
+          363,
+          518
+        ],
+        "branches": [
+          79,
+          150
+        ]
+      }
+    },
+    "missed": [
+      "semver/cli.py and semver/__main__.py: the command line, not ported",
+      "semver/_deprecated.py line 170: parse_version_info, which returns an object and is not ported",
+      "semver/version.py: the comparison operators and their decorator (lines 62-82), the read-only property setters, __iter__, __getitem__, __repr__, __hash__, next_version and is_compatible; no ported function calls them",
+      "semver/version.py line 468: bump_prerelease(bump_when_empty=True), which the module-level bump_prerelease never passes",
+      "semver/version.py lines 842-852: parse with optional_minor_and_patch=True, which no module-level function passes"
+    ]
+  },
+  "verified": "2026-12-03"
+}

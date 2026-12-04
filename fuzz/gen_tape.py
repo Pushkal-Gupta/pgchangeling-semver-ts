@@ -1,13 +1,14 @@
 """Record a tape of random calls to python-semver's module-level functions.
 
-The original functions are called directly, inside PGoblin's Shapeshifter recorder, so the
+The original functions are called directly, inside the PGchangeling recorder, so the
 tape holds what python-semver really answered. Inputs are built from random parts:
 numbers (with leading zeros and very long ones now and then), prerelease and build
 identifiers (valid and invalid), and small mutations of the whole string.
 
-    PYTHONPATH=<python-semver>/src python gen_tape.py OUT.jsonl [N] [SEED]
+    PYTHONPATH=<python-semver>/src python gen_tape.py OUT.jsonl [N] [SEED] [--coverage]
 
-pgoblin must be importable (pgoblin.shapeshift.Recorder).
+The recorder must be importable: the pgchangeling package, or PGoblin's pgoblin.changeling
+(see _recorder.py). --coverage also writes OUT.coverage.json.
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ import random
 import sys
 import warnings
 
-from pgoblin.shapeshift import Recorder, save_tape
+from _recorder import recording, wants_coverage
 
 FUNCS = [
     "compare", "match", "bump_major", "bump_minor", "bump_patch", "bump_prerelease",
@@ -117,11 +118,12 @@ def part_value(r: random.Random, name: str) -> object:
 
 
 def main() -> int:
+    coverage = wants_coverage()
     out = sys.argv[1]
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 4000
     r = random.Random(int(sys.argv[3]) if len(sys.argv) > 3 else 20261202)
     warnings.simplefilter("ignore")
-    with Recorder([f"semver:{f}" for f in FUNCS]) as rec:
+    with recording([f"semver:{f}" for f in FUNCS], out, coverage):
         import semver
         from semver import Version
         for i in range(n):
@@ -173,8 +175,6 @@ def main() -> int:
                     getattr(semver, f)(v)
             except (ValueError, TypeError):
                 pass
-    save_tape(out, rec.calls)
-    print(f"recorded {len(rec.calls)} call(s), skipped {rec.skipped}", file=sys.stderr)
     return 0
 
 

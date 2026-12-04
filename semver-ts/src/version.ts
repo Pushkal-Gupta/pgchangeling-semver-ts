@@ -13,6 +13,7 @@ import {
   pyRepr,
   pyStr,
   pyStrCmp,
+  PyError,
   typeError,
   valueError,
 } from "./py.js";
@@ -51,7 +52,7 @@ function bindVersionArgs(args: PyValue[], kwargs: Record<string, PyValue>): PyVa
   }
   if (out[0] === undefined) throw typeError("Version.__init__() missing 1 required positional argument: 'major'");
   const defaults: PyValue[] = [null, 0n, 0n, null, null];
-  return NAMES.map((_, i) => (out[i] === undefined ? (defaults[i] as PyValue) : (out[i] as PyValue)));
+  return NAMES.map((_, i) => (out[i] === undefined ? (defaults[i] as PyValue) : (out[i])));
 }
 
 type Key = [0, number, string] | [1, 0, string];
@@ -165,7 +166,7 @@ export class Version {
   }
 
   toString(): string {
-    let s = `${this.major}.${this.minor}.${this.patch}`;
+    let s = [this.major, this.minor, this.patch].join(".");
     if (this.prerelease) s += `-${this.prerelease}`;
     if (this.build) s += `+${this.build}`;
     return s;
@@ -194,7 +195,7 @@ export class Version {
 
   static incrementString(s: string): string {
     let last: RegExpExecArray | null = null;
-    for (const m of s.matchAll(LAST_NUMBER)) last = m as RegExpExecArray;
+    for (const m of s.matchAll(LAST_NUMBER)) last = m;
     if (last) {
       const next = (intFromStr(last[0]) + 1n).toString();
       const start = last.index;
@@ -260,6 +261,11 @@ export class Version {
   }
 
   match(matchExpr: PyValue): boolean {
+    if (Array.isArray(matchExpr)) return this.matchList(matchExpr);
+    if (matchExpr !== null && isDict(matchExpr)) {
+      // match_expr[:2] looks the slice up as a key (a slice is hashable from Python 3.12).
+      throw new PyError("KeyError", "slice(None, 2, None)");
+    }
     if (typeof matchExpr !== "string") {
       throw typeError(`'${typeName(matchExpr)}' object is not subscriptable`);
     }
@@ -286,6 +292,25 @@ export class Version {
       case ">=": return c >= 0;
       default: return c <= 0;
     }
+  }
+
+  /** match() given a list, as Python reads one: match_expr[:2] is a list, never equal to an
+   * operator, so a first item of exactly ">" or "<" is the operator and the rest of the list
+   * is the version; else a first item that is a substring of "0123456789" means "==" with the
+   * whole list as the version (a first item that is not a str raises TypeError there). */
+  private matchList(expr: PyValue[]): boolean {
+    const first = expr[0];
+    if (first === ">" || first === "<") {
+      const c = this.compare(expr.slice(1));
+      return first === ">" ? c === 1 : c === -1;
+    }
+    if (first !== undefined) {
+      if (typeof first !== "string") {
+        throw typeError(`'in <string>' requires string as left operand, not ${typeName(first)}`);
+      }
+      if ("0123456789".includes(first)) return this.compare(expr) === 0;
+    }
+    throw valueError(`match_expr parameter should be in format <op><ver>, You provided: ${pyRepr(expr)}`);
   }
 
   replace(parts: Record<string, PyValue>): Version {

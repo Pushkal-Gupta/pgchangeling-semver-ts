@@ -1,21 +1,32 @@
 {
-  "name": "@pushkal-gupta/semver-py",
-  "version": "0.1.0",
-  "description": "python-semver's module functions in TypeScript, answering as Python does: a port proved by replaying 24,876 calls recorded from the Python original",
-  "keywords": ["semver", "semantic-versioning", "python-semver", "port", "typescript"],
-  "homepage": "https://shapeshift.pgremlin.com/ports/semver-ts",
+  "name": "pgchangeling-semver",
+  "version": "0.1.1",
+  "description": "python-semver's module functions in TypeScript, answering as Python does: a port proved by replaying 25,370 calls recorded from the Python original",
+  "keywords": [
+    "semver",
+    "semantic-versioning",
+    "python-semver",
+    "port",
+    "typescript"
+  ],
+  "homepage": "https://changeling.pgremlin.com/ports/semver-ts",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Pushkal-Gupta/shapeshift-semver-ts",
+    "url": "git+https://github.com/Pushkal-Gupta/pgchangeling-semver-ts.git",
     "directory": "semver-ts"
   },
-  "bugs": { "url": "https://github.com/Pushkal-Gupta/shapeshift-semver-ts/issues" },
+  "bugs": {
+    "url": "https://github.com/Pushkal-Gupta/pgchangeling-semver-ts/issues"
+  },
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -32,9 +43,14 @@
     "test": "tsc -p . && node --test dist/test/*.test.js",
     "prepublishOnly": "npm test"
   },
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@types/node": "^22.10.0",
-    "typescript": "^5.7.0"
+    "eslint": "10.15.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "8.73.0"
   }
 }

@@ -11,7 +11,7 @@ Please do not report a vulnerability in a public issue, pull request or comment.
 
 Report it privately through GitHub instead: open the **Security** tab of this repository
 and choose **Report a vulnerability**, or go straight to
-<https://github.com/Pushkal-Gupta/shapeshift-semver-ts/security/advisories/new>. If that
+<https://github.com/Pushkal-Gupta/pgchangeling-semver-ts/security/advisories/new>. If that
 form is not
 available to you, email support@pgremlin.com.
 

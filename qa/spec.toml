@@ -1,0 +1,1708 @@
+# Release-testing spec for pgchangeling-semver (the TypeScript port), in the format of
+# pgchangeling.qa.spec. The oracle is python-semver at commit 72734e6 (qa/run.sh clones it
+# into qa/work/python-semver); every case is called on it through the recorder, saved as a
+# tape under shadow/qa/, and replayed on the port's adapter (semver-ts/dist/adapter.js).
+#
+# The domains below come from python-semver's source (src/semver/version.py and
+# src/semver/_deprecated.py at 72734e6):
+# - a version string matches Version._REGEX (re.VERBOSE | re.ASCII, anchored with \Z), and
+#   is at most MAX_LENGTH = 255 characters;
+# - major, minor and patch are int(x) of the argument, must be >= 0, and every part
+#   together, with the dots and the - and + separators, must fit in 255 characters;
+# - prerelease identifiers: 0 | [1-9]\d* | \d*[a-zA-Z-][0-9a-zA-Z-]*; build identifiers
+#   [0-9a-zA-Z-]+ (both ASCII only);
+# - prerelease and build given to the constructor are str(x), not validated;
+# - compare() takes a str, a dict of the constructor's keywords, a list or tuple of its
+#   positional arguments, or a Version, and raises TypeError for anything else.
+#
+# TOML has no null and no integer past 64 bits: such values are written as
+# { "$json" = "..." } (pgchangeling.qa.spec). The generators also add 2**64, 10**30 and the
+# like on their own (error guessing and the bigint pattern), and the edge tape holds
+# integers at the 10**255 limit.
+
+[package]
+name = "pgchangeling-semver"
+version = "0.1.1"
+language = "node"
+upstream = "python-semver"
+upstream_version = "3.2.0.dev0 (commit 72734e6)"
+original_path = "qa/work/python-semver/src"
+port_cmd = ["node", "semver-ts/dist/adapter.js"]
+port_src = ["semver-ts/src/version.ts", "semver-ts/src/index.ts", "semver-ts/src/py.ts",
+            "semver-ts/src/protocol.ts"]
+build = "cd semver-ts && npm run --silent build"
+readme = "semver-ts/README.md"
+log = "LOG.md"
+
+[not_applicable]
+state = "The ported functions are pure: each call builds a fresh Version from its arguments and returns a new string, number, bool or dict, and python-semver's module functions keep nothing between calls (no cache, no global, no mutable object handed back), so there are no states or transitions to walk; call sequences are covered by use case testing instead."
+
+[artifact]
+# npm pack of semver-ts/ (the files the package.json "files" list ships), installed with
+# npm into a fresh folder; the adapter that serves the tapes imports the installed package
+# by its name, from that folder's node_modules, and never the source tree
+# (qa/installed_adapter.mjs). QA_ROOT is this repository (qa/run.sh sets it).
+build = 'cd semver-ts && npm run --silent build && npm pack --silent --pack-destination "{dist}"'
+prepare = 'cp "$QA_ROOT/qa/installed_adapter.mjs" .'
+serve = ["node", "installed_adapter.mjs"]
+
+[security]
+memory_mb = 2048
+big_timeout_s = 60
+
+[depth]
+low = 10
+medium = 30
+high = 60
+
+[white]
+# The module functions are thin wrappers: the logic the port reimplements is in Version,
+# so the white-box measures cover both (python-semver's src/semver/_deprecated.py and
+# src/semver/version.py). The tapes call semver:<name>; the Version methods run inside.
+targets = [
+  "semver:compare", "semver:match", "semver:parse", "semver:max_ver", "semver:min_ver",
+  "semver:format_version", "semver:bump_major", "semver:bump_minor", "semver:bump_patch",
+  "semver:bump_prerelease", "semver:bump_build", "semver:finalize_version", "semver:replace",
+  "semver:Version.is_valid",
+  "semver.version:_cmp",
+  "semver.version:Version.__init__", "semver.version:Version._validate_identifiers",
+  "semver.version:Version._prerelease_key", "semver.version:Version._nat_cmp",
+  "semver.version:Version.to_tuple", "semver.version:Version.to_dict",
+  "semver.version:Version._increment_prerelease", "semver.version:Version._increment_string",
+  "semver.version:Version.bump_major", "semver.version:Version.bump_minor",
+  "semver.version:Version.bump_patch", "semver.version:Version.bump_prerelease",
+  "semver.version:Version.bump_build", "semver.version:Version.compare",
+  "semver.version:Version.__str__", "semver.version:Version.finalize_version",
+  "semver.version:Version.match", "semver.version:Version.parse",
+  "semver.version:Version.replace",
+]
+port_dir = "semver-ts"
+port_sources = ["src/version.ts", "src/index.ts", "src/py.ts", "src/protocol.ts",
+                "src/adapter.ts"]
+# The port's own coverage while every tape replays through it (qa/port_coverage.mjs runs
+# under node's test runner, so --experimental-test-coverage measures it), as lcov.
+port_coverage_cmd = ["node", "--test", "--experimental-test-coverage", "--enable-source-maps",
+                     "--test-reporter=lcov", "--test-reporter-destination={out}",
+                     "--test-coverage-include=dist/*.js", "--test-coverage-exclude=dist/test/**",
+                     "../qa/port_coverage.test.mjs"]
+port_coverage_file = "{out}"
+port_coverage_format = "lcov"
+
+[white.reasons]
+# Each item the tapes do not reach on the original, with why it cannot be reached from the
+# ported functions (ids as qa/white/<technique>.json lists them).
+"qa/work/python-semver/src/semver/version.py:468" = "bump_when_empty is a keyword of Version.bump_prerelease that the module function semver.bump_prerelease(version, token) never passes, so from the ported functions it is always False."
+"qa/work/python-semver/src/semver/version.py:467->468" = "bump_when_empty is a keyword of Version.bump_prerelease that the module function semver.bump_prerelease(version, token) never passes, so from the ported functions it is always False."
+"qa/work/python-semver/src/semver/version.py:824" = "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it."
+"qa/work/python-semver/src/semver/version.py:823->824" = "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it."
+"qa/work/python-semver/src/semver/version.py:842" = "optional_minor_and_patch is a keyword of Version.parse that the module functions never pass, so it is always False from the ported functions."
+"qa/work/python-semver/src/semver/version.py:841->842" = "optional_minor_and_patch is a keyword of Version.parse that the module functions never pass, so it is always False from the ported functions."
+"qa/work/python-semver/src/semver/version.py:850" = "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here."
+"qa/work/python-semver/src/semver/version.py:849->850" = "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here."
+"qa/work/python-semver/src/semver/version.py:852" = "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here."
+"qa/work/python-semver/src/semver/version.py:851->852" = "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here."
+"semver.version:Version._increment_string#P3" = "This basis path skips the for loop and then finds match truthy, but match is still None when the loop never ran, so the path is infeasible."
+"semver.version:Version.bump_prerelease#P5" = "bump_when_empty is a keyword of Version.bump_prerelease that the module function semver.bump_prerelease(version, token) never passes, so from the ported functions it is always False."
+"semver.version:Version.parse#P5" = "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it. (This path also needs optional_minor_and_patch.)"
+"semver.version:Version.parse#P6" = "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it. (This path also needs optional_minor_and_patch.)"
+"semver.version:Version.parse#P7" = "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it. (This path also needs optional_minor_and_patch.)"
+"semver.version:Version.parse#P8" = "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it."
+"semver.version:Version.parse#P9" = "_native_parse_parts is the optional fast_semver_rs_backend, deliberately absent on python-semver's default path (the line carries pragma: no cover), so it is always None here."
+"semver.version:Version.parse#P10" = "_native_parse_parts is the optional fast_semver_rs_backend, deliberately absent on python-semver's default path (the line carries pragma: no cover), so it is always None here."
+"semver.version:Version._prerelease_key@L251d2c1:false" = "The right operand of this or is the constant '0', which is always truthy, so it is never false and cannot change the outcome; the left operand decides which value is returned, and the result is truthy either way."
+"semver.version:Version._prerelease_key@L251d2:FF" = "The right operand of this or is the constant '0', which is always truthy, so it is never false and cannot change the outcome; the left operand decides which value is returned, and the result is truthy either way."
+"semver.version:Version._prerelease_key@L251d2c0:mcdc" = "The expression identifier.lstrip('0') or '0' selects a value, and both its results are non-empty strings, so its truth value never changes and no condition can flip it; both operands are evaluated (vectors T- and FT were seen), which is what the port must match."
+"semver.version:Version._prerelease_key@L251d2c1:mcdc" = "The right operand of this or is the constant '0', which is always truthy, so it is never false and cannot change the outcome; the left operand decides which value is returned, and the result is truthy either way."
+"semver.version:Version._nat_cmp@L256d0c0:false" = "Version.compare calls _nat_cmp only after it has returned for an empty or missing prerelease on either side, so a and b are always non-empty strings here and the or's right operand '' is never evaluated."
+"semver.version:Version._nat_cmp@L256d0c1:true" = "Version.compare calls _nat_cmp only after it has returned for an empty or missing prerelease on either side, so a and b are always non-empty strings here and the or's right operand '' is never evaluated."
+"semver.version:Version._nat_cmp@L256d0c1:false" = "Version.compare calls _nat_cmp only after it has returned for an empty or missing prerelease on either side, so a and b are always non-empty strings here and the or's right operand '' is never evaluated."
+"semver.version:Version._nat_cmp@L256d0:FF" = "Version.compare calls _nat_cmp only after it has returned for an empty or missing prerelease on either side, so a and b are always non-empty strings here and the or's right operand '' is never evaluated."
+"semver.version:Version._nat_cmp@L256d0:FT" = "Version.compare calls _nat_cmp only after it has returned for an empty or missing prerelease on either side, so a and b are always non-empty strings here and the or's right operand '' is never evaluated."
+"semver.version:Version._nat_cmp@L256d0c0:mcdc" = "Version.compare calls _nat_cmp only after it has returned for an empty or missing prerelease on either side, so a and b are always non-empty strings here and the or's right operand '' is never evaluated."
+"semver.version:Version._nat_cmp@L256d0c1:mcdc" = "Version.compare calls _nat_cmp only after it has returned for an empty or missing prerelease on either side, so a and b are always non-empty strings here and the or's right operand '' is never evaluated."
+"semver.version:Version._nat_cmp@L257d1c0:false" = "Version.compare calls _nat_cmp only after it has returned for an empty or missing prerelease on either side, so a and b are always non-empty strings here and the or's right operand '' is never evaluated."
+"semver.version:Version._nat_cmp@L257d1c1:true" = "Version.compare calls _nat_cmp only after it has returned for an empty or missing prerelease on either side, so a and b are always non-empty strings here and the or's right operand '' is never evaluated."
+"semver.version:Version._nat_cmp@L257d1c1:false" = "Version.compare calls _nat_cmp only after it has returned for an empty or missing prerelease on either side, so a and b are always non-empty strings here and the or's right operand '' is never evaluated."
+"semver.version:Version._nat_cmp@L257d1:FF" = "Version.compare calls _nat_cmp only after it has returned for an empty or missing prerelease on either side, so a and b are always non-empty strings here and the or's right operand '' is never evaluated."
+"semver.version:Version._nat_cmp@L257d1:FT" = "Version.compare calls _nat_cmp only after it has returned for an empty or missing prerelease on either side, so a and b are always non-empty strings here and the or's right operand '' is never evaluated."
+"semver.version:Version._nat_cmp@L257d1c0:mcdc" = "Version.compare calls _nat_cmp only after it has returned for an empty or missing prerelease on either side, so a and b are always non-empty strings here and the or's right operand '' is never evaluated."
+"semver.version:Version._nat_cmp@L257d1c1:mcdc" = "Version.compare calls _nat_cmp only after it has returned for an empty or missing prerelease on either side, so a and b are always non-empty strings here and the or's right operand '' is never evaluated."
+"semver.version:Version.bump_prerelease@L467d1c0:true" = "bump_when_empty is a keyword of Version.bump_prerelease that the module function semver.bump_prerelease(version, token) never passes, so from the ported functions it is always False."
+"semver.version:Version.bump_prerelease@L467d1:T" = "bump_when_empty is a keyword of Version.bump_prerelease that the module function semver.bump_prerelease(version, token) never passes, so from the ported functions it is always False."
+"semver.version:Version.bump_prerelease@L467d1c0:mcdc" = "bump_when_empty is a keyword of Version.bump_prerelease that the module function semver.bump_prerelease(version, token) never passes, so from the ported functions it is always False."
+"semver.version:Version.parse@L823d0c0:true" = "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it."
+"semver.version:Version.parse@L823d0:T" = "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it."
+"semver.version:Version.parse@L823d0c0:mcdc" = "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it."
+"semver.version:Version.parse@L833d3c0:true" = "_native_parse_parts is the optional fast_semver_rs_backend, deliberately absent on python-semver's default path (the line carries pragma: no cover), so it is always None here."
+"semver.version:Version.parse@L833d3:TF" = "_native_parse_parts is the optional fast_semver_rs_backend, deliberately absent on python-semver's default path (the line carries pragma: no cover), so it is always None here."
+"semver.version:Version.parse@L833d3:TT" = "_native_parse_parts is the optional fast_semver_rs_backend, deliberately absent on python-semver's default path (the line carries pragma: no cover), so it is always None here."
+"semver.version:Version.parse@L833d3c0:mcdc" = "_native_parse_parts is the optional fast_semver_rs_backend, deliberately absent on python-semver's default path (the line carries pragma: no cover), so it is always None here."
+"semver.version:Version.parse@L833d3c1:true" = "_native_parse_parts is the optional fast_semver_rs_backend, deliberately absent on python-semver's default path (the line carries pragma: no cover), so it is always None here. The second condition is evaluated only when the first is true."
+"semver.version:Version.parse@L833d3c1:false" = "_native_parse_parts is the optional fast_semver_rs_backend, deliberately absent on python-semver's default path (the line carries pragma: no cover), so it is always None here. The second condition is evaluated only when the first is true."
+"semver.version:Version.parse@L833d3c1:mcdc" = "_native_parse_parts is the optional fast_semver_rs_backend, deliberately absent on python-semver's default path (the line carries pragma: no cover), so it is always None here. The second condition is evaluated only when the first is true."
+"semver.version:Version.parse@L841d4c0:true" = "optional_minor_and_patch is a keyword of Version.parse that the module functions never pass, so it is always False from the ported functions."
+"semver.version:Version.parse@L841d4:T" = "optional_minor_and_patch is a keyword of Version.parse that the module functions never pass, so it is always False from the ported functions."
+"semver.version:Version.parse@L841d4c0:mcdc" = "optional_minor_and_patch is a keyword of Version.parse that the module functions never pass, so it is always False from the ported functions."
+"semver.version:Version.parse@L849d6c0:false" = "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here."
+"semver.version:Version.parse@L849d6:F" = "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here."
+"semver.version:Version.parse@L849d6c0:mcdc" = "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here."
+"semver.version:Version.parse@L851d7c0:false" = "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here."
+"semver.version:Version.parse@L851d7:F" = "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here."
+"semver.version:Version.parse@L851d7c0:mcdc" = "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here."
+"semver.version:Version.__init__@L205:0" = "The loop runs over the fixed pair (prerelease, build), so it always runs exactly 2 times; 0, 1 and many are infeasible."
+"semver.version:Version.__init__@L205:1" = "The loop runs over the fixed pair (prerelease, build), so it always runs exactly 2 times; 0, 1 and many are infeasible."
+"semver.version:Version.__init__@L205:many" = "The loop runs over the fixed pair (prerelease, build), so it always runs exactly 2 times; 0, 1 and many are infeasible."
+"semver.version:Version.__init__@L191:0" = "The loop runs over the three-item dict of major, minor and patch, so it never runs 0 times (1 and 2 are seen when a negative part raises early)."
+"semver.version:Version.__init__@L178:0" = "The loop runs over the fixed five-tuple of the constructor's arguments, so it never runs 0 times."
+"semver.version:Version._validate_identifiers@L231:0" = "str.split('.') always returns at least one item, so the loop never runs 0 times."
+"semver.version:Version._nat_cmp@L259:0" = "Both lists come from str.split('.'), which always returns at least one item, so zip() always yields at least one pair."
+"semver.version:Version._increment_string:match@L382->L383->L387" = "A re.Match object is always truthy, and match is None only when the loop never ran; so a match found in the loop never takes the false branch, and the initial None never reaches the true branch."
+"semver.version:Version._increment_string:match@L380->L383->L384" = "A re.Match object is always truthy, and match is None only when the loop never ran; so a match found in the loop never takes the false branch, and the initial None never reaches the true branch."
+"semver.version:Version._increment_string:match@L380->L385" = "A re.Match object is always truthy, and match is None only when the loop never ran; so a match found in the loop never takes the false branch, and the initial None never reaches the true branch."
+"semver.version:Version._increment_string:match@L380->L384" = "A re.Match object is always truthy, and match is None only when the loop never ran; so a match found in the loop never takes the false branch, and the initial None never reaches the true branch."
+"semver.version:Version.bump_prerelease:bump_when_empty@entry->L467->L468" = "bump_when_empty is a keyword of Version.bump_prerelease that the module function semver.bump_prerelease(version, token) never passes, so from the ported functions it is always False."
+"semver.version:Version.bump_prerelease:patch@L468->L480" = "bump_when_empty is a keyword of Version.bump_prerelease that the module function semver.bump_prerelease(version, token) never passes, so from the ported functions it is always False."
+"semver.version:Version.bump_prerelease:patch@L463->L468" = "bump_when_empty is a keyword of Version.bump_prerelease that the module function semver.bump_prerelease(version, token) never passes, so from the ported functions it is always False."
+"semver.version:Version.parse:cls@entry->L842" = "optional_minor_and_patch is a keyword of Version.parse that the module functions never pass, so it is always False from the ported functions."
+"semver.version:Version.parse:match@L842->L848" = "optional_minor_and_patch is a keyword of Version.parse that the module functions never pass, so it is always False from the ported functions."
+"semver.version:Version.parse:match@L842->L845->L848" = "optional_minor_and_patch is a keyword of Version.parse that the module functions never pass, so it is always False from the ported functions."
+"semver.version:Version.parse:match@L842->L845->L846" = "optional_minor_and_patch is a keyword of Version.parse that the module functions never pass, so it is always False from the ported functions."
+"semver.version:Version.parse:optional_minor_and_patch@entry->L841->L842" = "optional_minor_and_patch is a keyword of Version.parse that the module functions never pass, so it is always False from the ported functions."
+"semver.version:Version.parse:version@entry->L842" = "optional_minor_and_patch is a keyword of Version.parse that the module functions never pass, so it is always False from the ported functions."
+"semver.version:Version.parse:matched_version_parts@L848->L851->L852" = "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here."
+"semver.version:Version.parse:matched_version_parts@L848->L852" = "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here."
+"semver.version:Version.parse:matched_version_parts@L848->L849->L850" = "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here."
+"semver.version:Version.parse:matched_version_parts@L848->L850" = "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here."
+"semver.version:Version.parse:cls@entry->L835" = "_native_parse_parts is the optional fast_semver_rs_backend, deliberately absent on python-semver's default path (the line carries pragma: no cover), so it is always None here."
+"semver.version:Version.parse:optional_minor_and_patch@entry->L833->L834" = "_native_parse_parts is the optional fast_semver_rs_backend, deliberately absent on python-semver's default path (the line carries pragma: no cover), so it is always None here."
+"semver.version:Version.parse:version@entry->L835" = "_native_parse_parts is the optional fast_semver_rs_backend, deliberately absent on python-semver's default path (the line carries pragma: no cover), so it is always None here."
+"semver.version:Version.parse:version@entry->L823->L824" = "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it."
+"semver.version:Version.parse:version@entry->L824" = "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it."
+"semver.version:Version.parse:version@L824->L846" = "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it."
+"semver.version:Version.parse:version@L824->L842" = "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it."
+"semver.version:Version.parse:version@L824->L844" = "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it."
+"semver.version:Version.parse:version@L824->L835" = "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it."
+"semver.version:Version.parse:version@L824->L828->L833" = "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it."
+"semver.version:Version.parse:version@L824->L828->L829" = "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it."
+
+# Static analysis: tsc --strict --noEmit and eslint with semver-ts/eslint.config.mjs (eslint's
+# recommended rules and typescript-eslint's strictTypeChecked). Each finding left after the
+# fixes is suppressed here with its reason; qa/white/static.json lists every one.
+[[white.static_suppress]]
+rule = "@typescript-eslint/restrict-template-expressions"
+path = "src/version.ts"
+reason = "Each is a number written in decimal (MAX_LENGTH in the length message, an argument count), or a part name looked up by an index that is always 0, 1 or 2; a template literal writes each exactly as Python does."
+[[white.static_suppress]]
+rule = "@typescript-eslint/restrict-template-expressions"
+path = "src/py.ts"
+reason = "floatRepr writes the first mantissa digit of toExponential() (always present for a finite non-zero number, so never undefined) and the exponent as a number in decimal, which is Python's float repr."
+[[white.static_suppress]]
+rule = "@typescript-eslint/no-base-to-string"
+path = "src/index.ts"
+reason = "max_ver and min_ver stringify one of their two arguments only after Version.parse() accepted both, and parse() throws TypeError for anything but a str, so the value is always a string."
+[[white.static_suppress]]
+rule = "@typescript-eslint/no-misused-spread"
+path = "src/py.ts"
+reason = "Spreading a string into code points is deliberate: Python's str is a sequence of code points (len(), slicing, isdecimal() per character), not of grapheme clusters, so the rule's suggestion (Intl.Segmenter) would give answers Python does not."
+[[white.static_suppress]]
+rule = "@typescript-eslint/no-misused-spread"
+path = "src/version.ts"
+reason = "match() slices match_expr by code point, as Python's match_expr[:2] does; grapheme clusters (the rule's suggestion) would differ from Python."
+[[white.static_suppress]]
+rule = "@typescript-eslint/no-unused-vars"
+path = "src/py.ts"
+line = 35
+reason = "pyLen counts the code points of a string with for (const _ of s); the loop variable is unused on purpose and named _ for that."
+[[white.static_suppress]]
+rule = "@typescript-eslint/no-floating-promises"
+path = "src/test/semver.test.ts"
+reason = "node:test's test() returns a promise the test runner itself awaits and reports; awaiting it in the file is not how node:test is used, and an unawaited test still fails the run."
+
+# ---------------------------------------------------------------------------------------
+# compare(ver1, ver2)
+[[function]]
+target = "semver:compare"
+source = "qa/work/python-semver/src/semver/_deprecated.py"
+risk = { likelihood = 3, impact = 3 }
+
+  [[function.param]]
+  name = "ver1"
+  type = "str"
+  nominal = "1.2.3"
+  max_len = 255
+  boundaries = ["0.0.0", "1.0.0-0", "1.0.0-0.0", "1.0.0+0"]
+    [[function.param.class]]
+    name = "release"
+    values = ["1.2.3", "0.0.0", "10.20.30"]
+    [[function.param.class]]
+    name = "prerelease"
+    values = ["1.0.0-alpha", "1.0.0-alpha.1", "1.0.0-0.3.7", "1.0.0-x.7.z.92", "1.0.0-rc.10"]
+    [[function.param.class]]
+    name = "build"
+    values = ["1.0.0+20130313144700", "1.0.0-beta+exp.sha.5114f85", "1.0.0+21AF26D3--117B344092BD"]
+    [[function.param.class]]
+    name = "huge numbers"
+    values = ["99999999999999999999999.999999999999.99999999999999999", "18446744073709551616.0.0"]
+    [[function.param.class]]
+    name = "invalid string"
+    valid = false
+    values = ["1.2", "", "v1.2.3", "01.2.3", "1.2.3-", "1.2.3+", "1.2.3-01", "1.2.3-a..b", " 1.2.3", "1.2.3\n"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [7, ["1.2.3"], { major = 1 }]
+
+  [[function.param]]
+  name = "ver2"
+  type = "any"
+  nominal = "1.2.4"
+    [[function.param.class]]
+    name = "string"
+    values = ["1.2.4", "1.2.3", "1.0.0-alpha.beta", "2.0.0+build"]
+    [[function.param.class]]
+    name = "dict"
+    values = [{ major = 1, minor = 2, patch = 3 }, { major = 1, prerelease = "rc.1" }, { major = 1, minor = 2, patch = 3, prerelease = "alpha", build = "b" }]
+    [[function.param.class]]
+    name = "list"
+    values = [[1, 2, 3], [1, 0, 0, "rc.1"], [2]]
+    [[function.param.class]]
+    name = "invalid string"
+    valid = false
+    values = ["1.2", "x.y.z", ""]
+    [[function.param.class]]
+    name = "dict that does not build"
+    valid = false
+    values = [{ major = -1 }, { x = 1 }, {}]
+    [[function.param.class]]
+    name = "wrong type"
+    valid = false
+    values = [7, 1.5, true]
+
+  [[function.rule]]
+  name = "first version not text: TypeError from parse"
+  when = { ver1 = "not text", ver2 = "string" }
+  expect = "error:TypeError"
+  [[function.rule]]
+  name = "first version invalid: ValueError"
+  when = { ver1 = "invalid string", ver2 = "string" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "second version of a type compare() does not take: TypeError"
+  when = { ver1 = "release", ver2 = "wrong type" }
+  expect = "error:TypeError"
+  [[function.rule]]
+  name = "second version an invalid string: ValueError"
+  when = { ver1 = "release", ver2 = "invalid string" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "both valid strings: a result"
+  when = { ver1 = "prerelease", ver2 = "string" }
+  expect = "result"
+  [[function.rule]]
+  name = "dict second: a result"
+  when = { ver1 = "build", ver2 = "dict" }
+  expect = "result"
+  [[function.rule]]
+  name = "list second: a result"
+  when = { ver1 = "huge numbers", ver2 = "list" }
+  expect = "result"
+
+  [[function.errorguess]]
+  args = ["1.0.0-1", "1.0.0-01"]
+  why = "a numeric prerelease with a leading zero is invalid in a string"
+  [[function.errorguess]]
+  args = ["1.0.0-1", { major = 1, prerelease = "01" }]
+  why = "but the constructor takes it unvalidated, and 01 compares equal to 1 by value"
+  [[function.errorguess]]
+  args = ["1.0.0-alpha", { major = 1, prerelease = "" }]
+  why = "an empty prerelease from a dict is falsy: the release ranks above"
+  [[function.errorguess]]
+  args = ["1.0.0-2", "1.0.0-10"]
+  why = "numeric identifiers compare as numbers, not text (10 > 2)"
+  [[function.errorguess]]
+  args = ["1.0.0-a.b", "1.0.0-a.b.c"]
+  why = "a longer prerelease ranks above when the shared prefix is equal"
+  [[function.errorguess]]
+  args = ["1.0.0-x.7.z.92", "1.0.0-x.7.z.93"]
+  why = "identifiers equal for three places, decided at the fourth"
+  [[function.errorguess]]
+  args = ["1.0.0-1", "1.0.0-a"]
+  why = "numeric identifiers rank below alphanumeric ones"
+  [[function.errorguess]]
+  args = ["1.0.0+a", "1.0.0+b"]
+  why = "build metadata does not take part in precedence"
+  [[function.errorguess]]
+  args = ["1.0.0", [1, 0, 0, { "$json" = "null" }, "b"]]
+  why = "a list with a null prerelease"
+  [[function.errorguess]]
+  args = ["1.0.0", { "$json" = "{\"major\": 1, \"prerelease\": null}" }]
+  why = "a dict with a null prerelease"
+  [[function.errorguess]]
+  args = [{ "$json" = "340282366920938463463374607431768211457" }, "1.0.0"]
+  why = "a first argument that is an int past 64 bits"
+  [[function.errorguess]]
+  args = ["1.0.0", [1, 2, 3, 4, 5, 6]]
+  why = "too many list items: Version() gets too many positional arguments"
+  [[function.errorguess]]
+  args = ["1.0.0", ["1", "0", "0"]]
+  why = "strings in a list go through int()"
+  [[function.errorguess]]
+  args = ["1.0.0", [1.9, 0, 0]]
+  why = "a float part is truncated by int()"
+
+# ---------------------------------------------------------------------------------------
+# match(version, match_expr)
+[[function]]
+target = "semver:match"
+source = "qa/work/python-semver/src/semver/_deprecated.py"
+risk = { likelihood = 3, impact = 3 }
+
+  [[function.param]]
+  name = "version"
+  type = "str"
+  nominal = "2.3.7"
+  max_len = 255
+    [[function.param.class]]
+    name = "release"
+    values = ["2.3.7", "1.0.0"]
+    [[function.param.class]]
+    name = "prerelease"
+    values = ["2.0.0-rc.1", "1.0.0-alpha+001"]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = ["2.3", "x"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [237]
+
+  [[function.param]]
+  name = "match_expr"
+  type = "str"
+  nominal = ">=2.3.6"
+  boundaries = ["<", ">", "==", "=", "!", "0.0.0", ">0.0.0", "<0.0.0"]
+    [[function.param.class]]
+    name = "greater"
+    values = [">2.3.6", ">2.3.7", ">2.3.8"]
+    [[function.param.class]]
+    name = "less"
+    values = ["<2.3.8", "<2.3.7", "<1.0.0-alpha"]
+    [[function.param.class]]
+    name = "greater or equal"
+    values = [">=2.3.6", ">=2.3.7", ">=2.3.8"]
+    [[function.param.class]]
+    name = "less or equal"
+    values = ["<=2.3.7", "<=2.3.6"]
+    [[function.param.class]]
+    name = "equal"
+    values = ["==2.3.7", "==2.3.6"]
+    [[function.param.class]]
+    name = "not equal"
+    values = ["!=2.3.7", "!=2.3.6"]
+    [[function.param.class]]
+    name = "no operator"
+    values = ["2.3.7", "1.0.0"]
+    [[function.param.class]]
+    name = "unknown operator"
+    valid = false
+    values = ["~2.3.7", "=2.3.7", "^1.0.0", "", " >1.0.0", "=>1.0.0"]
+    [[function.param.class]]
+    name = "operator with an invalid version"
+    valid = false
+    values = [">=2.3", "<x", ">", "=="]
+    [[function.param.class]]
+    name = "list expression"
+    values = [[">", 1, 0, 0], ["<", 3, 0, 0], [">", 2, 3, 7], ["<", 2, 3, 7], ["1", 2, 3], ["2", 3, 7], ["23", 3, 7], [">", { "$json" = "null" }]]
+    [[function.param.class]]
+    name = "list expression that fails"
+    valid = false
+    values = [[], [1, 2, 3], [""], ["<"], [">=", "1.0.0"], ["<1.0.0"], ["x", 1], [{ "$json" = "null" }, 1]]
+    [[function.param.class]]
+    name = "dict expression"
+    valid = false
+    values = [{}, { a = 1 }]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [2, true]
+
+  [[function.rule]]
+  name = "unknown operator: ValueError"
+  when = { version = "release", match_expr = "unknown operator" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "operator with an invalid version: ValueError"
+  when = { version = "release", match_expr = "operator with an invalid version" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "invalid version: ValueError before the expression is read"
+  when = { version = "invalid", match_expr = "greater" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "version not text: TypeError"
+  when = { version = "not text", match_expr = "equal" }
+  expect = "error:TypeError"
+  [[function.rule]]
+  name = "greater"
+  when = { version = "release", match_expr = "greater" }
+  expect = "result"
+  [[function.rule]]
+  name = "less"
+  when = { version = "prerelease", match_expr = "less" }
+  expect = "result"
+  [[function.rule]]
+  name = "greater or equal"
+  when = { version = "release", match_expr = "greater or equal" }
+  expect = "result"
+  [[function.rule]]
+  name = "less or equal"
+  when = { version = "release", match_expr = "less or equal" }
+  expect = "result"
+  [[function.rule]]
+  name = "equal"
+  when = { version = "release", match_expr = "equal" }
+  expect = "result"
+  [[function.rule]]
+  name = "not equal"
+  when = { version = "release", match_expr = "not equal" }
+  expect = "result"
+  [[function.rule]]
+  name = "a list: its first item is the operator, the rest the version"
+  when = { version = "release", match_expr = "list expression" }
+  expect = "result"
+  [[function.rule]]
+  name = "a dict: KeyError from match_expr[:2] (Python 3.12)"
+  when = { version = "release", match_expr = "dict expression" }
+  expect = "error:KeyError"
+  [[function.rule]]
+  name = "no operator means =="
+  when = { version = "release", match_expr = "no operator" }
+  expect = "result"
+
+  [[function.errorguess]]
+  args = ["2.3.7", ">= 2.3.6"]
+  why = "a space after the operator is part of the version, which is then invalid"
+  [[function.errorguess]]
+  args = ["2.3.7", "٢.3.7"]
+  why = "an Arabic-Indic digit is not in 0123456789, so it is not read as a bare version"
+  [[function.errorguess]]
+  args = ["2.3.7", "<=2.3.7-rc"]
+  why = "a prerelease ranks below its release"
+  [[function.errorguess]]
+  args = ["1.0.0", "!=1.0.0+build"]
+  why = "build metadata is ignored, so != is false"
+
+# ---------------------------------------------------------------------------------------
+# parse(version)
+[[function]]
+target = "semver:parse"
+source = "qa/work/python-semver/src/semver/_deprecated.py"
+risk = { likelihood = 3, impact = 3 }
+
+  [[function.param]]
+  name = "version"
+  type = "str"
+  nominal = "3.4.5-pre.2+build.4"
+  min_len = 5
+  max_len = 255
+  boundaries = ["0.0.0", "0.0.0-0", "0.0.0+0", "1.1.1-a.b.c.d.e.f.g.h.i.j"]
+    [[function.param.class]]
+    name = "release"
+    values = ["3.4.5", "0.0.0", "1.2.3"]
+    [[function.param.class]]
+    name = "prerelease and build"
+    values = ["3.4.5-pre.2+build.4", "1.0.0-alpha-a.b-c-somethinglong+build.1-aef.1-its-okay", "1.0.0-0A.is.legal"]
+    [[function.param.class]]
+    name = "build with leading zeros"
+    values = ["1.0.0+001", "1.0.0+0.build.1-rc.10000aaa-kk-0.1"]
+    [[function.param.class]]
+    name = "huge numbers"
+    values = ["99999999999999999999999.999999999999.99999999999999999", "9223372036854775808.18446744073709551616.0"]
+    [[function.param.class]]
+    name = "not semver"
+    valid = false
+    values = ["1", "1.2", "1.2.3.4", "01.1.1", "1.01.1", "1.1.01", "1.2.3-0123", "1.2.3-+", "+invalid", "-invalid", "alpha", "1.2.3-alpha_beta", "1.2.3\n", "1.2.3 ", "١.٢.٣"]
+    [[function.param.class]]
+    name = "too long"
+    valid = false
+    values = ["1.0.0-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [345, 3.4, ["3.4.5"]]
+
+  [[function.rule]]
+  name = "a valid version parses"
+  when = { version = "prerelease and build" }
+  expect = "result"
+  [[function.rule]]
+  name = "huge numbers parse"
+  when = { version = "huge numbers" }
+  expect = "result"
+  [[function.rule]]
+  name = "not semver: ValueError"
+  when = { version = "not semver" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "over 255 characters: ValueError"
+  when = { version = "too long" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "not text: TypeError"
+  when = { version = "not text" }
+  expect = "error:TypeError"
+
+  [[function.errorguess]]
+  args = ["1.2.3-é"]
+  why = "a non-ASCII letter is outside the ASCII identifier pattern"
+  [[function.errorguess]]
+  args = ["１.2.3"]
+  why = "a fullwidth digit is a digit to \\d without re.ASCII"
+  [[function.errorguess]]
+  args = ["1.2.3\r"]
+  why = "a carriage return at the end is not allowed by \\Z"
+  [[function.errorguess]]
+  args = ["1.2.3-a.١"]
+  why = "an Arabic-Indic digit inside a prerelease identifier"
+
+# ---------------------------------------------------------------------------------------
+# max_ver and min_ver
+[[function]]
+target = "semver:max_ver"
+source = "qa/work/python-semver/src/semver/_deprecated.py"
+risk = { likelihood = 2, impact = 2 }
+
+  [[function.param]]
+  name = "ver1"
+  type = "str"
+  nominal = "1.0.0"
+    [[function.param.class]]
+    name = "lower"
+    values = ["1.0.0", "1.0.0-rc.1"]
+    [[function.param.class]]
+    name = "tie on precedence"
+    values = ["2.0.0+a"]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = ["1.0", "x"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [1]
+
+  [[function.param]]
+  name = "ver2"
+  type = "str"
+  nominal = "2.0.0"
+    [[function.param.class]]
+    name = "higher"
+    values = ["2.0.0", "1.0.0-rc.2"]
+    [[function.param.class]]
+    name = "tie on precedence"
+    values = ["2.0.0+b"]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = ["2.0", ""]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [2]
+
+  [[function.rule]]
+  name = "a tie keeps the first"
+  when = { ver1 = "tie on precedence", ver2 = "tie on precedence" }
+  expect = "result"
+  [[function.rule]]
+  name = "the greater wins"
+  when = { ver1 = "lower", ver2 = "higher" }
+  expect = "result"
+  [[function.rule]]
+  name = "an invalid first: ValueError"
+  when = { ver1 = "invalid", ver2 = "higher" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "an invalid second: ValueError"
+  when = { ver1 = "lower", ver2 = "invalid" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "not text: TypeError"
+  when = { ver1 = "not text", ver2 = "higher" }
+  expect = "error:TypeError"
+
+[[function]]
+target = "semver:min_ver"
+source = "qa/work/python-semver/src/semver/_deprecated.py"
+risk = { likelihood = 2, impact = 2 }
+
+  [[function.param]]
+  name = "ver1"
+  type = "str"
+  nominal = "2.0.0"
+    [[function.param.class]]
+    name = "higher"
+    values = ["2.0.0", "1.0.0"]
+    [[function.param.class]]
+    name = "tie on precedence"
+    values = ["1.0.0-rc.1+x"]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = ["2.0", "1.0.0-"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [2]
+
+  [[function.param]]
+  name = "ver2"
+  type = "str"
+  nominal = "1.0.0"
+    [[function.param.class]]
+    name = "lower"
+    values = ["1.0.0", "1.0.0-alpha"]
+    [[function.param.class]]
+    name = "tie on precedence"
+    values = ["1.0.0-rc.1+y"]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = ["1", "v1.0.0"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [1]
+
+  [[function.rule]]
+  name = "a tie keeps the first"
+  when = { ver1 = "tie on precedence", ver2 = "tie on precedence" }
+  expect = "result"
+  [[function.rule]]
+  name = "the lesser wins"
+  when = { ver1 = "higher", ver2 = "lower" }
+  expect = "result"
+  [[function.rule]]
+  name = "an invalid first: ValueError"
+  when = { ver1 = "invalid", ver2 = "lower" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "not text: TypeError"
+  when = { ver1 = "higher", ver2 = "not text" }
+  expect = "error:TypeError"
+
+# ---------------------------------------------------------------------------------------
+# format_version(major, minor, patch, prerelease=None, build=None)
+[[function]]
+target = "semver:format_version"
+source = "qa/work/python-semver/src/semver/_deprecated.py"
+risk = { likelihood = 3, impact = 2 }
+
+  [[function.param]]
+  name = "major"
+  type = "int"
+  nominal = 3
+  min = 0
+  boundaries = [9223372036854775807, -9223372036854775808]
+    [[function.param.class]]
+    name = "small int"
+    values = [3, 0, 1]
+    [[function.param.class]]
+    name = "int as text"
+    values = ["3", " 7 ", "1_000", "+4", "٣", "0003"]
+    [[function.param.class]]
+    name = "float or bool"
+    values = [3.9, true, -0.0, 1e16]
+    [[function.param.class]]
+    name = "negative"
+    valid = false
+    values = [-1, "-2", -0.5]
+    [[function.param.class]]
+    name = "not a number"
+    valid = false
+    values = ["x", "1.5", "", "1__0", "_1"]
+    [[function.param.class]]
+    name = "wrong type"
+    valid = false
+    values = [[1], { a = 1 }]
+
+  [[function.param]]
+  name = "minor"
+  type = "int"
+  nominal = 4
+  min = 0
+    [[function.param.class]]
+    name = "small int"
+    values = [4, 0]
+    [[function.param.class]]
+    name = "int as text"
+    values = ["\t5\n"]
+    [[function.param.class]]
+    name = "negative"
+    valid = false
+    values = [-4]
+
+  [[function.param]]
+  name = "patch"
+  type = "int"
+  nominal = 5
+  min = 0
+    [[function.param.class]]
+    name = "small int"
+    values = [5, 0]
+    [[function.param.class]]
+    name = "float"
+    values = [5.5]
+    [[function.param.class]]
+    name = "negative"
+    valid = false
+    values = [-5]
+
+  [[function.param]]
+  name = "prerelease"
+  type = "any"
+  optional = true
+  nominal = "pre.2"
+  max_len = 255
+    [[function.param.class]]
+    name = "bool"
+    values = [false]
+    [[function.param.class]]
+    name = "none"
+    values = [{ "$json" = "null" }]
+    [[function.param.class]]
+    name = "identifier text"
+    values = ["pre.2", "rc.1", "0"]
+    [[function.param.class]]
+    name = "unvalidated text"
+    values = ["not valid!", "١", "a b"]
+    [[function.param.class]]
+    name = "empty"
+    values = [""]
+    [[function.param.class]]
+    name = "non-text that str() writes"
+    values = [7, 1.5, true, ["a", "\u0080"], { k = "­" }]
+
+  [[function.param]]
+  name = "build"
+  type = "any"
+  optional = true
+  nominal = "build.4"
+    [[function.param.class]]
+    name = "identifier text"
+    values = ["build.4", "001"]
+    [[function.param.class]]
+    name = "unvalidated text"
+    values = ["+plus", "é"]
+    [[function.param.class]]
+    name = "empty"
+    values = [""]
+    [[function.param.class]]
+    name = "non-text that str() writes"
+    values = [12, 1e21]
+
+  [[function.rule]]
+  name = "small ints format"
+  when = { major = "small int", minor = "small int", patch = "small int" }
+  expect = "result"
+  [[function.rule]]
+  name = "text goes through int()"
+  when = { major = "int as text", minor = "int as text", patch = "small int" }
+  expect = "result"
+  [[function.rule]]
+  name = "a negative part: ValueError"
+  when = { major = "negative" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "a negative patch: ValueError"
+  when = { patch = "negative" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "a part int() cannot read: ValueError"
+  when = { major = "not a number" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "a part int() does not take: TypeError"
+  when = { major = "wrong type" }
+  expect = "error:TypeError"
+  [[function.rule]]
+  name = "prerelease and build are written with str() and not checked"
+  when = { prerelease = "unvalidated text", build = "unvalidated text" }
+  expect = "result"
+  [[function.rule]]
+  name = "an empty prerelease is left out"
+  when = { prerelease = "empty", build = "empty" }
+  expect = "result"
+
+  [[function.errorguess]]
+  args = [0, 0, 0, "x"]
+  why = "the prerelease is not validated by the constructor"
+  [[function.errorguess]]
+  args = [1, 2, 3]
+  kwargs = { build = "b" }
+  why = "a build by name with no prerelease"
+  [[function.errorguess]]
+  args = [1e300, 0, 0]
+  why = "a float whose int() is wider than the 10**255 limit"
+  [[function.errorguess]]
+  args = ["\u001c8", 0, 0]
+  why = "int() strips Unicode whitespace but refuses U+001C to U+001F (LOG.md)"
+  [[function.errorguess]]
+  args = ["\u00858 ", 0, 0]
+  why = "int() strips U+0085 and U+00A0"
+
+# ---------------------------------------------------------------------------------------
+# bump_major, bump_minor, bump_patch, finalize_version (one version string each)
+[[function]]
+target = "semver:bump_major"
+source = "qa/work/python-semver/src/semver/_deprecated.py"
+risk = { likelihood = 1, impact = 3 }
+
+  [[function.param]]
+  name = "version"
+  type = "str"
+  nominal = "3.4.5"
+    [[function.param.class]]
+    name = "release"
+    values = ["3.4.5", "0.0.0"]
+    [[function.param.class]]
+    name = "prerelease and build"
+    values = ["3.4.5-rc.1+b.2"]
+    [[function.param.class]]
+    name = "huge numbers"
+    values = ["99999999999999999999999.0.0"]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = ["3.4", "a.b.c"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [3]
+
+  [[function.rule]]
+  name = "valid: the next major"
+  when = { version = "release" }
+  expect = "result"
+  [[function.rule]]
+  name = "invalid: ValueError"
+  when = { version = "invalid" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "not text: TypeError"
+  when = { version = "not text" }
+  expect = "error:TypeError"
+
+  [[function.errorguess]]
+  args = ["9.0.0-" ]
+  why = "a trailing hyphen with no prerelease"
+
+[[function]]
+target = "semver:bump_minor"
+source = "qa/work/python-semver/src/semver/_deprecated.py"
+risk = { likelihood = 1, impact = 3 }
+
+  [[function.param]]
+  name = "version"
+  type = "str"
+  nominal = "3.4.5"
+    [[function.param.class]]
+    name = "release"
+    values = ["3.4.5", "0.0.0"]
+    [[function.param.class]]
+    name = "prerelease and build"
+    values = ["3.4.5-rc.1+b.2"]
+    [[function.param.class]]
+    name = "huge numbers"
+    values = ["0.99999999999999999999999.0"]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = ["3.4", "3.4.5-"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [3]
+
+  [[function.rule]]
+  name = "valid: the next minor"
+  when = { version = "prerelease and build" }
+  expect = "result"
+  [[function.rule]]
+  name = "invalid: ValueError"
+  when = { version = "invalid" }
+  expect = "error:ValueError"
+
+[[function]]
+target = "semver:bump_patch"
+source = "qa/work/python-semver/src/semver/_deprecated.py"
+risk = { likelihood = 1, impact = 3 }
+
+  [[function.param]]
+  name = "version"
+  type = "str"
+  nominal = "3.4.5"
+    [[function.param.class]]
+    name = "release"
+    values = ["3.4.5", "0.0.0"]
+    [[function.param.class]]
+    name = "prerelease and build"
+    values = ["3.4.5-rc.1+b.2"]
+    [[function.param.class]]
+    name = "huge numbers"
+    values = ["0.0.99999999999999999999999"]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = ["3.4", "3.4.5+"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [3]
+
+  [[function.rule]]
+  name = "valid: the next patch"
+  when = { version = "huge numbers" }
+  expect = "result"
+  [[function.rule]]
+  name = "invalid: ValueError"
+  when = { version = "invalid" }
+  expect = "error:ValueError"
+
+[[function]]
+target = "semver:finalize_version"
+source = "qa/work/python-semver/src/semver/_deprecated.py"
+risk = { likelihood = 1, impact = 2 }
+
+  [[function.param]]
+  name = "version"
+  type = "str"
+  nominal = "1.2.3-rc.5"
+    [[function.param.class]]
+    name = "release"
+    values = ["1.2.3"]
+    [[function.param.class]]
+    name = "prerelease and build"
+    values = ["1.2.3-rc.5", "1.2.3+b", "1.2.3-rc.5+b"]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = ["1.2.3-rc.05", "1.2"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [[1, 2, 3]]
+
+  [[function.rule]]
+  name = "the release part only"
+  when = { version = "prerelease and build" }
+  expect = "result"
+  [[function.rule]]
+  name = "invalid: ValueError"
+  when = { version = "invalid" }
+  expect = "error:ValueError"
+
+# ---------------------------------------------------------------------------------------
+# bump_prerelease(version, token="rc")
+[[function]]
+target = "semver:bump_prerelease"
+source = "qa/work/python-semver/src/semver/_deprecated.py"
+risk = { likelihood = 3, impact = 3 }
+
+  [[function.param]]
+  name = "version"
+  type = "str"
+  nominal = "3.4.5"
+    [[function.param.class]]
+    name = "no prerelease"
+    values = ["3.4.5", "3.4.5+build.1"]
+    [[function.param.class]]
+    name = "prerelease ending in a number"
+    values = ["3.4.5-rc.9", "3.4.5-rc.99", "3.4.5-1", "3.4.5-a.b.0"]
+    [[function.param.class]]
+    name = "prerelease ending in text"
+    values = ["3.4.5-rc", "3.4.5-a.b", "3.4.5-rc1"]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = ["3.4", "3.4.5-01"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [345]
+
+  [[function.param]]
+  name = "token"
+  type = "any"
+  optional = true
+  nominal = "rc"
+    [[function.param.class]]
+    name = "identifier"
+    values = ["rc", "alpha", "dev.x", "0", "a-b", "a.b.c"]
+    [[function.param.class]]
+    name = "empty"
+    values = [""]
+    [[function.param.class]]
+    name = "bool"
+    values = [false]
+    [[function.param.class]]
+    name = "none"
+    values = [{ "$json" = "null" }]
+    [[function.param.class]]
+    name = "non-text"
+    values = [5, 2.5]
+    [[function.param.class]]
+    name = "invalid token"
+    valid = false
+    values = ["a_b", "01", "a..b", "é", "rc."]
+
+  [[function.rule]]
+  name = "no prerelease: the token and .1"
+  when = { version = "no prerelease", token = "identifier" }
+  expect = "result"
+  [[function.rule]]
+  name = "no prerelease, empty token: 1"
+  when = { version = "no prerelease", token = "empty" }
+  expect = "result"
+  [[function.rule]]
+  name = "no prerelease, invalid token: ValueError"
+  when = { version = "no prerelease", token = "invalid token" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "an existing prerelease ignores an invalid token"
+  when = { version = "prerelease ending in a number", token = "invalid token" }
+  expect = "result"
+  [[function.rule]]
+  name = "a prerelease ending in text gets .0"
+  when = { version = "prerelease ending in text", token = "identifier" }
+  expect = "result"
+  [[function.rule]]
+  name = "non-text token goes through str()"
+  when = { version = "no prerelease", token = "non-text" }
+  expect = "result"
+
+  [[function.errorguess]]
+  args = ["3.4.5-rc.0099", "rc"]
+  why = "leading zeros in the last number are dropped by int()"
+  [[function.errorguess]]
+  args = ["3.4.5-99999999999999999999999"]
+  why = "a numeric prerelease wider than 64 bits"
+  [[function.errorguess]]
+  args = []
+  kwargs = { version = "1.2.3", token = "dev" }
+  why = "both arguments by name"
+
+# ---------------------------------------------------------------------------------------
+# bump_build(version, token="build")
+[[function]]
+target = "semver:bump_build"
+source = "qa/work/python-semver/src/semver/_deprecated.py"
+risk = { likelihood = 3, impact = 3 }
+
+  [[function.param]]
+  name = "version"
+  type = "str"
+  nominal = "3.4.5-rc.1"
+    [[function.param.class]]
+    name = "no build"
+    values = ["3.4.5", "3.4.5-rc.1"]
+    [[function.param.class]]
+    name = "build with a number"
+    values = ["3.4.5+build.9", "3.4.5+b.0099", "3.4.5+7", "3.4.5+a1b2c"]
+    [[function.param.class]]
+    name = "build without digits"
+    values = ["3.4.5+build", "3.4.5+a.b", "3.4.5+-"]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = ["3.4.5+", "3.4.5+a..b"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [345]
+
+  [[function.param]]
+  name = "token"
+  type = "any"
+  optional = true
+  nominal = "build"
+    [[function.param.class]]
+    name = "identifier"
+    values = ["build", "001", "b-1.x", "x.y.z"]
+    [[function.param.class]]
+    name = "empty"
+    values = [""]
+    [[function.param.class]]
+    name = "bool"
+    values = [false]
+    [[function.param.class]]
+    name = "none"
+    values = [{ "$json" = "null" }]
+    [[function.param.class]]
+    name = "non-text"
+    values = [9, 0.5]
+    [[function.param.class]]
+    name = "invalid token"
+    valid = false
+    values = ["a_b", "a..b", "١", "b+"]
+
+  [[function.rule]]
+  name = "no build: the token, .0, then incremented"
+  when = { version = "no build", token = "identifier" }
+  expect = "result"
+  [[function.rule]]
+  name = "no build, empty token"
+  when = { version = "no build", token = "empty" }
+  expect = "result"
+  [[function.rule]]
+  name = "no build, invalid token: ValueError"
+  when = { version = "no build", token = "invalid token" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "a build with a number: the last number goes up, width kept"
+  when = { version = "build with a number", token = "invalid token" }
+  expect = "result"
+  [[function.rule]]
+  name = "a build without digits gets .0"
+  when = { version = "build without digits", token = "identifier" }
+  expect = "result"
+
+  [[function.errorguess]]
+  args = ["3.4.5+b.0099"]
+  why = "0099 becomes 0100: the width is kept (LOG.md fault 3)"
+  [[function.errorguess]]
+  args = ["3.4.5+b.999"]
+  why = "999 becomes 1000: the number grows"
+
+# ---------------------------------------------------------------------------------------
+# replace(version, **parts)
+[[function]]
+target = "semver:replace"
+source = "qa/work/python-semver/src/semver/_deprecated.py"
+risk = { likelihood = 2, impact = 2 }
+
+  [[function.param]]
+  name = "version"
+  type = "str"
+  nominal = "1.2.3-rc.1+b"
+    [[function.param.class]]
+    name = "valid"
+    values = ["1.2.3-rc.1+b", "1.2.3"]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = ["1.2"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [1]
+
+  [[function.param]]
+  name = "major"
+  type = "int"
+  keyword = true
+  optional = true
+  nominal = 2
+  min = 0
+    [[function.param.class]]
+    name = "small int"
+    values = [2, 0]
+    [[function.param.class]]
+    name = "text"
+    values = ["9"]
+    [[function.param.class]]
+    name = "negative"
+    valid = false
+    values = [-1]
+
+  [[function.param]]
+  name = "prerelease"
+  type = "any"
+  keyword = true
+  optional = true
+  nominal = "beta"
+    [[function.param.class]]
+    name = "text"
+    values = ["beta", "١"]
+    [[function.param.class]]
+    name = "bool"
+    values = [false]
+    [[function.param.class]]
+    name = "number"
+    values = [3]
+
+  [[function.param]]
+  name = "build"
+  type = "any"
+  keyword = true
+  optional = true
+  nominal = "c"
+    [[function.param.class]]
+    name = "text"
+    values = ["c", ""]
+
+  [[function.rule]]
+  name = "a valid major replaces"
+  when = { version = "valid", major = "small int" }
+  expect = "result"
+  [[function.rule]]
+  name = "a negative major: ValueError"
+  when = { version = "valid", major = "negative" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "an invalid version: ValueError"
+  when = { version = "invalid", major = "small int" }
+  expect = "error:ValueError"
+
+  [[function.errorguess]]
+  args = ["1.2.3"]
+  kwargs = { bogus = 1 }
+  why = "an unknown part name: TypeError naming it"
+  [[function.errorguess]]
+  args = ["1.2.3"]
+  kwargs = { major = 1, bogus = 1, other = 2 }
+  why = "two unknown part names"
+  [[function.errorguess]]
+  args = ["1.2.3"]
+  kwargs = { prerelease = "" }
+  why = "an empty prerelease is left out of the string"
+  [[function.errorguess]]
+  args = ["1.2.3"]
+  kwargs = { minor = 1.5, patch = true }
+  why = "a float and a bool as parts"
+
+# ---------------------------------------------------------------------------------------
+# Version.is_valid(version)
+[[function]]
+target = "semver:Version.is_valid"
+source = "qa/work/python-semver/src/semver/version.py"
+risk = { likelihood = 2, impact = 2 }
+
+  [[function.param]]
+  name = "version"
+  type = "str"
+  nominal = "1.2.3"
+  max_len = 255
+    [[function.param.class]]
+    name = "valid"
+    values = ["1.2.3", "1.0.0-rc.1+b"]
+    [[function.param.class]]
+    name = "invalid"
+    values = ["1.2", "", "1.2.3\n", "1.2.3-é"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [123, ["1.2.3"]]
+
+  [[function.rule]]
+  name = "valid: true"
+  when = { version = "valid" }
+  expect = "result"
+  [[function.rule]]
+  name = "invalid: false, not an error"
+  when = { version = "invalid" }
+  expect = "result"
+  [[function.rule]]
+  name = "not text: TypeError (is_valid catches only ValueError)"
+  when = { version = "not text" }
+  expect = "error:TypeError"
+
+# ---------------------------------------------------------------------------------------
+# Use cases: call sequences a release script makes. Each step's arguments are the earlier
+# step's answer, written out.
+
+[[usecase]]
+name = "cut a release candidate, iterate it, release, then patch"
+steps = [
+  { fn = "semver:Version.is_valid", args = ["2.3.0"], expect = "result" },
+  { fn = "semver:bump_minor", args = ["2.3.0"], expect = "result" },
+  { fn = "semver:bump_prerelease", args = ["2.4.0"], expect = "result" },
+  { fn = "semver:bump_prerelease", args = ["2.4.0-rc.1"], expect = "result" },
+  { fn = "semver:compare", args = ["2.4.0-rc.2", "2.4.0-rc.1"], expect = "result" },
+  { fn = "semver:finalize_version", args = ["2.4.0-rc.2"], expect = "result" },
+  { fn = "semver:match", args = ["2.4.0", ">2.4.0-rc.2"], expect = "result" },
+  { fn = "semver:bump_patch", args = ["2.4.0"], expect = "result" },
+]
+
+[[usecase]]
+name = "stamp a CI build onto a version"
+steps = [
+  { fn = "semver:parse", args = ["1.8.0-beta.3"], expect = "result" },
+  { fn = "semver:bump_build", args = ["1.8.0-beta.3", "ci"], expect = "result" },
+  { fn = "semver:bump_build", args = ["1.8.0-beta.3+ci.1"], expect = "result" },
+  { fn = "semver:compare", args = ["1.8.0-beta.3+ci.2", "1.8.0-beta.3+ci.1"], expect = "result" },
+  { fn = "semver:replace", args = ["1.8.0-beta.3+ci.2"], kwargs = { build = "ci.3" }, expect = "result" },
+]
+
+[[usecase]]
+name = "choose the newest of several tags"
+steps = [
+  { fn = "semver:max_ver", args = ["1.10.0", "1.9.9"], expect = "result" },
+  { fn = "semver:max_ver", args = ["1.10.0", "1.10.0-rc.1"], expect = "result" },
+  { fn = "semver:min_ver", args = ["1.10.0", "1.2.0"], expect = "result" },
+  { fn = "semver:match", args = ["1.10.0", ">=1.2.0"], expect = "result" },
+  { fn = "semver:match", args = ["1.10.0", "<2.0.0"], expect = "result" },
+]
+
+[[usecase]]
+name = "build a version from parts and check it"
+steps = [
+  { fn = "semver:format_version", args = [3, 4, 5, "pre.2", "build.4"], expect = "result" },
+  { fn = "semver:parse", args = ["3.4.5-pre.2+build.4"], expect = "result" },
+  { fn = "semver:compare", args = ["3.4.5-pre.2+build.4", { major = 3, minor = 4, patch = 5, prerelease = "pre.2" }], expect = "result" },
+  { fn = "semver:bump_major", args = ["3.4.5-pre.2+build.4"], expect = "result" },
+]
+
+[[usecase]]
+name = "reject a bad tag, then recover"
+steps = [
+  { fn = "semver:Version.is_valid", args = ["v1.2.3"], expect = "result" },
+  { fn = "semver:parse", args = ["v1.2.3"], expect = "error:ValueError" },
+  { fn = "semver:parse", args = ["1.2.3"], expect = "result" },
+  { fn = "semver:bump_prerelease", args = ["1.2.3", "a_b"], expect = "error:ValueError" },
+  { fn = "semver:bump_prerelease", args = ["1.2.3", "alpha"], expect = "result" },
+]
+
+# ---------------------------------------------------------------------------------------
+# Defect patterns: from LOG.md (this port's own history) and known bug classes.
+
+[[pattern]]
+name = "int() strip set: U+001C to U+001F are refused, other Unicode spaces stripped (LOG.md, proof kit)"
+class = "unicode"
+why = "The port once stripped U+001C to U+001F, so format_version gave a version where Python raises."
+cases = [
+  { fn = "semver:format_version", args = ["\u001c8", 0, 0], expect = "error:ValueError" },
+  { fn = "semver:format_version", args = ["8\u001f", 0, 0], expect = "error:ValueError" },
+  { fn = "semver:format_version", args = ["\u001d8\u001e", 0, 0], expect = "error:ValueError" },
+  { fn = "semver:format_version", args = [" 8　", 0, 0], expect = "result" },
+  { fn = "semver:format_version", args = ["\u000b8\u000c", 0, 0], expect = "result" },
+  { fn = "semver:replace", args = ["1.2.3"], kwargs = { minor = " 9" } },
+]
+
+[[pattern]]
+name = "str() of a list or dict escapes what str.isprintable() rejects (LOG.md, proof kit)"
+class = "unicode"
+why = "The port escaped only C0 controls and DEL in repr()."
+cases = [
+  { fn = "semver:format_version", args = [1, 0, 0, ["\u0080"]] },
+  { fn = "semver:format_version", args = [1, 0, 0, ["­"]] },
+  { fn = "semver:format_version", args = [1, 0, 0, [" "]] },
+  { fn = "semver:format_version", args = [1, 0, 0, ["\U000e0001"]] },
+  { fn = "semver:format_version", args = [1, 0, 0, ["'", "\""]] },
+  { fn = "semver:format_version", args = [1, 0, 0], kwargs = { build = { " " = "퟿" } } },
+  { fn = "semver:format_version", args = [1, 0, 0, ["é", "͸"]] },
+]
+
+[[pattern]]
+name = "numeric prerelease identifiers compare by length, then digits (LOG.md fault 1)"
+class = "bigint"
+why = "Comparing numeric identifiers as text, or as 64-bit numbers, gets the order wrong."
+cases = [
+  { fn = "semver:compare", args = ["1.0.0-9", "1.0.0-10"] },
+  { fn = "semver:compare", args = ["1.0.0-18446744073709551616", "1.0.0-18446744073709551615"] },
+  { fn = "semver:compare", args = ["1.0.0-99999999999999999999", "1.0.0-100000000000000000000"] },
+  { fn = "semver:compare", args = ["1.0.0-1", { major = 1, prerelease = "0001" }] },
+  { fn = "semver:compare", args = ["1.0.0-1", { major = 1, prerelease = "١" }] },
+  { fn = "semver:compare", args = ["1.0.0-1", { major = 1, prerelease = "\U0001d7d8" }] },
+  { fn = "semver:compare", args = ["18446744073709551617.0.0", "18446744073709551616.0.0"] },
+]
+
+[[pattern]]
+name = "bump_build keeps the width and appends .0 to a build with no digits (LOG.md faults 2 and 3)"
+class = "bigint"
+why = "Two of the planted faults; also a build number wider than 64 bits."
+cases = [
+  { fn = "semver:bump_build", args = ["1.0.0+0099"] },
+  { fn = "semver:bump_build", args = ["1.0.0+abc"] },
+  { fn = "semver:bump_build", args = ["1.0.0+18446744073709551615"] },
+  { fn = "semver:bump_build", args = ["1.0.0+a9b"] },
+  { fn = "semver:bump_build", args = ["1.0.0+9.a"] },
+]
+
+[[pattern]]
+name = "regex anchors: \\Z rejects a trailing newline, re.ASCII rejects non-ASCII digits"
+class = "regex"
+why = "JavaScript's $ and \\d differ from Python's \\Z and \\d under re.ASCII."
+cases = [
+  { fn = "semver:parse", args = ["1.2.3\n"], expect = "error:ValueError" },
+  { fn = "semver:parse", args = ["1.2.3-rc\n"], expect = "error:ValueError" },
+  { fn = "semver:parse", args = ["1.2.3+b\n"], expect = "error:ValueError" },
+  { fn = "semver:parse", args = ["1.2.٣"], expect = "error:ValueError" },
+  { fn = "semver:Version.is_valid", args = ["1.2.3 "] },
+  { fn = "semver:bump_prerelease", args = ["1.2.3", "a\n"], expect = "error:ValueError" },
+  { fn = "semver:bump_build", args = ["1.2.3", "١"], expect = "error:ValueError" },
+]
+
+[[pattern]]
+name = "floats as parts: int() truncates, str() writes Python's repr"
+class = "float"
+why = "JavaScript formats 1e21 and 1e16 differently from Python's str()."
+cases = [
+  { fn = "semver:format_version", args = [1, 0, 0, 1e16] },
+  { fn = "semver:format_version", args = [1, 0, 0, 1e21] },
+  { fn = "semver:format_version", args = [1, 0, 0, 1e-7] },
+  { fn = "semver:format_version", args = [1, 0, 0, 0.1] },
+  { fn = "semver:format_version", args = [1, 0, 0, 1.0e-9] },
+  { fn = "semver:format_version", args = [2.999999999999999, 0, 0] },
+  { fn = "semver:format_version", args = [-0.9, 0, 0] },
+  { fn = "semver:replace", args = ["1.2.3"], kwargs = { patch = 1e15 } },
+]
+
+[[pattern]]
+name = "case and locale: identifiers are compared by code point, not by locale"
+class = "locale"
+why = "localeCompare or a case fold would reorder these."
+cases = [
+  { fn = "semver:compare", args = ["1.0.0-B", "1.0.0-a"] },
+  { fn = "semver:compare", args = ["1.0.0-a", "1.0.0-A"] },
+  { fn = "semver:compare", args = ["1.0.0-Z", "1.0.0--"] },
+  { fn = "semver:compare", args = ["1.0.0-1", { major = 1, prerelease = "İ" }] },
+  { fn = "semver:compare", args = ["1.0.0-a", { major = 1, prerelease = "ä" }] },
+  { fn = "semver:compare", args = ["1.0.0-z", { major = 1, prerelease = "ß" }] },
+]
+
+[[pattern]]
+name = "the 255-character limit (MAX_LENGTH)"
+class = "bigint"
+why = "The limit is on the whole string and on each integer's digits."
+cases = [
+  { fn = "semver:format_version", args = ["1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111", 0, 0] },
+  { fn = "semver:format_version", args = ["11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111", 0, 0] },
+  { fn = "semver:format_version", args = [0, 0, 0, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"] },
+  { fn = "semver:format_version", args = [0, 0, 0, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"] },
+]
+
+# ---------------------------------------------------------------------------------------
+# Surviving mutants (pgchangeling mutate over port_src, driven by every tape), each with
+# why no tape can kill it. A survivor that a tape should have killed got a case instead.
+[[survivor]]
+where = "semver-ts/src/protocol.ts:39"
+change = "'true' -> 'false'"
+class = "unreachable"
+why = "The adapter's answer to a request that is not a call of a ported function (a line that is not JSON, a request with no fn, a name outside semver:, a name the port lacks, or an exception that is not a PyError). Every tape line is written by the recorder as a call of a ported python-semver function, so no tape can send such a request; and an answer of {\"unsupported\": false} is still not a match, so it is no less wrong."
+[[survivor]]
+where = "semver-ts/src/protocol.ts:41"
+change = "'true' -> 'false'"
+class = "unreachable"
+why = "The adapter's answer to a request that is not a call of a ported function (a line that is not JSON, a request with no fn, a name outside semver:, a name the port lacks, or an exception that is not a PyError). Every tape line is written by the recorder as a call of a ported python-semver function, so no tape can send such a request; and an answer of {\"unsupported\": false} is still not a match, so it is no less wrong."
+[[survivor]]
+where = "semver-ts/src/protocol.ts:46"
+change = "'true' -> 'false'"
+class = "unreachable"
+why = "The adapter's answer to a request that is not a call of a ported function (a line that is not JSON, a request with no fn, a name outside semver:, a name the port lacks, or an exception that is not a PyError). Every tape line is written by the recorder as a call of a ported python-semver function, so no tape can send such a request; and an answer of {\"unsupported\": false} is still not a match, so it is no less wrong."
+[[survivor]]
+where = "semver-ts/src/protocol.ts:48"
+change = "'true' -> 'false'"
+class = "unreachable"
+why = "The adapter's answer to a request that is not a call of a ported function (a line that is not JSON, a request with no fn, a name outside semver:, a name the port lacks, or an exception that is not a PyError). Every tape line is written by the recorder as a call of a ported python-semver function, so no tape can send such a request; and an answer of {\"unsupported\": false} is still not a match, so it is no less wrong."
+[[survivor]]
+where = "semver-ts/src/protocol.ts:51"
+change = "'true' -> 'false'"
+class = "unreachable"
+why = "The adapter's answer to a request that is not a call of a ported function (a line that is not JSON, a request with no fn, a name outside semver:, a name the port lacks, or an exception that is not a PyError). Every tape line is written by the recorder as a call of a ported python-semver function, so no tape can send such a request; and an answer of {\"unsupported\": false} is still not a match, so it is no less wrong."
+[[survivor]]
+where = "semver-ts/src/protocol.ts:43"
+change = "'&&' -> '||'"
+class = "unreachable"
+why = "The two forms differ only when a request's kwargs is missing, null or not an object; the recorder writes kwargs as an object on every tape line, so no tape can send such a request."
+[[survivor]]
+where = "semver-ts/src/py.ts:47"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "pyStrCmp returns 0 for two equal strings before the loop, so the two iterators never end together and y.done is never true here."
+[[survivor]]
+where = "semver-ts/src/py.ts:51"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "The comparison runs only when cx !== cy, where < and <= give the same answer."
+[[survivor]]
+where = "semver-ts/src/py.ts:63"
+change = "'>=' -> '>'"
+class = "equivalent"
+why = "The ASCII fast path: '0' or '9' left to the slow path get the same value by walking back through their Nd run (0 steps for '0', 9 for '9')."
+[[survivor]]
+where = "semver-ts/src/py.ts:63"
+change = "'<=' -> '<'"
+class = "equivalent"
+why = "The ASCII fast path: '0' or '9' left to the slow path get the same value by walking back through their Nd run (0 steps for '0', 9 for '9')."
+[[survivor]]
+where = "semver-ts/src/py.ts:97"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "With i === j, chars[j] is past the end and not a space, so the loop stops as before."
+[[survivor]]
+where = "semver-ts/src/py.ts:98"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "With j === i, the extra step can only move j below i, and slice(i, j) is empty either way."
+[[survivor]]
+where = "semver-ts/src/py.ts:113"
+change = "'>=' -> '>'"
+class = "equivalent"
+why = "A sign alone or an empty string goes on to the loop and the !prevDigit check, which raises the same ValueError."
+[[survivor]]
+where = "semver-ts/src/py.ts:145"
+change = "'===' -> '!=='"
+class = "equivalent"
+why = "Both branches raise TypeError; only the message differs, and messages are not compared (README: errors are compared by exception type name only)."
+[[survivor]]
+where = "semver-ts/src/py.ts:154"
+change = "'>' -> '>='"
+class = "unreachable"
+why = "floatRepr reaches this line only for an infinite float, and JSON cannot carry infinity, so no tape holds one (the recorder skips such calls and counts them)."
+[[survivor]]
+where = "semver-ts/src/py.ts:154"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "floatRepr reaches this line only for an infinite float, and JSON cannot carry infinity, so no tape holds one (the recorder skips such calls and counts them)."
+[[survivor]]
+where = "semver-ts/src/py.ts:156"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "Zero returned on the line before, so x is never 0 here and < and <= agree."
+[[survivor]]
+where = "semver-ts/src/py.ts:175"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "U+0100 is printable, so no escaped character has the code point 0x100."
+[[survivor]]
+where = "semver-ts/src/py.ts:176"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "U+10000 is printable, so no escaped character has the code point 0x10000."
+[[survivor]]
+where = "semver-ts/src/py.ts:214"
+change = "'false' -> 'true'"
+class = "unreachable"
+why = "truthy() is exported from py.ts but nothing calls it, and the package's exports field exposes only index.js, which does not re-export it, so no caller can reach it."
+[[survivor]]
+where = "semver-ts/src/py.ts:216"
+change = "'!==' -> '==='"
+class = "unreachable"
+why = "truthy() is exported from py.ts but nothing calls it, and the package's exports field exposes only index.js, which does not re-export it, so no caller can reach it."
+[[survivor]]
+where = "semver-ts/src/py.ts:216"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "truthy() is exported from py.ts but nothing calls it, and the package's exports field exposes only index.js, which does not re-export it, so no caller can reach it."
+[[survivor]]
+where = "semver-ts/src/py.ts:217"
+change = "'!==' -> '==='"
+class = "unreachable"
+why = "truthy() is exported from py.ts but nothing calls it, and the package's exports field exposes only index.js, which does not re-export it, so no caller can reach it."
+[[survivor]]
+where = "semver-ts/src/py.ts:217"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "truthy() is exported from py.ts but nothing calls it, and the package's exports field exposes only index.js, which does not re-export it, so no caller can reach it."
+[[survivor]]
+where = "semver-ts/src/py.ts:218"
+change = "'>' -> '>='"
+class = "unreachable"
+why = "truthy() is exported from py.ts but nothing calls it, and the package's exports field exposes only index.js, which does not re-export it, so no caller can reach it."
+[[survivor]]
+where = "semver-ts/src/py.ts:218"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "truthy() is exported from py.ts but nothing calls it, and the package's exports field exposes only index.js, which does not re-export it, so no caller can reach it."
+[[survivor]]
+where = "semver-ts/src/py.ts:219"
+change = "'>' -> '>='"
+class = "unreachable"
+why = "truthy() is exported from py.ts but nothing calls it, and the package's exports field exposes only index.js, which does not re-export it, so no caller can reach it."
+[[survivor]]
+where = "semver-ts/src/py.ts:219"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "truthy() is exported from py.ts but nothing calls it, and the package's exports field exposes only index.js, which does not re-export it, so no caller can reach it."
+[[survivor]]
+where = "semver-ts/src/py.ts:220"
+change = "'>' -> '>='"
+class = "unreachable"
+why = "truthy() is exported from py.ts but nothing calls it, and the package's exports field exposes only index.js, which does not re-export it, so no caller can reach it."
+[[survivor]]
+where = "semver-ts/src/py.ts:220"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "truthy() is exported from py.ts but nothing calls it, and the package's exports field exposes only index.js, which does not re-export it, so no caller can reach it."
+[[survivor]]
+where = "semver-ts/src/version.ts:22"
+change = "'10' -> '11'"
+class = "equivalent"
+why = "A number of 10**255 or more has at least 256 digits and fails the 255-character length check first, so the limit's exact value is never what decides."
+[[survivor]]
+where = "semver-ts/src/version.ts:63"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "U+0080 is not a decimal digit, so it never reaches this line (only isDecimal identifiers do)."
+[[survivor]]
+where = "semver-ts/src/version.ts:69"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "Runs only when the two values differ, where < and <= agree."
+[[survivor]]
+where = "semver-ts/src/version.ts:70"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "Runs only when the two values differ, where < and <= agree."
+[[survivor]]
+where = "semver-ts/src/version.ts:82"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "Runs only when the lengths differ, where < and <= agree."
+[[survivor]]
+where = "semver-ts/src/version.ts:117"
+change = "'===' -> '!=='"
+class = "equivalent"
+why = "asInt only feeds the 10**255 limit check on the next line; True and False (1 and 0) never reach that limit, and with the test inverted the other values become 0, 1 or 2, which never reach it either."
+[[survivor]]
+where = "semver-ts/src/version.ts:117"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "asInt only feeds the 10**255 limit check on the next line; True and False (1 and 0) never reach that limit, and with the test inverted the other values become 0, 1 or 2, which never reach it either."
+[[survivor]]
+where = "semver-ts/src/version.ts:117"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "asInt only feeds the 10**255 limit check on the next line; True and False (1 and 0) never reach that limit, and with the test inverted the other values become 0, 1 or 2, which never reach it either."
+[[survivor]]
+where = "semver-ts/src/version.ts:117"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "asInt only feeds the 10**255 limit check on the next line; True and False (1 and 0) never reach that limit, and with the test inverted the other values become 0, 1 or 2, which never reach it either."
+[[survivor]]
+where = "semver-ts/src/version.ts:118"
+change = "'>=' -> '>'"
+class = "equivalent"
+why = "A part at or beyond the limit that passes this check fails a later one with the same ValueError: a huge positive part the check at line 123 (or the length check), a huge negative part the negative check at line 122."
+[[survivor]]
+where = "semver-ts/src/version.ts:118"
+change = "'||' -> '&&'"
+class = "equivalent"
+why = "A part at or beyond the limit that passes this check fails a later one with the same ValueError: a huge positive part the check at line 123 (or the length check), a huge negative part the negative check at line 122."
+[[survivor]]
+where = "semver-ts/src/version.ts:118"
+change = "'<=' -> '<'"
+class = "equivalent"
+why = "A part at or beyond the limit that passes this check fails a later one with the same ValueError: a huge positive part the check at line 123 (or the length check), a huge negative part the negative check at line 122."
+[[survivor]]
+where = "semver-ts/src/version.ts:123"
+change = "'>=' -> '>'"
+class = "equivalent"
+why = "A part equal to 10**255 never gets here: as an int it fails the check at line 118, as a str it has 256 characters and fails the length check at line 116, and no float equals 10**255 exactly."
+[[survivor]]
+where = "semver-ts/src/version.ts:280"
+change = "'&&' -> '||'"
+class = "equivalent"
+why = "An expression that starts with neither an operator nor a digit is then compared as a version, which raises the same ValueError, and an empty one still fails the digit test."
+[[survivor]]
+where = "semver-ts/src/version.ts:322"
+change = "'||' -> '&&'"
+class = "equivalent"
+why = "typeName only builds error messages, which are not compared (README: errors are compared by exception type name only)."
+[[survivor]]
+where = "semver-ts/src/version.ts:326"
+change = "'===' -> '!=='"
+class = "equivalent"
+why = "typeName only builds error messages, which are not compared (README: errors are compared by exception type name only)."

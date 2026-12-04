@@ -1,0 +1,3959 @@
+{
+  "defs": [
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:compare:ver1@entry",
+      "var": "ver1"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:compare:ver2@entry",
+      "var": "ver2"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:match:match_expr@entry",
+      "var": "match_expr"
+    },
+    {
+      "def": "L197",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:match:ver@L197",
+      "var": "ver"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:match:version@entry",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:parse:version@entry",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:max_ver:ver1@entry",
+      "var": "ver1"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:max_ver:ver2@entry",
+      "var": "ver2"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:min_ver:ver1@entry",
+      "var": "ver1"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:min_ver:ver2@entry",
+      "var": "ver2"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:format_version:build@entry",
+      "var": "build"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:format_version:major@entry",
+      "var": "major"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:format_version:minor@entry",
+      "var": "minor"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:format_version:patch@entry",
+      "var": "patch"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:format_version:prerelease@entry",
+      "var": "prerelease"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:bump_major:version@entry",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:bump_minor:version@entry",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:bump_patch:version@entry",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:bump_prerelease:token@entry",
+      "var": "token"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:bump_prerelease:version@entry",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:bump_build:token@entry",
+      "var": "token"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:bump_build:version@entry",
+      "var": "version"
+    },
+    {
+      "def": "L371",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:finalize_version:verinfo@L371",
+      "var": "verinfo"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:finalize_version:version@entry",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:replace:parts@entry",
+      "var": "parts"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:replace:version@entry",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:Version.is_valid:cls@entry",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver:Version.is_valid:version@entry",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:_cmp:a@entry",
+      "var": "a"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:_cmp:b@entry",
+      "var": "b"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__init__:build@entry",
+      "var": "build"
+    },
+    {
+      "def": "L200",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__init__:build@L200",
+      "var": "build"
+    },
+    {
+      "def": "L205",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__init__:identifier@L205",
+      "var": "identifier"
+    },
+    {
+      "def": "L207",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__init__:length@L207",
+      "var": "length"
+    },
+    {
+      "def": "L204",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__init__:length@L204",
+      "var": "length"
+    },
+    {
+      "def": "L171",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__init__:length_error@L171",
+      "var": "length_error"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__init__:major@entry",
+      "var": "major"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__init__:minor@entry",
+      "var": "minor"
+    },
+    {
+      "def": "L191",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__init__:name@L191",
+      "var": "name"
+    },
+    {
+      "def": "L176",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__init__:numeric_limit@L176",
+      "var": "numeric_limit"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__init__:patch@entry",
+      "var": "patch"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__init__:prerelease@entry",
+      "var": "prerelease"
+    },
+    {
+      "def": "L199",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__init__:prerelease@L199",
+      "var": "prerelease"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__init__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L191",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__init__:value@L191",
+      "var": "value"
+    },
+    {
+      "def": "L178",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__init__:value@L178",
+      "var": "value"
+    },
+    {
+      "def": "L187",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__init__:version_parts@L187",
+      "var": "version_parts"
+    },
+    {
+      "def": "entry",
+      "has_use": false,
+      "hit": false,
+      "id": "semver.version:Version._validate_identifiers:cls@entry",
+      "var": "cls"
+    },
+    {
+      "def": "L231",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._validate_identifiers:identifier@L231",
+      "var": "identifier"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._validate_identifiers:pattern@entry",
+      "var": "pattern"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._validate_identifiers:value@entry",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._validate_identifiers:what@entry",
+      "var": "what"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._prerelease_key:identifier@entry",
+      "var": "identifier"
+    },
+    {
+      "def": "L245",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._prerelease_key:identifier@L245",
+      "var": "identifier"
+    },
+    {
+      "def": "L251",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._prerelease_key:normalized@L251",
+      "var": "normalized"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:a@entry",
+      "var": "a"
+    },
+    {
+      "def": "L256",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:a_parts@L256",
+      "var": "a_parts"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:b@entry",
+      "var": "b"
+    },
+    {
+      "def": "L257",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:b_parts@L257",
+      "var": "b_parts"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:cls@entry",
+      "var": "cls"
+    },
+    {
+      "def": "L260",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:cmp_result@L260",
+      "var": "cmp_result"
+    },
+    {
+      "def": "L259",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:sub_a@L259",
+      "var": "sub_a"
+    },
+    {
+      "def": "L259",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:sub_b@L259",
+      "var": "sub_b"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.to_tuple:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.to_dict:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L361",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._increment_prerelease:match@L361",
+      "var": "match"
+    },
+    {
+      "def": "L363",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._increment_prerelease:next_@L363",
+      "var": "next_"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._increment_prerelease:string@entry",
+      "var": "string"
+    },
+    {
+      "def": "L364",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._increment_prerelease:string@L364",
+      "var": "string"
+    },
+    {
+      "def": "L366",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._increment_prerelease:string@L366",
+      "var": "string"
+    },
+    {
+      "def": "L381",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._increment_string:candidate@L381",
+      "var": "candidate"
+    },
+    {
+      "def": "L385",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._increment_string:end@L385",
+      "var": "end"
+    },
+    {
+      "def": "L382",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._increment_string:match@L382",
+      "var": "match"
+    },
+    {
+      "def": "L380",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._increment_string:match@L380",
+      "var": "match"
+    },
+    {
+      "def": "L384",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._increment_string:next_@L384",
+      "var": "next_"
+    },
+    {
+      "def": "L385",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._increment_string:start@L385",
+      "var": "start"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._increment_string:string@entry",
+      "var": "string"
+    },
+    {
+      "def": "L386",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version._increment_string:string@L386",
+      "var": "string"
+    },
+    {
+      "def": "L400",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_major:cls@L400",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_major:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L414",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_minor:cls@L414",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_minor:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L428",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_patch:cls@L428",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_patch:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:bump_when_empty@entry",
+      "var": "bump_when_empty"
+    },
+    {
+      "def": "L462",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:cls@L462",
+      "var": "cls"
+    },
+    {
+      "def": "L468",
+      "has_use": true,
+      "hit": false,
+      "id": "semver.version:Version.bump_prerelease:patch@L468",
+      "var": "patch"
+    },
+    {
+      "def": "L463",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:patch@L463",
+      "var": "patch"
+    },
+    {
+      "def": "L465",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:prerelease@L465",
+      "var": "prerelease"
+    },
+    {
+      "def": "L470",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:prerelease@L470",
+      "var": "prerelease"
+    },
+    {
+      "def": "L472",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:prerelease@L472",
+      "var": "prerelease"
+    },
+    {
+      "def": "L478",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:prerelease@L478",
+      "var": "prerelease"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:token@entry",
+      "var": "token"
+    },
+    {
+      "def": "L474",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:token@L474",
+      "var": "token"
+    },
+    {
+      "def": "L515",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_build:build@L515",
+      "var": "build"
+    },
+    {
+      "def": "L510",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_build:build@L510",
+      "var": "build"
+    },
+    {
+      "def": "L500",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_build:build@L500",
+      "var": "build"
+    },
+    {
+      "def": "L502",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_build:build@L502",
+      "var": "build"
+    },
+    {
+      "def": "L504",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_build:build@L504",
+      "var": "build"
+    },
+    {
+      "def": "L508",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_build:build@L508",
+      "var": "build"
+    },
+    {
+      "def": "L498",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_build:cls@L498",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_build:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_build:token@entry",
+      "var": "token"
+    },
+    {
+      "def": "L506",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.bump_build:token@L506",
+      "var": "token"
+    },
+    {
+      "def": "L533",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.compare:cls@L533",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.compare:other@entry",
+      "var": "other"
+    },
+    {
+      "def": "L535",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.compare:other@L535",
+      "var": "other"
+    },
+    {
+      "def": "L537",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.compare:other@L537",
+      "var": "other"
+    },
+    {
+      "def": "L539",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.compare:other@L539",
+      "var": "other"
+    },
+    {
+      "def": "L552",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.compare:rc1@L552",
+      "var": "rc1"
+    },
+    {
+      "def": "L552",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.compare:rc2@L552",
+      "var": "rc2"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.compare:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L546",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.compare:v1@L546",
+      "var": "v1"
+    },
+    {
+      "def": "L547",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.compare:v2@L547",
+      "var": "v2"
+    },
+    {
+      "def": "L548",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.compare:x@L548",
+      "var": "x"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__str__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L720",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__str__:version@L720",
+      "var": "version"
+    },
+    {
+      "def": "L718",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__str__:version@L718",
+      "var": "version"
+    },
+    {
+      "def": "L716",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.__str__:version@L716",
+      "var": "version"
+    },
+    {
+      "def": "L742",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.finalize_version:cls@L742",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.finalize_version:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L792",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.match:cmp_res@L792",
+      "var": "cmp_res"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.match:match_expr@entry",
+      "var": "match_expr"
+    },
+    {
+      "def": "L767",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.match:match_version@L767",
+      "var": "match_version"
+    },
+    {
+      "def": "L770",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.match:match_version@L770",
+      "var": "match_version"
+    },
+    {
+      "def": "L773",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.match:match_version@L773",
+      "var": "match_version"
+    },
+    {
+      "def": "L791",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.match:possibilities@L791",
+      "var": "possibilities"
+    },
+    {
+      "def": "L782",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.match:possibilities_dict@L782",
+      "var": "possibilities_dict"
+    },
+    {
+      "def": "L769",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.match:prefix@L769",
+      "var": "prefix"
+    },
+    {
+      "def": "L772",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.match:prefix@L772",
+      "var": "prefix"
+    },
+    {
+      "def": "L765",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.match:prefix@L765",
+      "var": "prefix"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.match:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.parse:cls@entry",
+      "var": "cls"
+    },
+    {
+      "def": "L842",
+      "has_use": true,
+      "hit": false,
+      "id": "semver.version:Version.parse:match@L842",
+      "var": "match"
+    },
+    {
+      "def": "L844",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.parse:match@L844",
+      "var": "match"
+    },
+    {
+      "def": "L848",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.parse:matched_version_parts@L848",
+      "var": "matched_version_parts"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.parse:optional_minor_and_patch@entry",
+      "var": "optional_minor_and_patch"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.parse:version@entry",
+      "var": "version"
+    },
+    {
+      "def": "L824",
+      "has_use": true,
+      "hit": false,
+      "id": "semver.version:Version.parse:version@L824",
+      "var": "version"
+    },
+    {
+      "def": "L878",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.replace:error@L878",
+      "var": "error"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.replace:parts@entry",
+      "var": "parts"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.replace:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L875",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.replace:unknownkeys@L875",
+      "var": "unknownkeys"
+    },
+    {
+      "def": "L870",
+      "has_use": true,
+      "hit": true,
+      "id": "semver.version:Version.replace:version@L870",
+      "var": "version"
+    }
+  ],
+  "pairs": [
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:compare:ver1@entry->L113",
+      "kind": "c-use",
+      "use": "L113",
+      "var": "ver1"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:compare:ver2@entry->L113",
+      "kind": "c-use",
+      "use": "L113",
+      "var": "ver2"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:match:match_expr@entry->L198",
+      "kind": "c-use",
+      "use": "L198",
+      "var": "match_expr"
+    },
+    {
+      "def": "L197",
+      "hit": true,
+      "id": "semver:match:ver@L197->L198",
+      "kind": "c-use",
+      "use": "L198",
+      "var": "ver"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:match:version@entry->L197",
+      "kind": "c-use",
+      "use": "L197",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:parse:version@entry->L142",
+      "kind": "c-use",
+      "use": "L142",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:max_ver:ver1@entry->L217",
+      "kind": "c-use",
+      "use": "L217",
+      "var": "ver1"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:max_ver:ver2@entry->L217",
+      "kind": "c-use",
+      "use": "L217",
+      "var": "ver2"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:min_ver:ver1@entry->L236",
+      "kind": "c-use",
+      "use": "L236",
+      "var": "ver1"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:min_ver:ver2@entry->L236",
+      "kind": "c-use",
+      "use": "L236",
+      "var": "ver2"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:format_version:build@entry->L258",
+      "kind": "c-use",
+      "use": "L258",
+      "var": "build"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:format_version:major@entry->L258",
+      "kind": "c-use",
+      "use": "L258",
+      "var": "major"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:format_version:minor@entry->L258",
+      "kind": "c-use",
+      "use": "L258",
+      "var": "minor"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:format_version:patch@entry->L258",
+      "kind": "c-use",
+      "use": "L258",
+      "var": "patch"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:format_version:prerelease@entry->L258",
+      "kind": "c-use",
+      "use": "L258",
+      "var": "prerelease"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:bump_major:version@entry->L276",
+      "kind": "c-use",
+      "use": "L276",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:bump_minor:version@entry->L294",
+      "kind": "c-use",
+      "use": "L294",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:bump_patch:version@entry->L312",
+      "kind": "c-use",
+      "use": "L312",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:bump_prerelease:token@entry->L331",
+      "kind": "c-use",
+      "use": "L331",
+      "var": "token"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:bump_prerelease:version@entry->L331",
+      "kind": "c-use",
+      "use": "L331",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:bump_build:token@entry->L350",
+      "kind": "c-use",
+      "use": "L350",
+      "var": "token"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:bump_build:version@entry->L350",
+      "kind": "c-use",
+      "use": "L350",
+      "var": "version"
+    },
+    {
+      "def": "L371",
+      "hit": true,
+      "id": "semver:finalize_version:verinfo@L371->L372",
+      "kind": "c-use",
+      "use": "L372",
+      "var": "verinfo"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:finalize_version:version@entry->L371",
+      "kind": "c-use",
+      "use": "L371",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:replace:parts@entry->L395",
+      "kind": "c-use",
+      "use": "L395",
+      "var": "parts"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:replace:version@entry->L395",
+      "kind": "c-use",
+      "use": "L395",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:Version.is_valid:cls@entry->L899",
+      "kind": "c-use",
+      "use": "L899",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver:Version.is_valid:version@entry->L899",
+      "kind": "c-use",
+      "use": "L899",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:_cmp:a@entry->L90",
+      "kind": "c-use",
+      "use": "L90",
+      "var": "a"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:_cmp:b@entry->L90",
+      "kind": "c-use",
+      "use": "L90",
+      "var": "b"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:build@entry->L200",
+      "kind": "c-use",
+      "use": "L200",
+      "var": "build"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:build@entry->L178",
+      "kind": "c-use",
+      "use": "L178",
+      "var": "build"
+    },
+    {
+      "def": "L200",
+      "hit": true,
+      "id": "semver.version:Version.__init__:build@L200->L215",
+      "kind": "c-use",
+      "use": "L215",
+      "var": "build"
+    },
+    {
+      "def": "L200",
+      "hit": true,
+      "id": "semver.version:Version.__init__:build@L200->L205",
+      "kind": "c-use",
+      "use": "L205",
+      "var": "build"
+    },
+    {
+      "def": "L205",
+      "hit": true,
+      "id": "semver.version:Version.__init__:identifier@L205->L206->L205",
+      "kind": "p-use",
+      "use": "L206->L205",
+      "var": "identifier"
+    },
+    {
+      "def": "L205",
+      "hit": true,
+      "id": "semver.version:Version.__init__:identifier@L205->L206->L207",
+      "kind": "p-use",
+      "use": "L206->L207",
+      "var": "identifier"
+    },
+    {
+      "def": "L205",
+      "hit": true,
+      "id": "semver.version:Version.__init__:identifier@L205->L207",
+      "kind": "c-use",
+      "use": "L207",
+      "var": "identifier"
+    },
+    {
+      "def": "L207",
+      "hit": true,
+      "id": "semver.version:Version.__init__:length@L207->L208->L211",
+      "kind": "p-use",
+      "use": "L208->L211",
+      "var": "length"
+    },
+    {
+      "def": "L207",
+      "hit": true,
+      "id": "semver.version:Version.__init__:length@L207->L208->L209",
+      "kind": "p-use",
+      "use": "L208->L209",
+      "var": "length"
+    },
+    {
+      "def": "L207",
+      "hit": true,
+      "id": "semver.version:Version.__init__:length@L207->L207",
+      "kind": "c-use",
+      "use": "L207",
+      "var": "length"
+    },
+    {
+      "def": "L204",
+      "hit": true,
+      "id": "semver.version:Version.__init__:length@L204->L208->L211",
+      "kind": "p-use",
+      "use": "L208->L211",
+      "var": "length"
+    },
+    {
+      "def": "L204",
+      "hit": true,
+      "id": "semver.version:Version.__init__:length@L204->L208->L209",
+      "kind": "p-use",
+      "use": "L208->L209",
+      "var": "length"
+    },
+    {
+      "def": "L204",
+      "hit": true,
+      "id": "semver.version:Version.__init__:length@L204->L207",
+      "kind": "c-use",
+      "use": "L207",
+      "var": "length"
+    },
+    {
+      "def": "L171",
+      "hit": true,
+      "id": "semver.version:Version.__init__:length_error@L171->L209",
+      "kind": "c-use",
+      "use": "L209",
+      "var": "length_error"
+    },
+    {
+      "def": "L171",
+      "hit": true,
+      "id": "semver.version:Version.__init__:length_error@L171->L197",
+      "kind": "c-use",
+      "use": "L197",
+      "var": "length_error"
+    },
+    {
+      "def": "L171",
+      "hit": true,
+      "id": "semver.version:Version.__init__:length_error@L171->L184",
+      "kind": "c-use",
+      "use": "L184",
+      "var": "length_error"
+    },
+    {
+      "def": "L171",
+      "hit": true,
+      "id": "semver.version:Version.__init__:length_error@L171->L180",
+      "kind": "c-use",
+      "use": "L180",
+      "var": "length_error"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:major@entry->L187",
+      "kind": "c-use",
+      "use": "L187",
+      "var": "major"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:major@entry->L178",
+      "kind": "c-use",
+      "use": "L178",
+      "var": "major"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:minor@entry->L187",
+      "kind": "c-use",
+      "use": "L187",
+      "var": "minor"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:minor@entry->L178",
+      "kind": "c-use",
+      "use": "L178",
+      "var": "minor"
+    },
+    {
+      "def": "L191",
+      "hit": true,
+      "id": "semver.version:Version.__init__:name@L191->L193",
+      "kind": "c-use",
+      "use": "L193",
+      "var": "name"
+    },
+    {
+      "def": "L176",
+      "hit": true,
+      "id": "semver.version:Version.__init__:numeric_limit@L176->L196->L191",
+      "kind": "p-use",
+      "use": "L196->L191",
+      "var": "numeric_limit"
+    },
+    {
+      "def": "L176",
+      "hit": true,
+      "id": "semver.version:Version.__init__:numeric_limit@L176->L196->L197",
+      "kind": "p-use",
+      "use": "L196->L197",
+      "var": "numeric_limit"
+    },
+    {
+      "def": "L176",
+      "hit": true,
+      "id": "semver.version:Version.__init__:numeric_limit@L176->L181->L178",
+      "kind": "p-use",
+      "use": "L181->L178",
+      "var": "numeric_limit"
+    },
+    {
+      "def": "L176",
+      "hit": true,
+      "id": "semver.version:Version.__init__:numeric_limit@L176->L181->L184",
+      "kind": "p-use",
+      "use": "L181->L184",
+      "var": "numeric_limit"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:patch@entry->L187",
+      "kind": "c-use",
+      "use": "L187",
+      "var": "patch"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:patch@entry->L178",
+      "kind": "c-use",
+      "use": "L178",
+      "var": "patch"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:prerelease@entry->L199",
+      "kind": "c-use",
+      "use": "L199",
+      "var": "prerelease"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:prerelease@entry->L178",
+      "kind": "c-use",
+      "use": "L178",
+      "var": "prerelease"
+    },
+    {
+      "def": "L199",
+      "hit": true,
+      "id": "semver.version:Version.__init__:prerelease@L199->L214",
+      "kind": "c-use",
+      "use": "L214",
+      "var": "prerelease"
+    },
+    {
+      "def": "L199",
+      "hit": true,
+      "id": "semver.version:Version.__init__:prerelease@L199->L205",
+      "kind": "c-use",
+      "use": "L205",
+      "var": "prerelease"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:self@entry->L215",
+      "kind": "c-use",
+      "use": "L215",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:self@entry->L214",
+      "kind": "c-use",
+      "use": "L214",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:self@entry->L213",
+      "kind": "c-use",
+      "use": "L213",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:self@entry->L212",
+      "kind": "c-use",
+      "use": "L212",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:self@entry->L211",
+      "kind": "c-use",
+      "use": "L211",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:self@entry->L208->L211",
+      "kind": "p-use",
+      "use": "L208->L211",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:self@entry->L208->L209",
+      "kind": "p-use",
+      "use": "L208->L209",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:self@entry->L179->L181",
+      "kind": "p-use",
+      "use": "L179->L181",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:self@entry->L179->L180",
+      "kind": "p-use",
+      "use": "L179->L180",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:self@entry->L176",
+      "kind": "c-use",
+      "use": "L176",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__init__:self@entry->L171",
+      "kind": "c-use",
+      "use": "L171",
+      "var": "self"
+    },
+    {
+      "def": "L191",
+      "hit": true,
+      "id": "semver.version:Version.__init__:value@L191->L196->L191",
+      "kind": "p-use",
+      "use": "L196->L191",
+      "var": "value"
+    },
+    {
+      "def": "L191",
+      "hit": true,
+      "id": "semver.version:Version.__init__:value@L191->L196->L197",
+      "kind": "p-use",
+      "use": "L196->L197",
+      "var": "value"
+    },
+    {
+      "def": "L191",
+      "hit": true,
+      "id": "semver.version:Version.__init__:value@L191->L192->L196",
+      "kind": "p-use",
+      "use": "L192->L196",
+      "var": "value"
+    },
+    {
+      "def": "L191",
+      "hit": true,
+      "id": "semver.version:Version.__init__:value@L191->L192->L193",
+      "kind": "p-use",
+      "use": "L192->L193",
+      "var": "value"
+    },
+    {
+      "def": "L178",
+      "hit": true,
+      "id": "semver.version:Version.__init__:value@L178->L181->L178",
+      "kind": "p-use",
+      "use": "L181->L178",
+      "var": "value"
+    },
+    {
+      "def": "L178",
+      "hit": true,
+      "id": "semver.version:Version.__init__:value@L178->L181->L184",
+      "kind": "p-use",
+      "use": "L181->L184",
+      "var": "value"
+    },
+    {
+      "def": "L178",
+      "hit": true,
+      "id": "semver.version:Version.__init__:value@L178->L179->L181",
+      "kind": "p-use",
+      "use": "L179->L181",
+      "var": "value"
+    },
+    {
+      "def": "L178",
+      "hit": true,
+      "id": "semver.version:Version.__init__:value@L178->L179->L180",
+      "kind": "p-use",
+      "use": "L179->L180",
+      "var": "value"
+    },
+    {
+      "def": "L187",
+      "hit": true,
+      "id": "semver.version:Version.__init__:version_parts@L187->L213",
+      "kind": "c-use",
+      "use": "L213",
+      "var": "version_parts"
+    },
+    {
+      "def": "L187",
+      "hit": true,
+      "id": "semver.version:Version.__init__:version_parts@L187->L212",
+      "kind": "c-use",
+      "use": "L212",
+      "var": "version_parts"
+    },
+    {
+      "def": "L187",
+      "hit": true,
+      "id": "semver.version:Version.__init__:version_parts@L187->L211",
+      "kind": "c-use",
+      "use": "L211",
+      "var": "version_parts"
+    },
+    {
+      "def": "L187",
+      "hit": true,
+      "id": "semver.version:Version.__init__:version_parts@L187->L204",
+      "kind": "c-use",
+      "use": "L204",
+      "var": "version_parts"
+    },
+    {
+      "def": "L187",
+      "hit": true,
+      "id": "semver.version:Version.__init__:version_parts@L187->L191",
+      "kind": "c-use",
+      "use": "L191",
+      "var": "version_parts"
+    },
+    {
+      "def": "L231",
+      "hit": true,
+      "id": "semver.version:Version._validate_identifiers:identifier@L231->L232->L231",
+      "kind": "p-use",
+      "use": "L232->L231",
+      "var": "identifier"
+    },
+    {
+      "def": "L231",
+      "hit": true,
+      "id": "semver.version:Version._validate_identifiers:identifier@L231->L232->L233",
+      "kind": "p-use",
+      "use": "L232->L233",
+      "var": "identifier"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._validate_identifiers:pattern@entry->L232->L231",
+      "kind": "p-use",
+      "use": "L232->L231",
+      "var": "pattern"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._validate_identifiers:pattern@entry->L232->L233",
+      "kind": "p-use",
+      "use": "L232->L233",
+      "var": "pattern"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._validate_identifiers:value@entry->L231",
+      "kind": "c-use",
+      "use": "L231",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._validate_identifiers:value@entry->L233",
+      "kind": "c-use",
+      "use": "L233",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._validate_identifiers:what@entry->L233",
+      "kind": "c-use",
+      "use": "L233",
+      "var": "what"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._prerelease_key:identifier@entry->L251",
+      "kind": "c-use",
+      "use": "L251",
+      "var": "identifier"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._prerelease_key:identifier@entry->L244->L251",
+      "kind": "p-use",
+      "use": "L244->L251",
+      "var": "identifier"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._prerelease_key:identifier@entry->L244->L245",
+      "kind": "p-use",
+      "use": "L244->L245",
+      "var": "identifier"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._prerelease_key:identifier@entry->L245",
+      "kind": "c-use",
+      "use": "L245",
+      "var": "identifier"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._prerelease_key:identifier@entry->L241->L244",
+      "kind": "p-use",
+      "use": "L241->L244",
+      "var": "identifier"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._prerelease_key:identifier@entry->L241->L242",
+      "kind": "p-use",
+      "use": "L241->L242",
+      "var": "identifier"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._prerelease_key:identifier@entry->L242",
+      "kind": "c-use",
+      "use": "L242",
+      "var": "identifier"
+    },
+    {
+      "def": "L245",
+      "hit": true,
+      "id": "semver.version:Version._prerelease_key:identifier@L245->L251",
+      "kind": "c-use",
+      "use": "L251",
+      "var": "identifier"
+    },
+    {
+      "def": "L251",
+      "hit": true,
+      "id": "semver.version:Version._prerelease_key:normalized@L251->L252",
+      "kind": "c-use",
+      "use": "L252",
+      "var": "normalized"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:a@entry->L256",
+      "kind": "c-use",
+      "use": "L256",
+      "var": "a"
+    },
+    {
+      "def": "L256",
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:a_parts@L256->L264",
+      "kind": "c-use",
+      "use": "L264",
+      "var": "a_parts"
+    },
+    {
+      "def": "L256",
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:a_parts@L256->L259",
+      "kind": "c-use",
+      "use": "L259",
+      "var": "a_parts"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:b@entry->L257",
+      "kind": "c-use",
+      "use": "L257",
+      "var": "b"
+    },
+    {
+      "def": "L257",
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:b_parts@L257->L264",
+      "kind": "c-use",
+      "use": "L264",
+      "var": "b_parts"
+    },
+    {
+      "def": "L257",
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:b_parts@L257->L259",
+      "kind": "c-use",
+      "use": "L259",
+      "var": "b_parts"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:cls@entry->L257",
+      "kind": "c-use",
+      "use": "L257",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:cls@entry->L256",
+      "kind": "c-use",
+      "use": "L256",
+      "var": "cls"
+    },
+    {
+      "def": "L260",
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:cmp_result@L260->L261->L259",
+      "kind": "p-use",
+      "use": "L261->L259",
+      "var": "cmp_result"
+    },
+    {
+      "def": "L260",
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:cmp_result@L260->L261->L262",
+      "kind": "p-use",
+      "use": "L261->L262",
+      "var": "cmp_result"
+    },
+    {
+      "def": "L260",
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:cmp_result@L260->L262",
+      "kind": "c-use",
+      "use": "L262",
+      "var": "cmp_result"
+    },
+    {
+      "def": "L259",
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:sub_a@L259->L260",
+      "kind": "c-use",
+      "use": "L260",
+      "var": "sub_a"
+    },
+    {
+      "def": "L259",
+      "hit": true,
+      "id": "semver.version:Version._nat_cmp:sub_b@L259->L260",
+      "kind": "c-use",
+      "use": "L260",
+      "var": "sub_b"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.to_tuple:self@entry->L324",
+      "kind": "c-use",
+      "use": "L324",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.to_dict:self@entry->L340",
+      "kind": "c-use",
+      "use": "L340",
+      "var": "self"
+    },
+    {
+      "def": "L361",
+      "hit": true,
+      "id": "semver.version:Version._increment_prerelease:match@L361->L362->L363",
+      "kind": "p-use",
+      "use": "L362->L363",
+      "var": "match"
+    },
+    {
+      "def": "L361",
+      "hit": true,
+      "id": "semver.version:Version._increment_prerelease:match@L361->L362->L366",
+      "kind": "p-use",
+      "use": "L362->L366",
+      "var": "match"
+    },
+    {
+      "def": "L361",
+      "hit": true,
+      "id": "semver.version:Version._increment_prerelease:match@L361->L364",
+      "kind": "c-use",
+      "use": "L364",
+      "var": "match"
+    },
+    {
+      "def": "L361",
+      "hit": true,
+      "id": "semver.version:Version._increment_prerelease:match@L361->L363",
+      "kind": "c-use",
+      "use": "L363",
+      "var": "match"
+    },
+    {
+      "def": "L363",
+      "hit": true,
+      "id": "semver.version:Version._increment_prerelease:next_@L363->L364",
+      "kind": "c-use",
+      "use": "L364",
+      "var": "next_"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._increment_prerelease:string@entry->L366",
+      "kind": "c-use",
+      "use": "L366",
+      "var": "string"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._increment_prerelease:string@entry->L361",
+      "kind": "c-use",
+      "use": "L361",
+      "var": "string"
+    },
+    {
+      "def": "L364",
+      "hit": true,
+      "id": "semver.version:Version._increment_prerelease:string@L364->L367",
+      "kind": "c-use",
+      "use": "L367",
+      "var": "string"
+    },
+    {
+      "def": "L366",
+      "hit": true,
+      "id": "semver.version:Version._increment_prerelease:string@L366->L367",
+      "kind": "c-use",
+      "use": "L367",
+      "var": "string"
+    },
+    {
+      "def": "L381",
+      "hit": true,
+      "id": "semver.version:Version._increment_string:candidate@L381->L382",
+      "kind": "c-use",
+      "use": "L382",
+      "var": "candidate"
+    },
+    {
+      "def": "L385",
+      "hit": true,
+      "id": "semver.version:Version._increment_string:end@L385->L386",
+      "kind": "c-use",
+      "use": "L386",
+      "var": "end"
+    },
+    {
+      "def": "L382",
+      "hit": false,
+      "id": "semver.version:Version._increment_string:match@L382->L383->L387",
+      "kind": "p-use",
+      "use": "L383->L387",
+      "var": "match"
+    },
+    {
+      "def": "L382",
+      "hit": true,
+      "id": "semver.version:Version._increment_string:match@L382->L383->L384",
+      "kind": "p-use",
+      "use": "L383->L384",
+      "var": "match"
+    },
+    {
+      "def": "L382",
+      "hit": true,
+      "id": "semver.version:Version._increment_string:match@L382->L385",
+      "kind": "c-use",
+      "use": "L385",
+      "var": "match"
+    },
+    {
+      "def": "L382",
+      "hit": true,
+      "id": "semver.version:Version._increment_string:match@L382->L384",
+      "kind": "c-use",
+      "use": "L384",
+      "var": "match"
+    },
+    {
+      "def": "L380",
+      "hit": true,
+      "id": "semver.version:Version._increment_string:match@L380->L383->L387",
+      "kind": "p-use",
+      "use": "L383->L387",
+      "var": "match"
+    },
+    {
+      "def": "L380",
+      "hit": false,
+      "id": "semver.version:Version._increment_string:match@L380->L383->L384",
+      "kind": "p-use",
+      "use": "L383->L384",
+      "var": "match"
+    },
+    {
+      "def": "L380",
+      "hit": false,
+      "id": "semver.version:Version._increment_string:match@L380->L385",
+      "kind": "c-use",
+      "use": "L385",
+      "var": "match"
+    },
+    {
+      "def": "L380",
+      "hit": false,
+      "id": "semver.version:Version._increment_string:match@L380->L384",
+      "kind": "c-use",
+      "use": "L384",
+      "var": "match"
+    },
+    {
+      "def": "L384",
+      "hit": true,
+      "id": "semver.version:Version._increment_string:next_@L384->L386",
+      "kind": "c-use",
+      "use": "L386",
+      "var": "next_"
+    },
+    {
+      "def": "L385",
+      "hit": true,
+      "id": "semver.version:Version._increment_string:start@L385->L386",
+      "kind": "c-use",
+      "use": "L386",
+      "var": "start"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._increment_string:string@entry->L387",
+      "kind": "c-use",
+      "use": "L387",
+      "var": "string"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._increment_string:string@entry->L386",
+      "kind": "c-use",
+      "use": "L386",
+      "var": "string"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version._increment_string:string@entry->L381",
+      "kind": "c-use",
+      "use": "L381",
+      "var": "string"
+    },
+    {
+      "def": "L386",
+      "hit": true,
+      "id": "semver.version:Version._increment_string:string@L386->L387",
+      "kind": "c-use",
+      "use": "L387",
+      "var": "string"
+    },
+    {
+      "def": "L400",
+      "hit": true,
+      "id": "semver.version:Version.bump_major:cls@L400->L401",
+      "kind": "c-use",
+      "use": "L401",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_major:self@entry->L401",
+      "kind": "c-use",
+      "use": "L401",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_major:self@entry->L400",
+      "kind": "c-use",
+      "use": "L400",
+      "var": "self"
+    },
+    {
+      "def": "L414",
+      "hit": true,
+      "id": "semver.version:Version.bump_minor:cls@L414->L415",
+      "kind": "c-use",
+      "use": "L415",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_minor:self@entry->L415",
+      "kind": "c-use",
+      "use": "L415",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_minor:self@entry->L414",
+      "kind": "c-use",
+      "use": "L414",
+      "var": "self"
+    },
+    {
+      "def": "L428",
+      "hit": true,
+      "id": "semver.version:Version.bump_patch:cls@L428->L429",
+      "kind": "c-use",
+      "use": "L429",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_patch:self@entry->L429",
+      "kind": "c-use",
+      "use": "L429",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_patch:self@entry->L428",
+      "kind": "c-use",
+      "use": "L428",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:bump_when_empty@entry->L467->L469",
+      "kind": "p-use",
+      "use": "L467->L469",
+      "var": "bump_when_empty"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "semver.version:Version.bump_prerelease:bump_when_empty@entry->L467->L468",
+      "kind": "p-use",
+      "use": "L467->L468",
+      "var": "bump_when_empty"
+    },
+    {
+      "def": "L462",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:cls@L462->L480",
+      "kind": "c-use",
+      "use": "L480",
+      "var": "cls"
+    },
+    {
+      "def": "L462",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:cls@L462->L465",
+      "kind": "c-use",
+      "use": "L465",
+      "var": "cls"
+    },
+    {
+      "def": "L462",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:cls@L462->L475",
+      "kind": "c-use",
+      "use": "L475",
+      "var": "cls"
+    },
+    {
+      "def": "L468",
+      "hit": false,
+      "id": "semver.version:Version.bump_prerelease:patch@L468->L480",
+      "kind": "c-use",
+      "use": "L480",
+      "var": "patch"
+    },
+    {
+      "def": "L463",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:patch@L463->L480",
+      "kind": "c-use",
+      "use": "L480",
+      "var": "patch"
+    },
+    {
+      "def": "L463",
+      "hit": false,
+      "id": "semver.version:Version.bump_prerelease:patch@L463->L468",
+      "kind": "c-use",
+      "use": "L468",
+      "var": "patch"
+    },
+    {
+      "def": "L465",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:prerelease@L465->L480",
+      "kind": "c-use",
+      "use": "L480",
+      "var": "prerelease"
+    },
+    {
+      "def": "L470",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:prerelease@L470->L480",
+      "kind": "c-use",
+      "use": "L480",
+      "var": "prerelease"
+    },
+    {
+      "def": "L472",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:prerelease@L472->L480",
+      "kind": "c-use",
+      "use": "L480",
+      "var": "prerelease"
+    },
+    {
+      "def": "L478",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:prerelease@L478->L480",
+      "kind": "c-use",
+      "use": "L480",
+      "var": "prerelease"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:self@entry->L480",
+      "kind": "c-use",
+      "use": "L480",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:self@entry->L464->L465",
+      "kind": "p-use",
+      "use": "L464->L465",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:self@entry->L464->L467",
+      "kind": "p-use",
+      "use": "L464->L467",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:self@entry->L465",
+      "kind": "c-use",
+      "use": "L465",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:self@entry->L463",
+      "kind": "c-use",
+      "use": "L463",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:self@entry->L462",
+      "kind": "c-use",
+      "use": "L462",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:token@entry->L469->L470",
+      "kind": "p-use",
+      "use": "L469->L470",
+      "var": "token"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:token@entry->L469->L471",
+      "kind": "p-use",
+      "use": "L469->L471",
+      "var": "token"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:token@entry->L471->L472",
+      "kind": "p-use",
+      "use": "L471->L472",
+      "var": "token"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:token@entry->L471->L474",
+      "kind": "p-use",
+      "use": "L471->L474",
+      "var": "token"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:token@entry->L474",
+      "kind": "c-use",
+      "use": "L474",
+      "var": "token"
+    },
+    {
+      "def": "L474",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:token@L474->L478",
+      "kind": "c-use",
+      "use": "L478",
+      "var": "token"
+    },
+    {
+      "def": "L474",
+      "hit": true,
+      "id": "semver.version:Version.bump_prerelease:token@L474->L475",
+      "kind": "c-use",
+      "use": "L475",
+      "var": "token"
+    },
+    {
+      "def": "L515",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:build@L515->L516",
+      "kind": "c-use",
+      "use": "L516",
+      "var": "build"
+    },
+    {
+      "def": "L510",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:build@L510->L516",
+      "kind": "c-use",
+      "use": "L516",
+      "var": "build"
+    },
+    {
+      "def": "L510",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:build@L510->L511->L516",
+      "kind": "p-use",
+      "use": "L511->L516",
+      "var": "build"
+    },
+    {
+      "def": "L510",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:build@L510->L511->L515",
+      "kind": "p-use",
+      "use": "L511->L515",
+      "var": "build"
+    },
+    {
+      "def": "L510",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:build@L510->L515",
+      "kind": "c-use",
+      "use": "L515",
+      "var": "build"
+    },
+    {
+      "def": "L500",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:build@L500->L510",
+      "kind": "c-use",
+      "use": "L510",
+      "var": "build"
+    },
+    {
+      "def": "L502",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:build@L502->L510",
+      "kind": "c-use",
+      "use": "L510",
+      "var": "build"
+    },
+    {
+      "def": "L504",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:build@L504->L510",
+      "kind": "c-use",
+      "use": "L510",
+      "var": "build"
+    },
+    {
+      "def": "L508",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:build@L508->L510",
+      "kind": "c-use",
+      "use": "L510",
+      "var": "build"
+    },
+    {
+      "def": "L498",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:cls@L498->L516",
+      "kind": "c-use",
+      "use": "L516",
+      "var": "cls"
+    },
+    {
+      "def": "L498",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:cls@L498->L510",
+      "kind": "c-use",
+      "use": "L510",
+      "var": "cls"
+    },
+    {
+      "def": "L498",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:cls@L498->L507",
+      "kind": "c-use",
+      "use": "L507",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:self@entry->L516",
+      "kind": "c-use",
+      "use": "L516",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:self@entry->L511->L516",
+      "kind": "p-use",
+      "use": "L511->L516",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:self@entry->L511->L515",
+      "kind": "p-use",
+      "use": "L511->L515",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:self@entry->L499->L500",
+      "kind": "p-use",
+      "use": "L499->L500",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:self@entry->L499->L501",
+      "kind": "p-use",
+      "use": "L499->L501",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:self@entry->L500",
+      "kind": "c-use",
+      "use": "L500",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:self@entry->L498",
+      "kind": "c-use",
+      "use": "L498",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:token@entry->L501->L502",
+      "kind": "p-use",
+      "use": "L501->L502",
+      "var": "token"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:token@entry->L501->L503",
+      "kind": "p-use",
+      "use": "L501->L503",
+      "var": "token"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:token@entry->L503->L504",
+      "kind": "p-use",
+      "use": "L503->L504",
+      "var": "token"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:token@entry->L503->L506",
+      "kind": "p-use",
+      "use": "L503->L506",
+      "var": "token"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:token@entry->L506",
+      "kind": "c-use",
+      "use": "L506",
+      "var": "token"
+    },
+    {
+      "def": "L506",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:token@L506->L508",
+      "kind": "c-use",
+      "use": "L508",
+      "var": "token"
+    },
+    {
+      "def": "L506",
+      "hit": true,
+      "id": "semver.version:Version.bump_build:token@L506->L507",
+      "kind": "c-use",
+      "use": "L507",
+      "var": "token"
+    },
+    {
+      "def": "L533",
+      "hit": true,
+      "id": "semver.version:Version.compare:cls@L533->L535",
+      "kind": "c-use",
+      "use": "L535",
+      "var": "cls"
+    },
+    {
+      "def": "L533",
+      "hit": true,
+      "id": "semver.version:Version.compare:cls@L533->L537",
+      "kind": "c-use",
+      "use": "L537",
+      "var": "cls"
+    },
+    {
+      "def": "L533",
+      "hit": true,
+      "id": "semver.version:Version.compare:cls@L533->L539",
+      "kind": "c-use",
+      "use": "L539",
+      "var": "cls"
+    },
+    {
+      "def": "L533",
+      "hit": true,
+      "id": "semver.version:Version.compare:cls@L533->L540->L546",
+      "kind": "p-use",
+      "use": "L540->L546",
+      "var": "cls"
+    },
+    {
+      "def": "L533",
+      "hit": true,
+      "id": "semver.version:Version.compare:cls@L533->L540->L541",
+      "kind": "p-use",
+      "use": "L540->L541",
+      "var": "cls"
+    },
+    {
+      "def": "L533",
+      "hit": true,
+      "id": "semver.version:Version.compare:cls@L533->L541",
+      "kind": "c-use",
+      "use": "L541",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@entry->L552",
+      "kind": "c-use",
+      "use": "L552",
+      "var": "other"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@entry->L547",
+      "kind": "c-use",
+      "use": "L547",
+      "var": "other"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@entry->L534->L535",
+      "kind": "p-use",
+      "use": "L534->L535",
+      "var": "other"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@entry->L534->L536",
+      "kind": "p-use",
+      "use": "L534->L536",
+      "var": "other"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@entry->L535",
+      "kind": "c-use",
+      "use": "L535",
+      "var": "other"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@entry->L536->L537",
+      "kind": "p-use",
+      "use": "L536->L537",
+      "var": "other"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@entry->L536->L538",
+      "kind": "p-use",
+      "use": "L536->L538",
+      "var": "other"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@entry->L537",
+      "kind": "c-use",
+      "use": "L537",
+      "var": "other"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@entry->L538->L539",
+      "kind": "p-use",
+      "use": "L538->L539",
+      "var": "other"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@entry->L538->L540",
+      "kind": "p-use",
+      "use": "L538->L540",
+      "var": "other"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@entry->L539",
+      "kind": "c-use",
+      "use": "L539",
+      "var": "other"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@entry->L540->L546",
+      "kind": "p-use",
+      "use": "L540->L546",
+      "var": "other"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@entry->L540->L541",
+      "kind": "p-use",
+      "use": "L540->L541",
+      "var": "other"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@entry->L541",
+      "kind": "c-use",
+      "use": "L541",
+      "var": "other"
+    },
+    {
+      "def": "L535",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@L535->L552",
+      "kind": "c-use",
+      "use": "L552",
+      "var": "other"
+    },
+    {
+      "def": "L535",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@L535->L547",
+      "kind": "c-use",
+      "use": "L547",
+      "var": "other"
+    },
+    {
+      "def": "L537",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@L537->L552",
+      "kind": "c-use",
+      "use": "L552",
+      "var": "other"
+    },
+    {
+      "def": "L537",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@L537->L547",
+      "kind": "c-use",
+      "use": "L547",
+      "var": "other"
+    },
+    {
+      "def": "L539",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@L539->L552",
+      "kind": "c-use",
+      "use": "L552",
+      "var": "other"
+    },
+    {
+      "def": "L539",
+      "hit": true,
+      "id": "semver.version:Version.compare:other@L539->L547",
+      "kind": "c-use",
+      "use": "L547",
+      "var": "other"
+    },
+    {
+      "def": "L552",
+      "hit": true,
+      "id": "semver.version:Version.compare:rc1@L552->L560",
+      "kind": "c-use",
+      "use": "L560",
+      "var": "rc1"
+    },
+    {
+      "def": "L552",
+      "hit": true,
+      "id": "semver.version:Version.compare:rc1@L552->L555->L556",
+      "kind": "p-use",
+      "use": "L555->L556",
+      "var": "rc1"
+    },
+    {
+      "def": "L552",
+      "hit": true,
+      "id": "semver.version:Version.compare:rc1@L552->L555->L557",
+      "kind": "p-use",
+      "use": "L555->L557",
+      "var": "rc1"
+    },
+    {
+      "def": "L552",
+      "hit": true,
+      "id": "semver.version:Version.compare:rc1@L552->L553->L555",
+      "kind": "p-use",
+      "use": "L553->L555",
+      "var": "rc1"
+    },
+    {
+      "def": "L552",
+      "hit": true,
+      "id": "semver.version:Version.compare:rc1@L552->L553->L554",
+      "kind": "p-use",
+      "use": "L553->L554",
+      "var": "rc1"
+    },
+    {
+      "def": "L552",
+      "hit": true,
+      "id": "semver.version:Version.compare:rc2@L552->L560",
+      "kind": "c-use",
+      "use": "L560",
+      "var": "rc2"
+    },
+    {
+      "def": "L552",
+      "hit": true,
+      "id": "semver.version:Version.compare:rc2@L552->L556",
+      "kind": "c-use",
+      "use": "L556",
+      "var": "rc2"
+    },
+    {
+      "def": "L552",
+      "hit": true,
+      "id": "semver.version:Version.compare:rc2@L552->L557->L560",
+      "kind": "p-use",
+      "use": "L557->L560",
+      "var": "rc2"
+    },
+    {
+      "def": "L552",
+      "hit": true,
+      "id": "semver.version:Version.compare:rc2@L552->L557->L558",
+      "kind": "p-use",
+      "use": "L557->L558",
+      "var": "rc2"
+    },
+    {
+      "def": "L552",
+      "hit": true,
+      "id": "semver.version:Version.compare:rc2@L552->L553->L555",
+      "kind": "p-use",
+      "use": "L553->L555",
+      "var": "rc2"
+    },
+    {
+      "def": "L552",
+      "hit": true,
+      "id": "semver.version:Version.compare:rc2@L552->L553->L554",
+      "kind": "p-use",
+      "use": "L553->L554",
+      "var": "rc2"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:self@entry->L560",
+      "kind": "c-use",
+      "use": "L560",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:self@entry->L552",
+      "kind": "c-use",
+      "use": "L552",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:self@entry->L546",
+      "kind": "c-use",
+      "use": "L546",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.compare:self@entry->L533",
+      "kind": "c-use",
+      "use": "L533",
+      "var": "self"
+    },
+    {
+      "def": "L546",
+      "hit": true,
+      "id": "semver.version:Version.compare:v1@L546->L548",
+      "kind": "c-use",
+      "use": "L548",
+      "var": "v1"
+    },
+    {
+      "def": "L547",
+      "hit": true,
+      "id": "semver.version:Version.compare:v2@L547->L548",
+      "kind": "c-use",
+      "use": "L548",
+      "var": "v2"
+    },
+    {
+      "def": "L548",
+      "hit": true,
+      "id": "semver.version:Version.compare:x@L548->L549->L552",
+      "kind": "p-use",
+      "use": "L549->L552",
+      "var": "x"
+    },
+    {
+      "def": "L548",
+      "hit": true,
+      "id": "semver.version:Version.compare:x@L548->L549->L550",
+      "kind": "p-use",
+      "use": "L549->L550",
+      "var": "x"
+    },
+    {
+      "def": "L548",
+      "hit": true,
+      "id": "semver.version:Version.compare:x@L548->L550",
+      "kind": "c-use",
+      "use": "L550",
+      "var": "x"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__str__:self@entry->L719->L721",
+      "kind": "p-use",
+      "use": "L719->L721",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__str__:self@entry->L719->L720",
+      "kind": "p-use",
+      "use": "L719->L720",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__str__:self@entry->L720",
+      "kind": "c-use",
+      "use": "L720",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__str__:self@entry->L717->L719",
+      "kind": "p-use",
+      "use": "L717->L719",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__str__:self@entry->L717->L718",
+      "kind": "p-use",
+      "use": "L717->L718",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__str__:self@entry->L718",
+      "kind": "c-use",
+      "use": "L718",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.__str__:self@entry->L716",
+      "kind": "c-use",
+      "use": "L716",
+      "var": "self"
+    },
+    {
+      "def": "L720",
+      "hit": true,
+      "id": "semver.version:Version.__str__:version@L720->L721",
+      "kind": "c-use",
+      "use": "L721",
+      "var": "version"
+    },
+    {
+      "def": "L718",
+      "hit": true,
+      "id": "semver.version:Version.__str__:version@L718->L721",
+      "kind": "c-use",
+      "use": "L721",
+      "var": "version"
+    },
+    {
+      "def": "L718",
+      "hit": true,
+      "id": "semver.version:Version.__str__:version@L718->L720",
+      "kind": "c-use",
+      "use": "L720",
+      "var": "version"
+    },
+    {
+      "def": "L716",
+      "hit": true,
+      "id": "semver.version:Version.__str__:version@L716->L721",
+      "kind": "c-use",
+      "use": "L721",
+      "var": "version"
+    },
+    {
+      "def": "L716",
+      "hit": true,
+      "id": "semver.version:Version.__str__:version@L716->L720",
+      "kind": "c-use",
+      "use": "L720",
+      "var": "version"
+    },
+    {
+      "def": "L716",
+      "hit": true,
+      "id": "semver.version:Version.__str__:version@L716->L718",
+      "kind": "c-use",
+      "use": "L718",
+      "var": "version"
+    },
+    {
+      "def": "L742",
+      "hit": true,
+      "id": "semver.version:Version.finalize_version:cls@L742->L743",
+      "kind": "c-use",
+      "use": "L743",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.finalize_version:self@entry->L743",
+      "kind": "c-use",
+      "use": "L743",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.finalize_version:self@entry->L742",
+      "kind": "c-use",
+      "use": "L742",
+      "var": "self"
+    },
+    {
+      "def": "L792",
+      "hit": true,
+      "id": "semver.version:Version.match:cmp_res@L792->L794",
+      "kind": "c-use",
+      "use": "L794",
+      "var": "cmp_res"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.match:match_expr@entry->L767",
+      "kind": "c-use",
+      "use": "L767",
+      "var": "match_expr"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.match:match_expr@entry->L770",
+      "kind": "c-use",
+      "use": "L770",
+      "var": "match_expr"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.match:match_expr@entry->L771->L772",
+      "kind": "p-use",
+      "use": "L771->L772",
+      "var": "match_expr"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.match:match_expr@entry->L771->L775",
+      "kind": "p-use",
+      "use": "L771->L775",
+      "var": "match_expr"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.match:match_expr@entry->L773",
+      "kind": "c-use",
+      "use": "L773",
+      "var": "match_expr"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.match:match_expr@entry->L775",
+      "kind": "c-use",
+      "use": "L775",
+      "var": "match_expr"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.match:match_expr@entry->L765",
+      "kind": "c-use",
+      "use": "L765",
+      "var": "match_expr"
+    },
+    {
+      "def": "L767",
+      "hit": true,
+      "id": "semver.version:Version.match:match_version@L767->L792",
+      "kind": "c-use",
+      "use": "L792",
+      "var": "match_version"
+    },
+    {
+      "def": "L770",
+      "hit": true,
+      "id": "semver.version:Version.match:match_version@L770->L792",
+      "kind": "c-use",
+      "use": "L792",
+      "var": "match_version"
+    },
+    {
+      "def": "L773",
+      "hit": true,
+      "id": "semver.version:Version.match:match_version@L773->L792",
+      "kind": "c-use",
+      "use": "L792",
+      "var": "match_version"
+    },
+    {
+      "def": "L791",
+      "hit": true,
+      "id": "semver.version:Version.match:possibilities@L791->L794",
+      "kind": "c-use",
+      "use": "L794",
+      "var": "possibilities"
+    },
+    {
+      "def": "L782",
+      "hit": true,
+      "id": "semver.version:Version.match:possibilities_dict@L782->L791",
+      "kind": "c-use",
+      "use": "L791",
+      "var": "possibilities_dict"
+    },
+    {
+      "def": "L769",
+      "hit": true,
+      "id": "semver.version:Version.match:prefix@L769->L791",
+      "kind": "c-use",
+      "use": "L791",
+      "var": "prefix"
+    },
+    {
+      "def": "L772",
+      "hit": true,
+      "id": "semver.version:Version.match:prefix@L772->L791",
+      "kind": "c-use",
+      "use": "L791",
+      "var": "prefix"
+    },
+    {
+      "def": "L765",
+      "hit": true,
+      "id": "semver.version:Version.match:prefix@L765->L791",
+      "kind": "c-use",
+      "use": "L791",
+      "var": "prefix"
+    },
+    {
+      "def": "L765",
+      "hit": true,
+      "id": "semver.version:Version.match:prefix@L765->L766->L767",
+      "kind": "p-use",
+      "use": "L766->L767",
+      "var": "prefix"
+    },
+    {
+      "def": "L765",
+      "hit": true,
+      "id": "semver.version:Version.match:prefix@L765->L766->L768",
+      "kind": "p-use",
+      "use": "L766->L768",
+      "var": "prefix"
+    },
+    {
+      "def": "L765",
+      "hit": true,
+      "id": "semver.version:Version.match:prefix@L765->L768->L769",
+      "kind": "p-use",
+      "use": "L768->L769",
+      "var": "prefix"
+    },
+    {
+      "def": "L765",
+      "hit": true,
+      "id": "semver.version:Version.match:prefix@L765->L768->L771",
+      "kind": "p-use",
+      "use": "L768->L771",
+      "var": "prefix"
+    },
+    {
+      "def": "L765",
+      "hit": true,
+      "id": "semver.version:Version.match:prefix@L765->L769",
+      "kind": "c-use",
+      "use": "L769",
+      "var": "prefix"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.match:self@entry->L792",
+      "kind": "c-use",
+      "use": "L792",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.parse:cls@entry->L854",
+      "kind": "c-use",
+      "use": "L854",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "semver.version:Version.parse:cls@entry->L842",
+      "kind": "c-use",
+      "use": "L842",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.parse:cls@entry->L844",
+      "kind": "c-use",
+      "use": "L844",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "semver.version:Version.parse:cls@entry->L835",
+      "kind": "c-use",
+      "use": "L835",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.parse:cls@entry->L828->L833",
+      "kind": "p-use",
+      "use": "L828->L833",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.parse:cls@entry->L828->L829",
+      "kind": "p-use",
+      "use": "L828->L829",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.parse:cls@entry->L829",
+      "kind": "c-use",
+      "use": "L829",
+      "var": "cls"
+    },
+    {
+      "def": "L842",
+      "hit": false,
+      "id": "semver.version:Version.parse:match@L842->L848",
+      "kind": "c-use",
+      "use": "L848",
+      "var": "match"
+    },
+    {
+      "def": "L842",
+      "hit": false,
+      "id": "semver.version:Version.parse:match@L842->L845->L848",
+      "kind": "p-use",
+      "use": "L845->L848",
+      "var": "match"
+    },
+    {
+      "def": "L842",
+      "hit": false,
+      "id": "semver.version:Version.parse:match@L842->L845->L846",
+      "kind": "p-use",
+      "use": "L845->L846",
+      "var": "match"
+    },
+    {
+      "def": "L844",
+      "hit": true,
+      "id": "semver.version:Version.parse:match@L844->L848",
+      "kind": "c-use",
+      "use": "L848",
+      "var": "match"
+    },
+    {
+      "def": "L844",
+      "hit": true,
+      "id": "semver.version:Version.parse:match@L844->L845->L848",
+      "kind": "p-use",
+      "use": "L845->L848",
+      "var": "match"
+    },
+    {
+      "def": "L844",
+      "hit": true,
+      "id": "semver.version:Version.parse:match@L844->L845->L846",
+      "kind": "p-use",
+      "use": "L845->L846",
+      "var": "match"
+    },
+    {
+      "def": "L848",
+      "hit": true,
+      "id": "semver.version:Version.parse:matched_version_parts@L848->L854",
+      "kind": "c-use",
+      "use": "L854",
+      "var": "matched_version_parts"
+    },
+    {
+      "def": "L848",
+      "hit": true,
+      "id": "semver.version:Version.parse:matched_version_parts@L848->L851->L854",
+      "kind": "p-use",
+      "use": "L851->L854",
+      "var": "matched_version_parts"
+    },
+    {
+      "def": "L848",
+      "hit": false,
+      "id": "semver.version:Version.parse:matched_version_parts@L848->L851->L852",
+      "kind": "p-use",
+      "use": "L851->L852",
+      "var": "matched_version_parts"
+    },
+    {
+      "def": "L848",
+      "hit": false,
+      "id": "semver.version:Version.parse:matched_version_parts@L848->L852",
+      "kind": "c-use",
+      "use": "L852",
+      "var": "matched_version_parts"
+    },
+    {
+      "def": "L848",
+      "hit": true,
+      "id": "semver.version:Version.parse:matched_version_parts@L848->L849->L851",
+      "kind": "p-use",
+      "use": "L849->L851",
+      "var": "matched_version_parts"
+    },
+    {
+      "def": "L848",
+      "hit": false,
+      "id": "semver.version:Version.parse:matched_version_parts@L848->L849->L850",
+      "kind": "p-use",
+      "use": "L849->L850",
+      "var": "matched_version_parts"
+    },
+    {
+      "def": "L848",
+      "hit": false,
+      "id": "semver.version:Version.parse:matched_version_parts@L848->L850",
+      "kind": "c-use",
+      "use": "L850",
+      "var": "matched_version_parts"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "semver.version:Version.parse:optional_minor_and_patch@entry->L841->L842",
+      "kind": "p-use",
+      "use": "L841->L842",
+      "var": "optional_minor_and_patch"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.parse:optional_minor_and_patch@entry->L841->L844",
+      "kind": "p-use",
+      "use": "L841->L844",
+      "var": "optional_minor_and_patch"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.parse:optional_minor_and_patch@entry->L833->L841",
+      "kind": "p-use",
+      "use": "L833->L841",
+      "var": "optional_minor_and_patch"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "semver.version:Version.parse:optional_minor_and_patch@entry->L833->L834",
+      "kind": "p-use",
+      "use": "L833->L834",
+      "var": "optional_minor_and_patch"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.parse:version@entry->L846",
+      "kind": "c-use",
+      "use": "L846",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "semver.version:Version.parse:version@entry->L842",
+      "kind": "c-use",
+      "use": "L842",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.parse:version@entry->L844",
+      "kind": "c-use",
+      "use": "L844",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "semver.version:Version.parse:version@entry->L835",
+      "kind": "c-use",
+      "use": "L835",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.parse:version@entry->L828->L833",
+      "kind": "p-use",
+      "use": "L828->L833",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.parse:version@entry->L828->L829",
+      "kind": "p-use",
+      "use": "L828->L829",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "semver.version:Version.parse:version@entry->L823->L824",
+      "kind": "p-use",
+      "use": "L823->L824",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.parse:version@entry->L823->L825",
+      "kind": "p-use",
+      "use": "L823->L825",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "semver.version:Version.parse:version@entry->L824",
+      "kind": "c-use",
+      "use": "L824",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.parse:version@entry->L825->L828",
+      "kind": "p-use",
+      "use": "L825->L828",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.parse:version@entry->L825->L826",
+      "kind": "p-use",
+      "use": "L825->L826",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.parse:version@entry->L826",
+      "kind": "c-use",
+      "use": "L826",
+      "var": "version"
+    },
+    {
+      "def": "L824",
+      "hit": false,
+      "id": "semver.version:Version.parse:version@L824->L846",
+      "kind": "c-use",
+      "use": "L846",
+      "var": "version"
+    },
+    {
+      "def": "L824",
+      "hit": false,
+      "id": "semver.version:Version.parse:version@L824->L842",
+      "kind": "c-use",
+      "use": "L842",
+      "var": "version"
+    },
+    {
+      "def": "L824",
+      "hit": false,
+      "id": "semver.version:Version.parse:version@L824->L844",
+      "kind": "c-use",
+      "use": "L844",
+      "var": "version"
+    },
+    {
+      "def": "L824",
+      "hit": false,
+      "id": "semver.version:Version.parse:version@L824->L835",
+      "kind": "c-use",
+      "use": "L835",
+      "var": "version"
+    },
+    {
+      "def": "L824",
+      "hit": false,
+      "id": "semver.version:Version.parse:version@L824->L828->L833",
+      "kind": "p-use",
+      "use": "L828->L833",
+      "var": "version"
+    },
+    {
+      "def": "L824",
+      "hit": false,
+      "id": "semver.version:Version.parse:version@L824->L828->L829",
+      "kind": "p-use",
+      "use": "L828->L829",
+      "var": "version"
+    },
+    {
+      "def": "L878",
+      "hit": true,
+      "id": "semver.version:Version.replace:error@L878->L882",
+      "kind": "c-use",
+      "use": "L882",
+      "var": "error"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.replace:parts@entry->L875",
+      "kind": "c-use",
+      "use": "L875",
+      "var": "parts"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.replace:parts@entry->L871",
+      "kind": "c-use",
+      "use": "L871",
+      "var": "parts"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.replace:self@entry->L875",
+      "kind": "c-use",
+      "use": "L875",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.replace:self@entry->L873",
+      "kind": "c-use",
+      "use": "L873",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "semver.version:Version.replace:self@entry->L870",
+      "kind": "c-use",
+      "use": "L870",
+      "var": "self"
+    },
+    {
+      "def": "L875",
+      "hit": true,
+      "id": "semver.version:Version.replace:unknownkeys@L875->L878",
+      "kind": "c-use",
+      "use": "L878",
+      "var": "unknownkeys"
+    },
+    {
+      "def": "L875",
+      "hit": true,
+      "id": "semver.version:Version.replace:unknownkeys@L875->L876->L878",
+      "kind": "p-use",
+      "use": "L876->L878",
+      "var": "unknownkeys"
+    },
+    {
+      "def": "L875",
+      "hit": true,
+      "id": "semver.version:Version.replace:unknownkeys@L875->L876->L877",
+      "kind": "p-use",
+      "use": "L876->L877",
+      "var": "unknownkeys"
+    },
+    {
+      "def": "L870",
+      "hit": true,
+      "id": "semver.version:Version.replace:version@L870->L873",
+      "kind": "c-use",
+      "use": "L873",
+      "var": "version"
+    },
+    {
+      "def": "L870",
+      "hit": true,
+      "id": "semver.version:Version.replace:version@L870->L871",
+      "kind": "c-use",
+      "use": "L871",
+      "var": "version"
+    }
+  ],
+  "unreached": [
+    {
+      "def": "L382",
+      "id": "semver.version:Version._increment_string:match@L382->L383->L387",
+      "kind": "p-use",
+      "reason": "A re.Match object is always truthy, and match is None only when the loop never ran; so a match found in the loop never takes the false branch, and the initial None never reaches the true branch.",
+      "use": "L383->L387",
+      "var": "match"
+    },
+    {
+      "def": "L380",
+      "id": "semver.version:Version._increment_string:match@L380->L383->L384",
+      "kind": "p-use",
+      "reason": "A re.Match object is always truthy, and match is None only when the loop never ran; so a match found in the loop never takes the false branch, and the initial None never reaches the true branch.",
+      "use": "L383->L384",
+      "var": "match"
+    },
+    {
+      "def": "L380",
+      "id": "semver.version:Version._increment_string:match@L380->L385",
+      "kind": "c-use",
+      "reason": "A re.Match object is always truthy, and match is None only when the loop never ran; so a match found in the loop never takes the false branch, and the initial None never reaches the true branch.",
+      "use": "L385",
+      "var": "match"
+    },
+    {
+      "def": "L380",
+      "id": "semver.version:Version._increment_string:match@L380->L384",
+      "kind": "c-use",
+      "reason": "A re.Match object is always truthy, and match is None only when the loop never ran; so a match found in the loop never takes the false branch, and the initial None never reaches the true branch.",
+      "use": "L384",
+      "var": "match"
+    },
+    {
+      "def": "entry",
+      "id": "semver.version:Version.bump_prerelease:bump_when_empty@entry->L467->L468",
+      "kind": "p-use",
+      "reason": "bump_when_empty is a keyword of Version.bump_prerelease that the module function semver.bump_prerelease(version, token) never passes, so from the ported functions it is always False.",
+      "use": "L467->L468",
+      "var": "bump_when_empty"
+    },
+    {
+      "def": "L468",
+      "id": "semver.version:Version.bump_prerelease:patch@L468->L480",
+      "kind": "c-use",
+      "reason": "bump_when_empty is a keyword of Version.bump_prerelease that the module function semver.bump_prerelease(version, token) never passes, so from the ported functions it is always False.",
+      "use": "L480",
+      "var": "patch"
+    },
+    {
+      "def": "L463",
+      "id": "semver.version:Version.bump_prerelease:patch@L463->L468",
+      "kind": "c-use",
+      "reason": "bump_when_empty is a keyword of Version.bump_prerelease that the module function semver.bump_prerelease(version, token) never passes, so from the ported functions it is always False.",
+      "use": "L468",
+      "var": "patch"
+    },
+    {
+      "def": "entry",
+      "id": "semver.version:Version.parse:cls@entry->L842",
+      "kind": "c-use",
+      "reason": "optional_minor_and_patch is a keyword of Version.parse that the module functions never pass, so it is always False from the ported functions.",
+      "use": "L842",
+      "var": "cls"
+    },
+    {
+      "def": "entry",
+      "id": "semver.version:Version.parse:cls@entry->L835",
+      "kind": "c-use",
+      "reason": "_native_parse_parts is the optional fast_semver_rs_backend, deliberately absent on python-semver's default path (the line carries pragma: no cover), so it is always None here.",
+      "use": "L835",
+      "var": "cls"
+    },
+    {
+      "def": "L842",
+      "id": "semver.version:Version.parse:match@L842->L848",
+      "kind": "c-use",
+      "reason": "optional_minor_and_patch is a keyword of Version.parse that the module functions never pass, so it is always False from the ported functions.",
+      "use": "L848",
+      "var": "match"
+    },
+    {
+      "def": "L842",
+      "id": "semver.version:Version.parse:match@L842->L845->L848",
+      "kind": "p-use",
+      "reason": "optional_minor_and_patch is a keyword of Version.parse that the module functions never pass, so it is always False from the ported functions.",
+      "use": "L845->L848",
+      "var": "match"
+    },
+    {
+      "def": "L842",
+      "id": "semver.version:Version.parse:match@L842->L845->L846",
+      "kind": "p-use",
+      "reason": "optional_minor_and_patch is a keyword of Version.parse that the module functions never pass, so it is always False from the ported functions.",
+      "use": "L845->L846",
+      "var": "match"
+    },
+    {
+      "def": "L848",
+      "id": "semver.version:Version.parse:matched_version_parts@L848->L851->L852",
+      "kind": "p-use",
+      "reason": "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here.",
+      "use": "L851->L852",
+      "var": "matched_version_parts"
+    },
+    {
+      "def": "L848",
+      "id": "semver.version:Version.parse:matched_version_parts@L848->L852",
+      "kind": "c-use",
+      "reason": "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here.",
+      "use": "L852",
+      "var": "matched_version_parts"
+    },
+    {
+      "def": "L848",
+      "id": "semver.version:Version.parse:matched_version_parts@L848->L849->L850",
+      "kind": "p-use",
+      "reason": "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here.",
+      "use": "L849->L850",
+      "var": "matched_version_parts"
+    },
+    {
+      "def": "L848",
+      "id": "semver.version:Version.parse:matched_version_parts@L848->L850",
+      "kind": "c-use",
+      "reason": "With the strict regex (optional_minor_and_patch False) the minor and patch groups always match a non-empty string of digits, so they are never falsy here.",
+      "use": "L850",
+      "var": "matched_version_parts"
+    },
+    {
+      "def": "entry",
+      "id": "semver.version:Version.parse:optional_minor_and_patch@entry->L841->L842",
+      "kind": "p-use",
+      "reason": "optional_minor_and_patch is a keyword of Version.parse that the module functions never pass, so it is always False from the ported functions.",
+      "use": "L841->L842",
+      "var": "optional_minor_and_patch"
+    },
+    {
+      "def": "entry",
+      "id": "semver.version:Version.parse:optional_minor_and_patch@entry->L833->L834",
+      "kind": "p-use",
+      "reason": "_native_parse_parts is the optional fast_semver_rs_backend, deliberately absent on python-semver's default path (the line carries pragma: no cover), so it is always None here.",
+      "use": "L833->L834",
+      "var": "optional_minor_and_patch"
+    },
+    {
+      "def": "entry",
+      "id": "semver.version:Version.parse:version@entry->L842",
+      "kind": "c-use",
+      "reason": "optional_minor_and_patch is a keyword of Version.parse that the module functions never pass, so it is always False from the ported functions.",
+      "use": "L842",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "id": "semver.version:Version.parse:version@entry->L835",
+      "kind": "c-use",
+      "reason": "_native_parse_parts is the optional fast_semver_rs_backend, deliberately absent on python-semver's default path (the line carries pragma: no cover), so it is always None here.",
+      "use": "L835",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "id": "semver.version:Version.parse:version@entry->L823->L824",
+      "kind": "p-use",
+      "reason": "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it.",
+      "use": "L823->L824",
+      "var": "version"
+    },
+    {
+      "def": "entry",
+      "id": "semver.version:Version.parse:version@entry->L824",
+      "kind": "c-use",
+      "reason": "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it.",
+      "use": "L824",
+      "var": "version"
+    },
+    {
+      "def": "L824",
+      "id": "semver.version:Version.parse:version@L824->L846",
+      "kind": "c-use",
+      "reason": "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it.",
+      "use": "L846",
+      "var": "version"
+    },
+    {
+      "def": "L824",
+      "id": "semver.version:Version.parse:version@L824->L842",
+      "kind": "c-use",
+      "reason": "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it.",
+      "use": "L842",
+      "var": "version"
+    },
+    {
+      "def": "L824",
+      "id": "semver.version:Version.parse:version@L824->L844",
+      "kind": "c-use",
+      "reason": "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it.",
+      "use": "L844",
+      "var": "version"
+    },
+    {
+      "def": "L824",
+      "id": "semver.version:Version.parse:version@L824->L835",
+      "kind": "c-use",
+      "reason": "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it.",
+      "use": "L835",
+      "var": "version"
+    },
+    {
+      "def": "L824",
+      "id": "semver.version:Version.parse:version@L824->L828->L833",
+      "kind": "p-use",
+      "reason": "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it.",
+      "use": "L828->L833",
+      "var": "version"
+    },
+    {
+      "def": "L824",
+      "id": "semver.version:Version.parse:version@L824->L828->L829",
+      "kind": "p-use",
+      "reason": "Only a bytes version string takes this branch; a JSON tape cannot carry bytes, and the port has no bytes value (PyValue is null, bool, int, float, str, list or dict), so no ported call can reach it.",
+      "use": "L828->L829",
+      "var": "version"
+    }
+  ]
+}

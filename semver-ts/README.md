@@ -1,17 +1,17 @@
-# @pushkal-gupta/semver-py
+# pgchangeling-semver
 
 The module-level functions of the Python package
 [python-semver](https://pypi.org/project/semver/) 3, in TypeScript, giving the answers
-Python gives. It is a port, not the original: it was proved by replaying 24,876 calls
+Python gives. It is a port, not the original: it was proved by replaying 25,370 calls
 recorded from python-semver 3 on Python 3.12, and every one matched. It has no runtime
 dependencies, and the library files import no Node built-in modules.
 
 ```sh
-npm install @pushkal-gupta/semver-py
+npm install pgchangeling-semver
 ```
 
 ```ts
-import { compare, match, parse, bumpMinor, finalizeVersion, isValid } from "@pushkal-gupta/semver-py";
+import { compare, match, parse, bumpMinor, finalizeVersion, isValid } from "pgchangeling-semver";
 
 compare("1.0.0", "2.0.0");        // -1
 match("2.3.7", ">=2.3.6");        // true
@@ -28,7 +28,7 @@ such as `call("bump_major", ["1.2.3"])`.
 
 Needs Node 22 or later, or any runtime with ES2022 and `BigInt`.
 
-- Source, tapes and how to replay them: <https://github.com/Pushkal-Gupta/shapeshift-semver-ts>
-- The port's page, with its match rate: <https://shapeshift.pgremlin.com/ports/semver-ts>
+- Source, tapes and how to replay them: <https://github.com/Pushkal-Gupta/pgchangeling-semver-ts>
+- The port's page, with its match rate: <https://changeling.pgremlin.com/ports/semver-ts>
 
 BSD 3-Clause, as python-semver is; see LICENSE.

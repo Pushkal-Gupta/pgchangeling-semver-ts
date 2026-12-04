@@ -2,12 +2,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
-import { answer, decode } from "../protocol.js";
+import { answer, decode, encode } from "../protocol.js";
 
 const tapeDirectory = new URL("../../../shadow/", import.meta.url);
 
 for (const filename of readdirSync(tapeDirectory).filter((name) => name.endsWith(".jsonl")).sort()) {
-  test(`replays ${filename}`, () => {
+  void test(`replays ${filename}`, () => {
     const lines = readFileSync(new URL(filename, tapeDirectory), "utf8").trimEnd().split("\n");
     const mismatches: string[] = [];
 
@@ -18,7 +18,7 @@ for (const filename of readdirSync(tapeDirectory).filter((name) => name.endsWith
 
       if (!isDeepStrictEqual(actual, expected) && mismatches.length < 5) {
         mismatches.push(
-          `line ${index + 1}: expected ${JSON.stringify(expected)}; got ${answer(line)}`,
+          `line ${String(index + 1)}: expected ${encode(expected)}; got ${answer(line)}`,
         );
       }
     }
