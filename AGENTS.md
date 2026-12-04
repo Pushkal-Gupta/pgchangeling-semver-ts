@@ -20,16 +20,17 @@ comparison and `LOG.md` each iteration of the replay loop.
 ```
 
 `npm test` compiles with `tsc` (strict type checking) and runs the unit tests in
-`src/test/`. There is no separate linter. The tapes are replayed with PGoblin, as below.
+`src/test/`. `npx eslint .` runs eslint at a strict setting (`eslint.config.mjs`).
+The tapes are replayed with PGoblin, as below.
 
-Replay every tape before you call a change finished (needs PGoblin):
+Replay every tape before you call a change finished (needs PGchangeling: `pip install pgchangeling`):
 
 ```sh
 (cd semver-ts && npm run build)
-goblin shapeshift replay shadow/suite.jsonl -- node semver-ts/dist/adapter.js
-goblin shapeshift replay shadow/random.jsonl -- node semver-ts/dist/adapter.js
-goblin shapeshift replay shadow/holdout.jsonl -- node semver-ts/dist/adapter.js
-goblin shapeshift replay shadow/edge.jsonl -- node semver-ts/dist/adapter.js
+pgchangeling replay shadow/suite.jsonl -- node semver-ts/dist/adapter.js
+pgchangeling replay shadow/random.jsonl -- node semver-ts/dist/adapter.js
+pgchangeling replay shadow/holdout.jsonl -- node semver-ts/dist/adapter.js
+pgchangeling replay shadow/edge.jsonl -- node semver-ts/dist/adapter.js
 ```
 
 ## What a change must keep
@@ -39,7 +40,7 @@ goblin shapeshift replay shadow/edge.jsonl -- node semver-ts/dist/adapter.js
 | `shadow/suite.jsonl` | 159 of 159 |
 | `shadow/random.jsonl` | 4,229 of 4,229 |
 | `shadow/holdout.jsonl` | 20,112 of 20,112 |
-| `shadow/edge.jsonl` | 376 of 376 |
+| `shadow/edge.jsonl` | 870 of 870 |
 
 Every tape matches in full today, and a change must keep it that way.
 

@@ -19,7 +19,7 @@ function reviver(this: unknown, _key: string, value: unknown, ctx?: Ctx): unknow
 }
 
 export function decode(line: string): unknown {
-  return JSON.parse(line, reviver as (this: unknown, key: string, value: unknown) => unknown);
+  return JSON.parse(line, reviver);
 }
 
 export function encode(v: unknown): string {
@@ -28,7 +28,7 @@ export function encode(v: unknown): string {
   if (v instanceof PyFloat) return Number.isFinite(v.value) ? JSON.stringify(v.value) : "null";
   if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") return JSON.stringify(v);
   if (Array.isArray(v)) return `[${v.map(encode).join(",")}]`;
-  return `{${Object.entries(v as object).map(([k, x]) => `${JSON.stringify(k)}:${encode(x)}`).join(",")}}`;
+  return `{${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}:${encode(x)}`).join(",")}}`;
 }
 
 export function answer(line: string): string {

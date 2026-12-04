@@ -16,7 +16,7 @@ type Impl = (a: PyValue[], rest: Record<string, PyValue>) => PyValue;
 function bind(fn: string, params: Param[], args: PyValue[], kwargs: Record<string, PyValue>, varKw: boolean):
   [PyValue[], Record<string, PyValue>] {
   if (args.length > params.length) {
-    throw typeError(`${fn}() takes ${params.length} positional arguments but ${args.length} were given`);
+    throw typeError(`${fn}() takes ${String(params.length)} positional arguments but ${String(args.length)} were given`);
   }
   const out: (PyValue | undefined)[] = [...args];
   const rest: Record<string, PyValue> = {};
@@ -71,9 +71,9 @@ const table: Record<string, (fn: string) => (args: PyValue[], kwargs?: Record<st
   bump_minor: one((v) => v.bumpMinor()),
   bump_patch: one((v) => v.bumpPatch()),
   bump_prerelease: def([p("version"), p("token", "rc")], ([v, t]) =>
-    String(Version.parse(v as PyValue).bumpPrerelease(t as PyValue))),
+    String(Version.parse(v as PyValue).bumpPrerelease(t))),
   bump_build: def([p("version"), p("token", "build")], ([v, t]) =>
-    String(Version.parse(v as PyValue).bumpBuild(t as PyValue))),
+    String(Version.parse(v as PyValue).bumpBuild(t))),
   finalize_version: one((v) => v.finalizeVersion()),
   replace: def([p("version")], ([v], parts) => String(Version.parse(v as PyValue).replace(parts)), true),
   "Version.is_valid": def([p("version")], ([v]) => Version.isValid(v as PyValue)),
@@ -131,7 +131,7 @@ export const match = (v: string, expr: string): boolean => Version.parse(v).matc
  * maxVer("1.2.3", "1.2.4"); // "1.2.4"
  * ```
  */
-export const maxVer = (a: string, b: string): string => (Version.parse(b).compare(Version.parse(a)) > 0 ? b : a);
+export const maxVer = (a: string, b: string): string => call("max_ver", [a, b]) as string;
 
 /**
  * Returns the lesser version, keeping the first on a tie, matching python-semver's `min_ver` function.
@@ -142,7 +142,7 @@ export const maxVer = (a: string, b: string): string => (Version.parse(b).compar
  * minVer("1.2.3", "1.2.4"); // "1.2.3"
  * ```
  */
-export const minVer = (a: string, b: string): string => (Version.parse(b).compare(Version.parse(a)) < 0 ? b : a);
+export const minVer = (a: string, b: string): string => call("min_ver", [a, b]) as string;
 
 /**
  * Increments the major component and resets the rest, matching python-semver's `bump_major` function.

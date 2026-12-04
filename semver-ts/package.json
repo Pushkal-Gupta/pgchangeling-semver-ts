@@ -1,7 +1,7 @@
 {
   "name": "pgchangeling-semver",
-  "version": "0.1.0",
-  "description": "python-semver's module functions in TypeScript, answering as Python does: a port proved by replaying 24,876 calls recorded from the Python original",
+  "version": "0.1.1",
+  "description": "python-semver's module functions in TypeScript, answering as Python does: a port proved by replaying 25,370 calls recorded from the Python original",
   "keywords": [
     "semver",
     "semantic-versioning",
@@ -47,7 +47,10 @@
     "node": ">=22"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@types/node": "^22.10.0",
-    "typescript": "^5.7.0"
+    "eslint": "10.15.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "8.73.0"
   }
 }

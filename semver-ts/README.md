@@ -2,7 +2,7 @@
 
 The module-level functions of the Python package
 [python-semver](https://pypi.org/project/semver/) 3, in TypeScript, giving the answers
-Python gives. It is a port, not the original: it was proved by replaying 24,876 calls
+Python gives. It is a port, not the original: it was proved by replaying 25,370 calls
 recorded from python-semver 3 on Python 3.12, and every one matched. It has no runtime
 dependencies, and the library files import no Node built-in modules.
 

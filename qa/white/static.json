@@ -1,0 +1,184 @@
+{
+  "commands": [
+    "tsc --noEmit --strict -p tsconfig.json",
+    "eslint --format json --max-warnings 0 ."
+  ],
+  "findings": [
+    {
+      "line": 59,
+      "message": "'kb.compare(ka) > 0 ? b : a' may use Object's default stringification format ('[object Object]') when stringified.",
+      "path": "src/index.ts",
+      "reason": "max_ver and min_ver stringify one of their two arguments only after Version.parse() accepted both, and parse() throws TypeError for anything but a str, so the value is always a string.",
+      "rule": "@typescript-eslint/no-base-to-string",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 64,
+      "message": "'kb.compare(ka) < 0 ? b : a' may use Object's default stringification format ('[object Object]') when stringified.",
+      "path": "src/index.ts",
+      "reason": "max_ver and min_ver stringify one of their two arguments only after Version.parse() accepted both, and parse() throws TypeError for anything but a str, so the value is always a string.",
+      "rule": "@typescript-eslint/no-base-to-string",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 35,
+      "message": "'_' is assigned a value but never used.",
+      "path": "src/py.ts",
+      "reason": "pyLen counts the code points of a string with for (const _ of s); the loop variable is unused on purpose and named _ for that.",
+      "rule": "@typescript-eslint/no-unused-vars",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 94,
+      "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+      "path": "src/py.ts",
+      "reason": "Spreading a string into code points is deliberate: Python's str is a sequence of code points (len(), slicing, isdecimal() per character), not of grapheme clusters, so the rule's suggestion (Intl.Segmenter) would give answers Python does not.",
+      "rule": "@typescript-eslint/no-misused-spread",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 106,
+      "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+      "path": "src/py.ts",
+      "reason": "Spreading a string into code points is deliberate: Python's str is a sequence of code points (len(), slicing, isdecimal() per character), not of grapheme clusters, so the rule's suggestion (Intl.Segmenter) would give answers Python does not.",
+      "rule": "@typescript-eslint/no-misused-spread",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 161,
+      "message": "Invalid type \"string | undefined\" of template literal expression.",
+      "path": "src/py.ts",
+      "reason": "floatRepr writes the first mantissa digit of toExponential() (always present for a finite non-zero number, so never undefined) and the exponent as a number in decimal, which is Python's float repr.",
+      "rule": "@typescript-eslint/restrict-template-expressions",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 162,
+      "message": "Invalid type \"number\" of template literal expression.",
+      "path": "src/py.ts",
+      "reason": "floatRepr writes the first mantissa digit of toExponential() (always present for a finite non-zero number, so never undefined) and the exponent as a number in decimal, which is Python's float repr.",
+      "rule": "@typescript-eslint/restrict-template-expressions",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 22,
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "path": "src/test/semver.test.ts",
+      "reason": "node:test's test() returns a promise the test runner itself awaits and reports; awaiting it in the file is not how node:test is used, and an unawaited test still fails the run.",
+      "rule": "@typescript-eslint/no-floating-promises",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 31,
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "path": "src/test/semver.test.ts",
+      "reason": "node:test's test() returns a promise the test runner itself awaits and reports; awaiting it in the file is not how node:test is used, and an unawaited test still fails the run.",
+      "rule": "@typescript-eslint/no-floating-promises",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 37,
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "path": "src/test/semver.test.ts",
+      "reason": "node:test's test() returns a promise the test runner itself awaits and reports; awaiting it in the file is not how node:test is used, and an unawaited test still fails the run.",
+      "rule": "@typescript-eslint/no-floating-promises",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 43,
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "path": "src/test/semver.test.ts",
+      "reason": "node:test's test() returns a promise the test runner itself awaits and reports; awaiting it in the file is not how node:test is used, and an unawaited test still fails the run.",
+      "rule": "@typescript-eslint/no-floating-promises",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 48,
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "path": "src/test/semver.test.ts",
+      "reason": "node:test's test() returns a promise the test runner itself awaits and reports; awaiting it in the file is not how node:test is used, and an unawaited test still fails the run.",
+      "rule": "@typescript-eslint/no-floating-promises",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 72,
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "path": "src/test/semver.test.ts",
+      "reason": "node:test's test() returns a promise the test runner itself awaits and reports; awaiting it in the file is not how node:test is used, and an unawaited test still fails the run.",
+      "rule": "@typescript-eslint/no-floating-promises",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 78,
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "path": "src/test/semver.test.ts",
+      "reason": "node:test's test() returns a promise the test runner itself awaits and reports; awaiting it in the file is not how node:test is used, and an unawaited test still fails the run.",
+      "rule": "@typescript-eslint/no-floating-promises",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 87,
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "path": "src/test/semver.test.ts",
+      "reason": "node:test's test() returns a promise the test runner itself awaits and reports; awaiting it in the file is not how node:test is used, and an unawaited test still fails the run.",
+      "rule": "@typescript-eslint/no-floating-promises",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 23,
+      "message": "Invalid type \"255\" of template literal expression.",
+      "path": "src/version.ts",
+      "reason": "Each is a number written in decimal (MAX_LENGTH in the length message, an argument count), or a part name looked up by an index that is always 0, 1 or 2; a template literal writes each exactly as Python does.",
+      "rule": "@typescript-eslint/restrict-template-expressions",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 44,
+      "message": "Invalid type \"number\" of template literal expression.",
+      "path": "src/version.ts",
+      "reason": "Each is a number written in decimal (MAX_LENGTH in the length message, an argument count), or a part name looked up by an index that is always 0, 1 or 2; a template literal writes each exactly as Python does.",
+      "rule": "@typescript-eslint/restrict-template-expressions",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 122,
+      "message": "Invalid type \"\"major\" | \"minor\" | \"patch\" | \"prerelease\" | \"build\" | undefined\" of template literal expression.",
+      "path": "src/version.ts",
+      "reason": "Each is a number written in decimal (MAX_LENGTH in the length message, an argument count), or a part name looked up by an index that is always 0, 1 or 2; a template literal writes each exactly as Python does.",
+      "rule": "@typescript-eslint/restrict-template-expressions",
+      "suppressed": true,
+      "tool": "eslint"
+    },
+    {
+      "line": 272,
+      "message": "Using the spread operator on a string can mishandle special characters, as can `.split(\"\")`.\n- `...` produces Unicode code points, which will decompose complex emojis into individual emojis\n- .split(\"\") produces UTF-16 code units, which breaks rich characters in many languages\nConsider using `Intl.Segmenter` for locale-aware string decomposition.\nOtherwise, if you don't need to preserve emojis or other non-Ascii characters, disable this lint rule on this line or configure the 'allow' rule option.",
+      "path": "src/version.ts",
+      "reason": "match() slices match_expr by code point, as Python's match_expr[:2] does; grapheme clusters (the rule's suggestion) would differ from Python.",
+      "rule": "@typescript-eslint/no-misused-spread",
+      "suppressed": true,
+      "tool": "eslint"
+    }
+  ],
+  "language": "typescript",
+  "tools": {
+    "eslint": "v10.15.0",
+    "tsc": "Version 5.9.3"
+  }
+}

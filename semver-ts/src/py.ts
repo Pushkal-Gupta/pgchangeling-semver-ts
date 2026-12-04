@@ -16,7 +16,7 @@ export type PyValue =
   | { [key: string]: PyValue };
 
 export class PyError extends Error {
-  constructor(public readonly pyType: "ValueError" | "TypeError" | "OverflowError", message: string) {
+  constructor(public readonly pyType: "ValueError" | "TypeError" | "KeyError" | "OverflowError", message: string) {
     super(message);
     this.name = pyType;
   }
@@ -80,10 +80,11 @@ export function isDecimal(s: string): boolean {
   return true;
 }
 
-// Characters for which Python's str.isspace() is true.
+// The characters int() strips from a str: those for which str.isspace() is true, except
+// U+001C to U+001F, which int() refuses (int("\x1c8") raises ValueError).
 const PY_SPACE = new Set(
   [
-    0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x85, 0xa0, 0x1680,
+    0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x20, 0x85, 0xa0, 0x1680,
     0x2000, 0x2001, 0x2002, 0x2003, 0x2004, 0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200a,
     0x2028, 0x2029, 0x202f, 0x205f, 0x3000,
   ].map((c) => String.fromCodePoint(c)),
@@ -166,6 +167,16 @@ export function floatRepr(x: number): string {
   return `${sign}${digits.slice(0, exp + 1)}.${digits.slice(exp + 1)}`;
 }
 
+// What str.isprintable() is false for: other (Cc, Cf, Cs, Co, Cn) and separator (Zl, Zp,
+// Zs) characters, except the space. repr() writes them as escapes.
+const NOT_PRINTABLE = /^[\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Cn}\p{Zl}\p{Zp}\p{Zs}]$/u;
+
+function escape(cp: number): string {
+  if (cp < 0x100) return "\\x" + cp.toString(16).padStart(2, "0");
+  if (cp < 0x10000) return "\\u" + cp.toString(16).padStart(4, "0");
+  return "\\U" + cp.toString(16).padStart(8, "0");
+}
+
 /** Python's `repr(str)`, enough for values nested in a list or dict. */
 function strRepr(s: string): string {
   const q = s.includes("'") && !s.includes('"') ? '"' : "'";
@@ -176,7 +187,7 @@ function strRepr(s: string): string {
     else if (ch === "\n") out += "\\n";
     else if (ch === "\r") out += "\\r";
     else if (ch === "\t") out += "\\t";
-    else if (cp < 0x20 || cp === 0x7f) out += "\\x" + cp.toString(16).padStart(2, "0");
+    else if (ch !== " " && NOT_PRINTABLE.test(ch)) out += escape(cp);
     else out += ch;
   }
   return out + q;

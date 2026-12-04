@@ -83,3 +83,21 @@ test("the adapter maps Python exceptions by name", () => {
   assert.equal(answer('{"fn":"semver:parse","args":["1.2.3-rc.1"],"kwargs":{}}'),
     '{"result":{"major":1,"minor":2,"patch":3,"prerelease":"rc.1","build":null}}');
 });
+
+test("match() with a list or dict expression reads it as Python indexes it", () => {
+  // Recorded from python-semver 72734e6 on Python 3.12 (shadow/qa/ep.jsonl and fuzz.jsonl):
+  // match_expr[:2] of a dict raises KeyError (a slice is hashable from 3.12), and a list is
+  // read item by item, so its first item picks the operator and the rest is the version.
+  const m = (expr: unknown) => answer(JSON.stringify({ fn: "semver:match", args: ["2.3.7", expr] }));
+  assert.equal(m(["<1.0.0"]), '{"error":"ValueError"}');
+  assert.equal(m({}), '{"error":"KeyError"}');
+  assert.equal(m({ a: 1 }), '{"error":"KeyError"}');
+  assert.equal(m([]), '{"error":"ValueError"}');
+  assert.equal(m([">", 1, 0, 0]), '{"result":true}');
+  assert.equal(m(["1", 2, 3]), '{"result":false}');
+  assert.equal(m([1, 2, 3]), '{"error":"TypeError"}');
+  assert.equal(m([""]), '{"error":"ValueError"}');
+  assert.equal(m(["<"]), '{"error":"TypeError"}');
+  assert.equal(m([">=", "1.0.0"]), '{"error":"ValueError"}');
+  assert.equal(m(7), '{"error":"TypeError"}');
+});
