@@ -9,6 +9,9 @@ const tapeDirectory = new URL("../../../shadow/", import.meta.url);
 for (const filename of readdirSync(tapeDirectory).filter((name) => name.endsWith(".jsonl")).sort()) {
   void test(`replays ${filename}`, () => {
     const lines = readFileSync(new URL(filename, tapeDirectory), "utf8").trimEnd().split("\n");
+    // holdout.jsonl only checks a fix and never decides one, so its mismatches name the line
+    // and leave out the expected and actual answers.
+    const quiet = filename === "holdout.jsonl";
     const mismatches: string[] = [];
 
     for (const [index, line] of lines.entries()) {
@@ -18,7 +21,9 @@ for (const filename of readdirSync(tapeDirectory).filter((name) => name.endsWith
 
       if (!isDeepStrictEqual(actual, expected) && mismatches.length < 5) {
         mismatches.push(
-          `line ${String(index + 1)}: expected ${encode(expected)}; got ${answer(line)}`,
+          quiet
+            ? `line ${String(index + 1)}`
+            : `line ${String(index + 1)}: expected ${encode(expected)}; got ${answer(line)}`,
         );
       }
     }
